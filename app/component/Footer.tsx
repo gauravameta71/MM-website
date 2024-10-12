@@ -1,185 +1,116 @@
 "use client"
+
+import React from 'react';
 import Link from "next/link";
 import Image from "next/image";
+import dynamic from 'next/dynamic';
 
-import "../globals.css";
+const MotionDiv = dynamic(() => import('framer-motion').then((mod) => mod.motion.div), { ssr: false });
+const MotionHr = dynamic(() => import('framer-motion').then((mod) => mod.motion.hr), { ssr: false });
 
-const Footer = () => {
+const Footer: React.FC = () => {
+  const footerSections = [
+    {
+      title: "Contact Us",
+      items: [
+        { icon: "/assets/location.png", text: "Bruche, Warrington, England, UK" },
+        { icon: "/assets/mail.png", text: "nick@themindmosaic.com", href: "mailto:nick@themindmosaic.com" },
+        { icon: "/assets/whatsapp.png", text: "+44 330-828-5951", href: "https://wa.me/message/LBGOR7HIIXZPO1" },
+      ],
+    },
+    {
+      title: "Policies",
+      items: [
+        { text: "Privacy Policy", href: "/privacy_and_policy" },
+        { text: "Refund Policy", href: "/refund_policy" },
+        { text: "Cancellation Policy", href: "/cancellation_policy" },
+        { text: "Terms and Conditions", href: "/tc" },
+      ],
+    },
+    {
+      title: "Quick Links",
+      items: [
+        { text: "Blog", href: "/blog" },
+        { text: "Contact", href: "/contact" },
+      ],
+    },
+  ];
+
   return (
-    <>
-      <hr className="border-gray-200 sm:mx-auto dark:border-gray-700 py-2" />
-      <footer className="bg-white">
-        <div className="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
+    <footer className="bg-[#f5f5f7] text-[#1d1d1f]">
+      <div className="mx-auto max-w-[980px] px-4 py-12">
+        <MotionDiv
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mb-8"
+        >
+          <Link href="/" className="flex items-center">
+            <Image src="/MM.png" alt="MindMosaic Logo" width={40} height={40} className="mr-2" />
+            <span className="text-2xl font-semibold text-[#1d1d1f]">MindMosaic.</span>
+          </Link>
+          <p className="mt-4 text-sm text-[#424245] max-w-md">
+            Empowering minds through innovative mosaics of knowledge and growth. Join us on an extraordinary journey of self-discovery and personal transformation.
+          </p>
+        </MotionDiv>
 
-
-          <div className="md:flex md:justify-between">
-            <div className="mb-6 md:mb-0">
-              <Link href="/" className="flex justify-start">
-                {/* <Image
-                  src="/assets/logo.png"
-                  alt="logo"
-                  width={40}
-                  height={40}
-                  className="h-10 w-auto mr-3 flex justify-start"
-                />*/}
-
-                 <p className="text-4xl font-bold text-indigo-600">
-                MindMosaic.
-              </p>
-              </Link> 
-             
-            </div>
-
-            <div className="container mx-auto p-4">
-              <div className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                <div>
-                  <h2 className="mb-4 text-sm font-semibold text-gray-900 uppercase">Contact Us</h2>
-                  <div className="flex flex-col space-y-4">
-                    <div className="flex items-center text-sm text-black font-semibold">
-                      <Image
-                        src="/assets/location.png"
-                        alt="location"
-                        width={16}
-                        height={14}
-                        className="mr-2"
-                      />
-                      <p>Bruche, Warrington, England, UK</p>
-                    </div>
-
-                    <div className="flex items-center text-sm hover:text-gray-300 text-black font-semibold">
-                      <Image
-                        src="/assets/mail.png"
-                        alt="mail"
-                        width={16}
-                        height={14}
-                        className="mr-2"
-                      />
-                      <a href="mailto:nick@themindmosaic.com">nick@themindmosaic<span>.com</span></a>
-                    </div>
-
-                    <Link
-                      href="https://wa.me/message/LBGOR7HIIXZPO1"
-                      className="flex items-center text-sm hover:text-gray-300 text-black font-semibold"
-                    >
-                      <Image
-                        src="/assets/whatsapp.png"
-                        alt="whatsapp"
-                        width={16}
-                        height={14}
-                        className="mr-2"
-                      />
-                      <p>+44 330-828-5951</p>
-                    </Link>
-                  </div>
-                </div>
-
-                <div>
-                  <h2 className="mb-3.5 text-sm font-semibold text-gray-900 uppercase">Policies</h2>
-                  <ul className="text-gray-500 font-medium">
-                    <li>
-                      <Link
-                        href="/privacy_and_policy"
-                        className="text-sm hover:text-gray-300 text-black font-semibold"
-                      >
-                        Privacy Policy
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {footerSections.map((section, index) => (
+            <MotionDiv
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <h2 className="text-sm font-semibold mb-4">{section.title}</h2>
+              <ul className="space-y-3">
+                {section.items.map((item, itemIndex) => (
+                  <li key={itemIndex}>
+                    {('icon' in item) ? (
+                      <Link href={item.href || '#'} className="flex items-center text-[12px] text-[#424245] hover:underline">
+                        <Image src={item.icon} alt="" width={14} height={14} className="mr-2" />
+                        <span>{item.text}</span>
                       </Link>
-                    </li>
-                    <li>
-                      <Link
-                        href="/refund_policy"
-                        className="text-sm hover:text-gray-300 text-black font-semibold"
-                      >
-                        Refund Policy
+                    ) : (
+                      <Link href={item.href} className="text-[12px] text-[#424245] hover:underline">
+                        {item.text}
                       </Link>
-                    </li>
-                    <li>
-                      <Link
-                        href="/cancellation_policy"
-                        className="text-sm hover:text-gray-300 text-black font-semibold"
-                      >
-                        Cancellation Policy
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        href="/tc"
-                        className="text-sm hover:text-gray-300 text-black font-semibold"
-                      >
-                        Terms and Condition
-                      </Link>
-                    </li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h2 className="mb-3.5 text-sm font-semibold text-black uppercase">Quick Links</h2>
-                  <ul className="text-gray-500 font-medium">
-                    <li>
-                      <Link
-                        href="/blog"
-                        className="text-sm hover:text-gray-300 text-black font-semibold"
-                      >
-                        Blog
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        href="/contact"
-                        className="text-sm hover:text-gray-300 text-black font-semibold"
-                      >
-                        Contact
-                      </Link>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-
-          <hr className="my-6 border-gray-200 sm:mx-auto dark:border-gray-700 lg:my-8" />
-          <div className="sm:flex sm:items-center sm:justify-between dark:text-gray-400">
-            <span className="text-sm sm:text-center">
-              © 2024{" "}
-              <Link href="/" className="hover:text-red-500">
-                MindMosaic!™
-              </Link>
-              . All Rights Reserved.
-            </span>
-            <div className="flex mt-4 space-x-5 sm:justify-center sm:mt-0">
-              {/* <Link
-                href="https://www.instagram.com/mindmosaic.mm?igsh=MWphbzVnZ2FrN2IybA=="
-                className="text-Name hover:text-gray-900 dark:hover:text-white"
-              >
-                <Image
-                  src="/assets/instagram.png"
-                  alt="instagram"
-                  width={28}
-                  height={27}
-                  className="flex mt-[-12px]"
-                />
-                <span className="sr-only">Instagram page</span>
-              </Link> */}
-
-              <Link
-                href="http://wa.me/443308225961"
-                className="text-gray-500 hover:text-gray-900 dark:hover:text-red-600"
-              >
-                <Image
-                  src="/assets/whatsapp.png"
-                  alt="whatsapp"
-                  width={28}
-                  height={27}
-                  className="flex mt-[-12px]"
-                />
-                <span className="sr-only">Whatsapp</span>
-              </Link>
-            </div>
-          </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </MotionDiv>
+          ))}
         </div>
-      </footer>
-    </>
+
+        <MotionHr
+          className="my-8 border-[#d2d2d7]"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+        />
+
+        <div className="flex flex-col items-start justify-between space-y-4 text-[12px] text-[#86868b] sm:flex-row sm:space-y-0">
+          <MotionDiv
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.8 }}
+          >
+            © 2024 <Link href="/" className="hover:underline">MindMosaic!™</Link>. All Rights Reserved.
+          </MotionDiv>
+          <MotionDiv
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 1 }}
+          >
+            <Link href="http://wa.me/443308225961" className="text-[#424245] hover:underline">
+              <Image src="/assets/whatsapp.png" alt="WhatsApp" width={16} height={16} className="inline mr-1" />
+              WhatsApp
+            </Link>
+          </MotionDiv>
+        </div>
+      </div>
+    </footer>
   );
 };
 

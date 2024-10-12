@@ -4,6 +4,7 @@ import "./globals.css";
 import Head from 'next/head';
 import Footer from "./component/Footer";
 import { Analytics } from "@vercel/analytics/react"
+import Navbar from "./component/Navbar";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -27,6 +28,7 @@ export default function RootLayout({
       </Head>
       <body className={inter.className}>
         <Analytics/>
+        <Navbar/>
         {children}
         <Footer/>
         </body>
