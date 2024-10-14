@@ -29,10 +29,10 @@ const ContactForm = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
+
     // Set a flag in sessionStorage to indicate that the form was submitted
     sessionStorage.setItem('formSubmitted', 'true');
-    
+
     // Use e.currentTarget to submit the form
     (e.currentTarget as HTMLFormElement).submit();
   };
@@ -79,7 +79,7 @@ const ContactForm = () => {
             </span>
             <span className="text-sm md:text-base">Email</span>
           </div>
-          <p className="text-gray-600 text-sm md:text-base">nick@themindmosaic.com Or gaurav@themindmosaic.com</p>
+          <p className="text-gray-600 text-sm md:text-base">gaurav@themindmosaic.com</p>
         </div>
         <div className="w-full md:w-1/2 px-2 mb-4">
           <div className="flex items-center mb-2">
@@ -101,7 +101,7 @@ const ContactForm = () => {
             </span>
             <span className="text-sm md:text-base">Contact</span>
           </div>
-          <p className="text-gray-600 text-sm md:text-base">+44-555-987-6543</p>
+          <p className="text-gray-600 text-sm md:text-base">+44 843 122 8161 </p>
         </div>
       </div>
 
@@ -161,12 +161,16 @@ const ContactForm = () => {
             onChange={handleChange}
           >
             <option value="">Select your primary outsourcing needs</option>
-            <option>IT Services</option>
-            <option>Education & Academics</option>
-            <option>Content Creation</option>
-            <option>Software Development</option>
-            <option>Creative Services</option>
-            <option>Other</option>
+            <option value="IT Services">IT Services</option>
+            <option value="BPO">BPO</option>
+            <option value="Creative & Design">Creative & Design</option>
+            <option value="Digital Marketing">Digital Marketing</option>
+            <option value="Writing & Content">Writing & Content</option>
+            <option value="Engineering & CAD">Engineering & CAD</option>
+            <option value="Legal">Legal</option>
+            <option value="Education">Education</option>
+            <option value="Financial">Financial</option>
+            <option value="Real Estate">Real Estate</option>
           </select>
         </div>
         <div className="mb-4">

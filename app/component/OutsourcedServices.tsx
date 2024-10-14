@@ -1,24 +1,30 @@
 import React from 'react';
+import { 
+  Grid, 
+  Search, 
+  BookOpen, 
+  Palette, 
+  BarChart2, 
+  TrendingUp, 
+  Scale, 
+  DollarSign, 
+  Home, 
+  Compass 
+} from 'lucide-react';
 
 interface ServiceCardProps {
   title: string;
   icon: React.ReactNode;
   description: string;
-  learnMoreLink: string;
 }
 
-const ServiceCard: React.FC<ServiceCardProps> = ({ title, icon, description, learnMoreLink }) => (
-  <div className="bg-white rounded-lg shadow-lg overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-xl flex flex-col h-full">
-    <div className="p-4 sm:p-6 flex-grow">
-      <div className="text-indigo-600 w-12 h-12 sm:w-16 sm:h-16 mb-4 sm:mb-6 mx-auto">{icon}</div>
-      <h3 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-gray-800 text-center">{title}</h3>
-      <p className="text-sm sm:text-base text-gray-600 text-center">{description}</p>
+const ServiceCard: React.FC<ServiceCardProps> = ({ title, icon, description }) => (
+  <div className="bg-white rounded-lg shadow-md overflow-hidden transition duration-300 hover:shadow-lg flex flex-col h-full w-full sm:max-w-sm">
+    <div className="p-6 flex-grow">
+      <div className="text-indigo-600 w-16 h-16 mb-4 mx-auto">{icon}</div>
+      <h3 className="text-xl font-semibold mb-2 text-gray-800 text-center">{title}</h3>
+      <p className="text-sm text-gray-600 text-center">{description}</p>
     </div>
-    {/* <div className="bg-indigo-100 p-3 sm:p-4 mt-auto">
-      <a href={learnMoreLink} className="block w-full bg-indigo-600 text-white py-2 px-4 rounded-full hover:bg-indigo-700 transition duration-300 text-center text-sm sm:text-base">
-        Learn More
-      </a>
-    </div> */}
   </div>
 );
 
@@ -26,66 +32,75 @@ const OutsourcedServices: React.FC = () => {
   const services: ServiceCardProps[] = [
     {
       title: "Software and IT",
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-full h-full">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-      ),
-      description: "Custom software development and IT support tailored to your needs.",
-      learnMoreLink: "/services/software-it"
+      icon: <Grid className="w-full h-full" />,
+      description: "Custom software development and IT support tailored to your needs."
     },
     {
       title: "SEO Optimized Content",
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-full h-full">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-        </svg>
-      ),
-      description: "High-quality, SEO-optimized content creation for maximum online visibility.",
-      learnMoreLink: "/services/seo-content"
+      icon: <Search className="w-full h-full" />,
+      description: "High-quality, SEO-optimized content creation for maximum online visibility."
     },
     {
-      title: "Edu. & Training",
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-full h-full">
-          <path d="M12 14l9-5-9-5-9 5 9 5z" />
-          <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
-        </svg>
-      ),
-      description: "Comprehensive educational programs and training services for skill development.",
-      learnMoreLink: "/services/education-training"
+      title: "Education & Training",
+      icon: <BookOpen className="w-full h-full" />,
+      description: "Comprehensive educational programs and training services for skill development."
     },
     {
       title: "Creative Services",
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-full h-full">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-        </svg>
-      ),
-      description: "Innovative design solutions and creative services to enhance your brand.",
-      learnMoreLink: "/services/creative-services"
+      icon: <Palette className="w-full h-full" />,
+      description: "Innovative design solutions and creative services to enhance your brand."
+    },
+    {
+      title: "Business Process Outsourcing",
+      icon: <BarChart2 className="w-full h-full" />,
+      description: "Streamline your operations with our comprehensive BPO services."
+    },
+    {
+      title: "Digital Marketing",
+      icon: <TrendingUp className="w-full h-full" />,
+      description: "Boost your online presence with our expert digital marketing strategies."
+    },
+    {
+      title: "Legal Services",
+      icon: <Scale className="w-full h-full" />,
+      description: "Professional legal support and consultation for your business needs."
+    },
+    {
+      title: "Financial Services",
+      icon: <DollarSign className="w-full h-full" />,
+      description: "Comprehensive financial services to support your business growth."
+    },
+    {
+      title: "Real Estate Services",
+      icon: <Home className="w-full h-full" />,
+      description: "Expert real estate management and consulting services."
+    },
+    {
+      title: "Engineering & CAD",
+      icon: <Compass className="w-full h-full" />,
+      description: "Precision engineering and CAD services for your technical projects."
     }
   ];
 
   return (
-    <div className="bg-gradient-to-br from-gray-100 to-indigo-50  py-8 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <section className="bg-gradient-to-br from-gray-50 to-indigo-50 py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="flex justify-center items-center">
-          <h3 className="text-xs sm:text-sm md:text-base lg:text-sm xl:text-sm text-white inline-block bg-black py-2 px-4 rounded-full">
-            Industries We Serve
+        <div className="text-center mb-12">
+        <h3 className="text-xs sm:text-sm md:text-base lg:text-sm xl:text-sm text-white inline-block bg-black py-2 px-4 rounded-full">
+        Industries We Serve
           </h3>
-        </div>
-        <h1 className="text-3xl sm:text-4xl lg:text-4xl font-extrabold text-center mb-6 mt-4 sm:mb-16 text-gray-800">
-          <span className="text-indigo-600">Outsourced</span> Industry Categories
+          <h1 className="text-4xl font-bold text-center mt-4 text-gray-900">
+          Outsourced <span className="text-indigo-600">Industry Categories</span>
         </h1>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10">
+          
+        </div>
+        <div className="flex flex-wrap justify-center gap-8">
           {services.map((service, index) => (
             <ServiceCard key={index} {...service} />
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
