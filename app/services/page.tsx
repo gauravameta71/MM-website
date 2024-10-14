@@ -1,98 +1,260 @@
-import React from 'react';
-import { ChevronRightIcon } from 'lucide-react';
+'use client'
+import React, { useState } from 'react';
+import { ChevronRight, Check } from 'lucide-react';
 
-const ServiceCard = ({ title, description, link, icon: Icon }: {
-  title: string;
-  description: string;
-  link: string;
-  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-}) => (
-  <div className="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 group hover:-translate-y-1">
-    <div className="mb-6 text-blue-600 group-hover:text-blue-700 transition-colors duration-300">
-      <Icon className="w-12 h-12" />
+const CategoryButton = ({ name, isActive, onClick }: { name: string; isActive: boolean; onClick: () => void }) => (
+  <button
+    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 ${
+      isActive
+        ? 'bg-indigo-600 text-white'
+        : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+    }`}
+    onClick={onClick}
+  >
+    {name}
+  </button>
+);
+
+const ServiceCard = ({ name, description, features }: { name: string; description: string; features: string[] }) => (
+  <div className="bg-white rounded-lg shadow-lg overflow-hidden transition-transform duration-300 transform hover:scale-105">
+    <div className="p-6">
+      <h3 className="text-xl font-semibold text-gray-900 mb-2">{name}</h3>
+      <p className="text-gray-600 mb-4">{description}</p>
+      <ul className="space-y-2">
+        {features.map((feature, index) => (
+          <li key={index} className="flex items-center text-sm text-gray-700">
+            <Check className="w-5 h-5 text-green-500 mr-2" />
+            {feature}
+          </li>
+        ))}
+      </ul>
     </div>
-    <h3 className="text-2xl font-semibold mb-3 group-hover:text-blue-600 transition-colors duration-300">{title}</h3>
-    <p className="text-gray-600 mb-6">{description}</p>
-    <a href={link} className="text-blue-600 font-medium inline-flex items-center group">
-      Learn more
-      <ChevronRightIcon className="w-5 h-5 ml-2 group-hover:ml-3 transition-all duration-300" />
-    </a>
+    <div className="px-6 py-4 bg-gray-50">
+      <a
+        href="/quote-request-form"
+        className="block text-center text-indigo-600 hover:text-indigo-800 font-medium transition-colors duration-200"
+      >
+        Get a Quote <ChevronRight className="inline-block w-4 h-4 ml-1" />
+      </a>
+    </div>
   </div>
 );
 
-const Services = () => {
-  const services = [
-    {
-      title: "Software Development & IT Solutions",
-      description: "Elevate your business with our cutting-edge software development and IT solutions.",
-      link: "/software-it-solutions",
-      icon: (props: React.JSX.IntrinsicAttributes & React.SVGProps<SVGSVGElement>) => (
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}>
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-        </svg>
-      )
-    },
-    {
-      title: "Strategic Content Creation",
-      description: "Boost your online presence with our expert content creation services.",
-      link: "/content-creation-services",
-      icon: (props: React.JSX.IntrinsicAttributes & React.SVGProps<SVGSVGElement>) => (
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}>
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-        </svg>
-      )
-    },
-    {
-      title: "Innovative Creative Services",
-      description: "Transform your brand with our innovative creative services.",
-      link: "/creative-services",
-      icon: (props: React.JSX.IntrinsicAttributes & React.SVGProps<SVGSVGElement>) => (
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}>
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-      )
-    },
-    {
-      title: "Dissertation Writing",
-      description: "Navigate the complexities of dissertation writing with ease.",
-      link: "/dissertation",
-      icon: (props: React.JSX.IntrinsicAttributes & React.SVGProps<SVGSVGElement>) => (
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}>
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-        </svg>
-      )
-    },
-    {
-      title: "Technical Project Writing",
-      description: "We craft precision in every word, delivering technical writing services that bridge complexity with clarity.",
-      link: "/technical",
-      icon: (props: React.JSX.IntrinsicAttributes & React.SVGProps<SVGSVGElement>) => (
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}>
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      )
-    },
-    {
-      title: "Research Paper",
-      description: "Elevate your research journey with our comprehensive Research Paper services.",
-      link: "/research-paper",
-      icon: (props: React.JSX.IntrinsicAttributes & React.SVGProps<SVGSVGElement>) => (
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" {...props}>
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-        </svg>
-      )
-    }
+const PremiumOutsourcingServicesComponent = () => {
+  const [activeCategory, setActiveCategory] = useState('IT Services');
+
+  const categories = [
+    'IT Services',
+    'BPO',
+    'Creative & Design',
+    'Digital Marketing',
+    'Writing & Content',
+    'Engineering & CAD',
+    'Legal',
+    'Education',
+    'Financial',
+    'Real Estate',
+    
   ];
 
+  const services = {
+    'IT Services': [
+      {
+        name: 'Software Development',
+        description: 'Custom software solutions tailored to your business needs',
+        features: ['Agile methodology', 'Full-stack development', 'Cloud integration']
+      },
+      {
+        name: 'Cybersecurity',
+        description: 'Protect your digital assets with our advanced security solutions',
+        features: ['Threat detection', 'Penetration testing', '24/7 monitoring']
+      },
+      {
+        name: 'AI & Machine Learning',
+        description: 'Harness the power of AI to drive business growth',
+        features: ['Predictive analytics', 'Natural language processing', 'Computer vision']
+      }
+    ],
+    'BPO': [
+      {
+        name: 'Customer Support',
+        description: 'Elevate your customer experience with our support services',
+        features: ['Multilingual support', 'Omnichannel solutions', 'CRM integration']
+      },
+      {
+        name: 'Data Processing',
+        description: 'Efficient and accurate data management services',
+        features: ['Data entry', 'Data cleansing', 'Data analysis']
+      },
+      {
+        name: 'Human Resources Management',
+        description: 'Streamline your HR processes with our comprehensive services',
+        features: ['Recruitment support', 'Payroll processing', 'Performance management']
+      }
+    ],
+    'Creative & Design': [
+      {
+        name: 'UI/UX Design',
+        description: 'Create intuitive and engaging user experiences',
+        features: ['User research', 'Wireframing', 'Prototyping']
+      },
+      {
+        name: 'Graphic Design',
+        description: 'Visually stunning designs to enhance your brand',
+        features: ['Logo design', 'Marketing collateral', 'Infographics']
+      },
+      {
+        name: 'Video Production',
+        description: 'Compelling video content to engage your audience',
+        features: ['Scriptwriting', 'Animation', 'Post-production editing']
+      }
+    ],
+    'Digital Marketing': [
+      {
+        name: 'SEO Services',
+        description: 'Boost your online visibility and organic traffic',
+        features: ['Keyword research', 'On-page optimization', 'Link building']
+      },
+      {
+        name: 'Social Media Marketing',
+        description: 'Engage your audience across social platforms',
+        features: ['Content creation', 'Community management', 'Paid advertising']
+      },
+      {
+        name: 'Email Marketing',
+        description: 'Drive conversions with targeted email campaigns',
+        features: ['List management', 'Campaign design', 'Performance analytics']
+      }
+    ],
+    'Writing & Content': [
+      {
+        name: 'Content Writing',
+        description: 'Compelling content that resonates with your audience',
+        features: ['Blog posts', 'Whitepapers', 'Case studies']
+      },
+      {
+        name: 'Technical Writing',
+        description: 'Clear and concise technical documentation',
+        features: ['User manuals', 'API documentation', 'Process guides']
+      },
+      {
+        name: 'Copywriting',
+        description: 'Persuasive copy that drives action',
+        features: ['Website copy', 'Ad copy', 'Product descriptions']
+      }
+    ],
+    'Engineering & CAD': [
+      {
+        name: 'Mechanical Engineering',
+        description: 'Expert mechanical design and analysis services',
+        features: ['3D modeling', 'FEA analysis', 'Product prototyping']
+      },
+      {
+        name: 'Electrical Engineering',
+        description: 'Innovative electrical system design solutions',
+        features: ['Circuit design', 'PCB layout', 'Power systems']
+      },
+      {
+        name: 'CAD Services',
+        description: 'Precision CAD drafting and modeling',
+        features: ['2D drafting', '3D modeling', 'BIM services']
+      }
+    ],
+   
+    'Legal': [
+      {
+        name: 'Legal Research',
+        description: 'Thorough legal research and analysis',
+        features: ['Case law research', 'Statutory analysis', 'Legal memoranda']
+      },
+      {
+        name: 'Contract Management',
+        description: 'Comprehensive contract lifecycle management',
+        features: ['Contract drafting', 'Review and negotiation', 'Compliance monitoring']
+      },
+      {
+        name: 'Intellectual Property',
+        description: 'Protect and manage your intellectual property',
+        features: ['Patent searches', 'Trademark filing', 'Copyright registration']
+      }
+    ],
+    'Education': [
+      {
+        name: 'E-learning Development',
+        description: 'Create engaging online learning experiences',
+        features: ['Course design', 'Interactive content', 'LMS integration']
+      },
+      {
+        name: 'Tutoring Services',
+        description: 'Expert tutoring across various subjects',
+        features: ['One-on-one sessions', 'Group classes', 'Exam preparation']
+      },
+      {
+        name: 'Educational Content Creation',
+        description: 'Develop impactful educational materials',
+        features: ['Textbook writing', 'Educational videos', 'Assessment creation']
+      }
+    ],
+    'Financial': [
+      {
+        name: 'Bookkeeping',
+        description: 'Accurate and timely bookkeeping services',
+        features: ['Transaction recording', 'Bank reconciliation', 'Financial reporting']
+      },
+      {
+        name: 'Financial Analysis',
+        description: 'In-depth financial analysis and reporting',
+        features: ['Ratio analysis', 'Forecasting', 'Budgeting support']
+      },
+      {
+        name: 'Tax Preparation',
+        description: 'Comprehensive tax preparation and planning',
+        features: ['Individual taxes', 'Corporate taxes', 'Tax strategy']
+      }
+    ],
+    'Real Estate': [
+      {
+        name: 'Property Management',
+        description: 'Efficient management of your real estate assets',
+        features: ['Tenant screening', 'Maintenance coordination', 'Rent collection']
+      },
+      {
+        name: 'Real Estate Marketing',
+        description: 'Effective marketing strategies for properties',
+        features: ['Listing optimization', 'Virtual tours', 'Social media marketing']
+      },
+      {
+        name: 'Real Estate Analysis',
+        description: 'Thorough analysis of real estate investments',
+        features: ['Market research', 'Investment analysis', 'Property valuation']
+      }
+    ],
+    
+  };
+
   return (
-    <div className="bg-gradient-to-b from-gray-50 to-white min-h-screen py-20">
-      <div className="container mx-auto px-4">
-        <h1 className="text-5xl font-bold text-center mb-4 text-gray-800">Our Services</h1>
-        <p className="text-xl text-gray-600 text-center mb-16 max-w-3xl mx-auto">
-          Discover our range of professional services tailored to elevate your business and academic pursuits.
+    <div className="bg-gradient-to-b from-indigo-100 to-white py-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <h2 className="text-4xl font-extrabold text-gray-900 text-center mb-8">
+          Premium Outsourcing Services
+        </h2>
+        <p className="text-xl text-gray-600 text-center mb-12 max-w-3xl mx-auto">
+          Elevate your business with our comprehensive range of professional outsourcing solutions. 
+          From cutting-edge IT services to creative design, we've got you covered.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {services.map((service, index) => (
+        
+        <div className="flex flex-wrap justify-center gap-4 mb-12">
+          {categories.map((category) => (
+            <CategoryButton
+              key={category}
+              name={category}
+              isActive={activeCategory === category}
+              onClick={() => setActiveCategory(category)}
+            />
+          ))}
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {services[activeCategory as keyof typeof services]?.map((service, index) => (
             <ServiceCard key={index} {...service} />
           ))}
         </div>
@@ -101,4 +263,4 @@ const Services = () => {
   );
 };
 
-export default Services;
+export default PremiumOutsourcingServicesComponent;
