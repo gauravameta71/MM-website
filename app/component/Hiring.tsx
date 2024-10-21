@@ -11,18 +11,21 @@ const HiringBanner = () => {
   ];
 
   return (
-    <div className="flex flex-col items-center justify-center bg-blue-100 py-10">
-      <h1 className="text-2xl md:text-4xl font-bold mb-4">Source smarter. Hire faster.</h1>
-      <h2 className="text-xl md:text-2xl mb-6">Spend less</h2>
+    <div className="flex flex-col items-center justify-center bg-white shadow-lg py-10 rounded-lg">
+      <h1 className="text-2xl md:text-4xl font-bold mb-2 text-gray-900 text-center">Source smarter. Hire faster.</h1>
+      <h2 className="text-xl md:text-2xl mb-6 text-gray-700 text-center">Spend less</h2>
       <div className="flex mb-6">
         {avatars.map((avatar, index) => (
-          <div key={index} className="w-10 h-10 md:w-16 md:h-16 rounded-full overflow-hidden mx-1">
+          <div key={index} className="w-10 h-10 md:w-16 md:h-16 rounded-full overflow-hidden border-2 border-white shadow-md mx-1">
             <Image src={avatar} alt={`Profile ${index + 1}`} width={64} height={64} />
           </div>
         ))}
       </div>
       <a href="/hire">
-      <button className="bg-indigo-600 text-white py-1 px-2 rounded-full text-sm">Start Hiring</button></a>
+        <button className="bg-indigo-600 text-white py-2 px-4 rounded-full text-sm transition duration-300 hover:bg-indigo-700">
+          Start Hiring
+        </button>
+      </a>
     </div>
   );
 };

@@ -3,21 +3,21 @@ import Image from 'next/image';
 
 const HowItWorks: React.FC = () => {
   return (
-    <div className="bg-indigo-800 text-white p-8">
+    <div className="bg-white p-8">
       <div className="container mx-auto">
         <div className="flex justify-center items-center">
           <h3 className="text-xs sm:text-sm md:text-base lg:text-sm xl:text-sm text-white inline-block bg-black py-2 px-4 rounded-full">
             How it Works
           </h3>
         </div>
-        <h1 className="text-4xl font-bold mb-8 pt-4">
+        <h1 className="text-4xl flex justify-center font-bold mb-8 pt-4 text-gray-900">
           4 Simple Steps to Your Dedicated Outsourced Staff
         </h1>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Left side: Collage Images */}
           <div className="relative grid grid-cols-2 gap-4">
-            <div className="relative w-full h-48 md:h-72 overflow-hidden rounded-lg shadow-lg">
+            <div className="relative w-full h-48 md:h-72 overflow-hidden rounded-lg shadow-md transition-shadow duration-300 hover:shadow-lg">
               <Image 
                 src="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
                 alt="Random image 5" 
@@ -26,7 +26,7 @@ const HowItWorks: React.FC = () => {
                 className="rounded-lg"
               />
             </div>
-            <div className="relative w-full h-48 md:h-72 overflow-hidden rounded-lg shadow-lg">
+            <div className="relative w-full h-48 md:h-72 overflow-hidden rounded-lg shadow-md transition-shadow duration-300 hover:shadow-lg">
               <Image 
                 src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2968&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
                 alt="Random image 2" 
@@ -61,8 +61,8 @@ const HowItWorks: React.FC = () => {
                   <span className="absolute text-lg font-bold">{index + 1}</span>
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold mb-2">{step.title}</h3>
-                  <p className="text-gray-300">{step.description}</p>
+                  <h3 className="text-xl font-bold mb-2 text-gray-900">{step.title}</h3>
+                  <p className="text-gray-600">{step.description}</p>
                 </div>
               </div>
             ))}

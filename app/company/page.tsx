@@ -5,23 +5,17 @@ const Page = () => {
     return (
         <>
             {/* Heading */}
-            <div className="flex items-center text-white py-4 px-4 md:px-8">
-                {/* Back Button */}
-                {/* <a href="/" className="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50">
-                    <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                        <path fillRule="evenodd" d="M7.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l2.293 2.293a1 1 0 010 1.414z" clipRule="evenodd"></path>
-                    </svg>
-                    Back
-                </a> */}
+            <div className="flex items-center pt-28  text-white py-4 px-4 md:px-8">
+                {/* Back Button (commented out) */}
             </div>
 
             <div className="mb-4 pl-6">
                 <div className="text-center">
                 <h2 className="text-3xl font-extrabold leading-tight text-gray-900">
-                    About Company
+                    Expert Outsourcing Solutions
                 </h2>
                 <p className="mb-12 text-lg text-gray-500">
-                    Here are a few of the awesome services we provide.
+                    Elevate your business with our comprehensive range of professional outsourcing services.
                 </p>
                 </div>
             </div>
@@ -36,10 +30,10 @@ const Page = () => {
                             </h3>
                         </div>
                         <h2 className="text-xl sm:text-2xl font-extrabold leading-tight text-gray-900">
-                            We know efficiency, we know precision. We are service specialists.
+                            Unlock efficiency with our tailored outsourcing services.
                         </h2>
                         <p className="mt-4 text-sm text-gray-500">
-                            We excel in efficiency, we master precision. We are your premier outsourcing service specialists.
+                            From content creation to administrative support, we've got you covered.
                         </p>
                     </div>
 
@@ -47,7 +41,7 @@ const Page = () => {
                         <div className="mb-6 sm:w-1/2">
                             <Image
                                 src="/assets/wrw3.png"
-                                alt="Text 1"
+                                alt="Outsourcing Services"
                                 layout="responsive"
                                 width={700}
                                 height={400}
@@ -57,7 +51,7 @@ const Page = () => {
                         <div className="mb-6 sm:w-1/2">
                             <Image
                                 src="/assets/wrw2.jpg"
-                                alt="Text 2"
+                                alt="Professional Support"
                                 layout="responsive"
                                 width={700}
                                 height={600}
@@ -68,10 +62,10 @@ const Page = () => {
 
                     <div className="bg-gray-100 p-6 rounded-lg shadow-lg mt-8">
                         <h1 className="text-lg sm:text-xl font-bold text-center text-black">
-                            Choose MindMosaic for Your Journey!
+                            Choose Us for Seamless Business Growth!
                         </h1>
                         <p className="mt-4 text-gray-700 text-center text-sm">
-                            MindMosaic is your trusted partner in achieving business success through efficiency, precision, and reliability.
+                            We are your trusted partner in achieving business success through efficient and reliable outsourcing solutions.
                         </p>
                     </div>
                 </div>
@@ -82,19 +76,18 @@ const Page = () => {
                 <div className="max-w-screen-lg mx-auto">
                     <div className="bg-indigo-100 p-6 rounded-lg shadow-md">
                         <h2 className="text-xl sm:text-2xl font-bold text-black pb-4">
-                            What We Do
+                            Our Services
                         </h2>
                         <p className="text-sm text-black">
-                            At MindMosaic, we specialize in providing comprehensive outsourcing solutions across various domains. Since our inception in 2023, we have been committed to delivering exceptional services in the following areas:
+                            We specialize in providing comprehensive outsourcing solutions across various domains:
                             <br /><br />
-                            <span className="font-bold">Software and IT Services:</span> Our team excels in providing tailored IT solutions, from software development to IT support, ensuring your business operates seamlessly.
+                            <span className="font-bold">Content Creation:</span> High-quality writing, editing, and multimedia production to effectively communicate your message.
                             <br /><br />
-                            <span className="font-bold">Content Creation:</span> We offer a range of content creation services, including writing, editing, and multimedia production, to help you effectively communicate your message.
+                            <span className="font-bold">Administrative Support:</span> Efficient handling of day-to-day tasks, allowing you to focus on core business activities.
                             <br /><br />
-                             {/* eslint-disable-next-line react/no-unescaped-entities */}
-                            <span className="font-bold">Creative Services:</span> Our creative team brings innovative ideas to life, offering services in design, branding, and other creative fields to enhance your brand's identity.
+                            <span className="font-bold">IT Services:</span> Cutting-edge technology solutions, from software development to IT support, ensuring seamless operations.
                             <br /><br />
-                            <span className="font-bold">Education and Training:</span> We provide specialized educational and training services to support your professional development and organizational growth.
+                            <span className="font-bold">Creative Design:</span> Innovative design services to enhance your brand identity and visual communication.
                         </p>
                     </div>
                 </div>
@@ -109,31 +102,31 @@ const Page = () => {
                         </h3>
                     </div>
                     <p className="text-lg sm:text-xl font-semibold leading-8 text-gray-900">
-                        About MindMosaic
+                        About Our Company
                     </p>
                 </div>
                 <div className="flex flex-col sm:flex-row gap-4">
                     <div className="p-6 rounded-lg shadow-md flex-1 bg-indigo-100">
                         <h2 className="text-xl sm:text-2xl font-semibold text-black">
-                            About Company
+                            Our Expertise
                         </h2>
                         <p className="mt-2 text-sm text-black">
-                            MindMosaic, a dynamic organization founded in 2023 by Gaurav Ameta and Nikhil Ameta, is dedicated to providing top-notch outsourcing services. Based in Bruche, England, our company excels in delivering solutions in software and IT, content creation, creative services, and education and training. We are committed to excellence, quality, and customer satisfaction, and we continuously refine our services based on feedback to better serve our clients.
+                            We are a dynamic organization dedicated to providing top-notch outsourcing services. Our team of experts excels in delivering solutions in content creation, administrative support, IT services, and creative design. We are committed to excellence, quality, and customer satisfaction, continuously refining our services based on client feedback.
                         </p>
                     </div>
 
                     <div className="p-6 rounded-lg shadow-md flex-1 bg-indigo-100">
                         <h2 className="text-xl sm:text-2xl font-semibold text-black">
-                            Who We Are
+                            Our Mission
                         </h2>
                         <p className="mt-2 text-sm text-black">
-                            Founded in 2023, MindMosaic is a premier outsourcing service provider based in Bruche, England. Our team of over 200 professionals excels in delivering customized solutions to streamline business operations globally.
+                            Our mission is to drive business success with efficient and reliable outsourcing services tailored to your needs.
                             <br /><br />
-                            <span className="font-bold">Our Mission:</span> To drive business success with efficient and reliable outsourcing services tailored to your needs.
+                            <span className="font-bold">Global Reach:</span> We support businesses worldwide with innovative solutions and a commitment to excellence.
                             <br /><br />
-                            <span className="font-bold">Our Expertise:</span> We offer a wide range of services, from administrative support to complex project management, ensuring top-notch quality and client satisfaction.
+                            <span className="font-bold">Client-Centric Approach:</span> We prioritize understanding your unique requirements to deliver customized outsourcing solutions.
                             <br /><br />
-                            <span className="font-bold">Global Reach:</span> Our services extend worldwide, supporting businesses with innovative solutions and a commitment to excellence.
+                            <span className="font-bold">Continuous Improvement:</span> We stay at the forefront of industry trends to provide cutting-edge outsourcing services.
                         </p>
                     </div>
                 </div>

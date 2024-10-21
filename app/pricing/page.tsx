@@ -12,7 +12,7 @@ const services: Service[] = [
   {
     name: "IT Services",
     price: 69,
-    description: "Comprehensive IT solutions for your business",
+    description: "Comprehensive IT solutions for your business  ",
     features: ["24/7 Support", "Cloud Solutions", "Network Security", "Hardware Maintenance"]
   },
   {
@@ -73,7 +73,7 @@ const services: Service[] = [
 
 const PricingComponent: React.FC = () => {
   return (
-    <div className="container mx-auto px-4 py-16 bg-gray-100">
+    <div className="container mx-auto px-4 py-16 bg-gray-100 pt-28">
       <h2 className="text-4xl font-bold text-center mb-4 text-gray-800">Our Services</h2>
       <p className="text-center text-gray-600 mb-12">Professional solutions tailored to your needs</p>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

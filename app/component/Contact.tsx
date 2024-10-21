@@ -42,7 +42,7 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="container mx-auto p-4 sm:p-6 lg:p-8">
+    <div className="container mx-auto p-4 t-[300px] sm:p-6 lg:p-8">
       <div className="flex justify-center items-center mb-6">
         <h3 className="text-xs sm:text-sm md:text-base lg:text-xs xl:text-xs text-white inline-block bg-black py-2 px-4 rounded-full">
           Contact Us

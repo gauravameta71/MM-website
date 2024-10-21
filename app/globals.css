@@ -2,3 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+html, body, #__next {
+  height: 100%; /* Ensure full height */
+  margin: 0; /* Remove default margin */
+}
+
+main {
+  min-height: calc(100vh - var(--navbar-height)); /* Adjust this as needed */
+}
+
+:root {
+  --navbar-height: 64px; /* Adjust this value if your navbar height changes */
+}

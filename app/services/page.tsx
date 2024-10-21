@@ -4,11 +4,10 @@ import { ChevronRight, Check } from 'lucide-react';
 
 const CategoryButton = ({ name, isActive, onClick }: { name: string; isActive: boolean; onClick: () => void }) => (
   <button
-    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 ${
-      isActive
+    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 ${isActive
         ? 'bg-indigo-600 text-white'
         : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-    }`}
+      }`}
     onClick={onClick}
   >
     {name}
@@ -54,7 +53,7 @@ const PremiumOutsourcingServicesComponent = () => {
     'Education',
     'Financial',
     'Real Estate',
-    
+
   ];
 
   const services = {
@@ -160,7 +159,7 @@ const PremiumOutsourcingServicesComponent = () => {
         features: ['2D drafting', '3D modeling', 'BIM services']
       }
     ],
-   
+
     'Legal': [
       {
         name: 'Legal Research',
@@ -229,20 +228,20 @@ const PremiumOutsourcingServicesComponent = () => {
         features: ['Market research', 'Investment analysis', 'Property valuation']
       }
     ],
-    
+
   };
 
   return (
-    <div className="bg-gradient-to-b from-indigo-100 to-white py-16 px-4 sm:px-6 lg:px-8">
+    <div className="bg-gradient-to-b from-indigo-100 to-white py-16 px-4 pt-28 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl font-extrabold text-gray-900 text-center mb-8">
+        <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 text-center mb-6 md:mb-8 px-4">
           Premium Outsourcing Services
         </h2>
-        <p className="text-xl text-gray-600 text-center mb-12 max-w-3xl mx-auto">
-          Elevate your business with our comprehensive range of professional outsourcing solutions. 
+        <p className="text-lg md:text-xl text-gray-600 text-center mb-8 md:mb-12 max-w-3xl mx-auto px-4">
+          Elevate your business with our comprehensive range of professional outsourcing solutions.
           From cutting-edge IT services to creative design, we've got you covered.
         </p>
-        
+
         <div className="flex flex-wrap justify-center gap-4 mb-12">
           {categories.map((category) => (
             <CategoryButton

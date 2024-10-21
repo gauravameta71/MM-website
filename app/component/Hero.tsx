@@ -1,46 +1,70 @@
-"use client";
-
-import { useState, useRef, useEffect } from 'react';
+'use client'
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import Head from 'next/head';
+import LottieAnimation from './LottieAnimation'; // Import the LottieAnimation component
 
 const Hero = () => {
+    const [isVisible, setIsVisible] = useState(false);
+
+    useEffect(() => {
+        setIsVisible(true);
+    }, []);
+
+    const fadeInUp = {
+        hidden: { opacity: 0, y: 20 },
+        visible: { opacity: 1, y: 0 }
+    };
+
     return (
-        <div className='h-full pl-6 pr-6 pt-4'>
+        <div className='relative min-h-screen bg-gradient-to-b from-blue-100 to-white text-gray-900 lg:bg-white'>
             <Head>
-                <title>Expert Outsourcing Solutions | Reliable & Cost-Effective Services</title>
-                <meta name="description" content="Discover top-notch outsourcing services designed to streamline your business operations. Our expert team offers reliable and cost-effective solutions to meet your needs. Explore our range of services and boost your business efficiency today!" />
+                <title>Expert Solutions for Business Growth</title>
+                <meta name="description" content="Tailored outsourcing solutions designed to enhance your business growth and streamline operations." />
                 <link rel="icon" href="/favicon.ico" />
             </Head>
-            <div className="border-blue-500 rounded-xl h-[680px] relative">
-                <main className="relative h-full rounded-xl overflow-hidden">
-                    <video
-                        autoPlay
-                        loop
-                        muted
-                        className="absolute inset-0 w-full h-full object-cover"
-                        style={{ zIndex: -1 }}
-                    >
-                        <source src="https://cdn.pixabay.com/video/2016/05/12/3132-166335897_large.mp4" type="video/mp4" />
-                        Your browser does not support the video tag.
-                    </video>
 
-                    <div className="absolute inset-0 bg-black opacity-50"></div>
-                    <div className="relative z-10 flex flex-col items-center justify-center h-full text-white text-center px-4">
-                        <h1 className="text-2xl sm:text-2xl md:text-4xl font-bold mb-4">Expert Outsourcing Solutions for Seamless Business Growth</h1>
-                        <p className="text-md mb-6 text-sm">Unlock Efficiency with Our Tailored Outsourcing Services. From Content Creation to Administrative Support, We have Got You Covered.</p>
-                        <div className="space-x-2 sm:space-x-4 flex flex-wrap justify-center">
-                            <a href="/services" className="relative inline-flex items-center justify-start px-4 py-2 overflow-hidden font-medium transition-all bg-white rounded hover:bg-white group">
-                                <span className="w-40 h-40 rounded rotate-[-40deg] bg-indigo-600 absolute bottom-0 left-0 -translate-x-full ease-out duration-500 transition-all translate-y-full mb-7 ml-7 group-hover:ml-0 group-hover:mb-24 group-hover:translate-x-0"></span>
-                                <span className="relative w-full text-left text-black transition-colors duration-300 ease-in-out group-hover:text-white">Explore Services</span>
-                            </a>
-                            <a href="/contact" className="relative inline-flex items-center justify-start px-4 py-2 overflow-hidden font-medium transition-all bg-white rounded hover:bg-white group">
-                                <span className="w-40 h-40 rounded rotate-[-40deg] bg-indigo-600 absolute bottom-0 left-0 -translate-x-full ease-out duration-500 transition-all translate-y-full mb-7 ml-7 group-hover:ml-0 group-hover:mb-24 group-hover:translate-x-0"></span>
-                                <span className="relative w-full text-left text-black transition-colors duration-300 ease-in-out group-hover:text-white">Contact</span>
-                            </a>
-                        </div>
-                    </div>
-                </main>
-            </div>
+            {/* Lottie Animation */}
+            <LottieAnimation className={undefined} />
+
+            <main className="h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-10 pb-10 lg:pt-20 lg:pb-20 z-10">
+                <motion.div
+                    initial="hidden"
+                    animate={isVisible ? "visible" : "hidden"}
+                    variants={{ visible: { transition: { staggerChildren: 0.2 } } }}
+                    className="text-center max-w-3xl"
+                >
+                    <motion.h1 
+                        className="text-5xl font-semibold mb-2"
+                        variants={fadeInUp}
+                    >
+                        Outsourcing Simplified
+                    </motion.h1>
+                    <motion.h2 
+                        className="text-3xl font-light mb-4"
+                        variants={fadeInUp}
+                    >
+                        Streamline. Optimize. Grow.
+                    </motion.h2>
+                    <motion.p 
+                        className="text-lg mb-6"
+                        variants={fadeInUp}
+                    >
+                        Expert services that adapt to your business needs. We make outsourcing simple, so you can focus on what matters.
+                    </motion.p>
+                    <motion.div 
+                        className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4"
+                        variants={fadeInUp}
+                    >
+                        <a href="/services" className="px-6 py-3 bg-indigo-600 text-white rounded-full font-medium hover:bg-indigo-700 transition duration-300">
+                            Our Services
+                        </a>
+                        <a href="/contact" className="px-6 py-3 border-2 border-indigo-600 text-indigo-600 rounded-full font-medium hover:bg-indigo-600 hover:text-white transition duration-300">
+                            Get in Touch
+                        </a>
+                    </motion.div>
+                </motion.div>
+            </main>
         </div>
     );
 }
