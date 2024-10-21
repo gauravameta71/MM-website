@@ -19,8 +19,10 @@ const Hero = () => {
     return (
         <div className='relative min-h-screen bg-gradient-to-b from-blue-100 to-white text-gray-900 lg:bg-white'>
             <Head>
-                <title>Expert Solutions for Business Growth</title>
-                <meta name="description" content="Tailored outsourcing solutions designed to enhance your business growth and streamline operations." />
+                <title>Expert Outsourcing Solutions for Business Growth</title>
+                <meta name="description" content="Tailored outsourcing solutions designed to enhance your business growth and streamline operations. Our expert services simplify the outsourcing process for companies of all sizes." />
+                <meta name="keywords" content="outsourcing, business solutions, streamline operations, expert services, business growth" />
+                <meta name="author" content="AscendMind United" />
                 <link rel="icon" href="/favicon.ico" />
             </Head>
 
@@ -35,19 +37,19 @@ const Hero = () => {
                     className="text-center max-w-3xl"
                 >
                     <motion.h1 
-                        className="text-5xl font-semibold mb-2"
+                        className="text-4xl sm:text-5xl font-semibold mb-2"
                         variants={fadeInUp}
                     >
                         Outsourcing Simplified
                     </motion.h1>
                     <motion.h2 
-                        className="text-3xl font-light mb-4"
+                        className="text-2xl sm:text-3xl font-light mb-4"
                         variants={fadeInUp}
                     >
                         Streamline. Optimize. Grow.
                     </motion.h2>
                     <motion.p 
-                        className="text-lg mb-6"
+                        className="text-base sm:text-lg mb-6"
                         variants={fadeInUp}
                     >
                         Expert services that adapt to your business needs. We make outsourcing simple, so you can focus on what matters.
