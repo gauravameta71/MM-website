@@ -86,12 +86,13 @@ const OutsourcedServices: React.FC = () => {
     <section className="bg-gradient-to-br from-gray-50 to-indigo-50 py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
-          <h3 className="text-xs sm:text-sm md:text-base lg:text-sm xl:text-sm text-white inline-block bg-black py-2 px-4 rounded-full">
-            Industries We Serve
-          </h3>
-          <h1 className="text-4xl font-bold text-center mt-4 text-gray-900">
-            Outsourced <span className="text-indigo-600">Industry Categories</span>
-          </h1>
+        <h3 className="text-xs sm:text-sm md:text-base lg:text-base xl:text-base text-white inline-block bg-black py-2 px-4 rounded-full">
+  Industries We Serve
+</h3>
+<h1 className="text-3xl sm:text-3xl md:text-4xl lg:text-4xl font-bold text-center mt-4 text-gray-900">
+  Outsourced <span className="text-indigo-600">Industry Categories</span>
+</h1>
+
         </div>
         <div className="flex flex-wrap justify-center gap-8">
           {services.slice(0, services.length - 1).map((service, index) => (

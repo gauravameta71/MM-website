@@ -1,112 +1,64 @@
 import React from "react";
-import Link from "next/link";
 
 const Privacy = () => {
   return (
-    <div className="mb-8 mx-auto mt-8 p-4 lg:ml-32 lg:mr-32 sm:ml-8 sm:mr-8 ml-8 mr-8 bg-gray-200 shadow-lg rounded-lg">
-      <div className="mb-4">
-        <Link href="/" legacyBehavior>
-          <a className="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50">
-            <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-              <path fillRule="evenodd" d="M7.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l2.293 2.293a1 1 0 010 1.414z" clipRule="evenodd"></path>
-            </svg>
-            Back
-          </a>
-        </Link>
-      </div>
-      <h1 className="text-2xl font-bold mb-4 text-black bg-gray-200">
-        Privacy and Policy - MindMosaic
-      </h1>
+    <div className="flex flex-col items-center bg-white text-black min-h-screen p-8 pt-28">
+      <h1 className="text-3xl font-bold mb-6">Privacy Policy - MindMosaic</h1>
 
-      <section className="mb-4 bg-gray-200">
-        <h2 className="text-lg font-bold mb-2 text-black bg-gray-200">
-          1. Introduction
-        </h2>
-        <p className="text-black bg-gray-200">
+      <section className="w-full max-w-4xl bg-gray-100 rounded-lg shadow-lg p-8 mb-8">
+        <h2 className="text-2xl font-semibold mb-4">1. Introduction</h2>
+        <p className="text-base leading-6 mb-4">
           Welcome to MindMosaic, your trusted provider of assignment services.
-          At MindMosaic, we are committed to safeguarding the privacy of our
-          users. This Privacy Policy outlines how we collect, use, disclose, and
-          protect your personal information when you use our website and
-          services.
+          We are committed to safeguarding the privacy of our users. This Privacy Policy outlines how we collect, use, disclose, and protect your personal information when you use our website and services.
         </p>
-        <br />
-        <h2 className="text-lg font-bold mb-2 text-black bg-gray-200">
-          2. Information We Collect
-        </h2>
-        <p className="text-black bg-gray-200">
-          We may collect personal information from you when you use our website
-          or avail yourself of our assignment services. This information may
-          include, but is not limited to:
-          <br />
-          <br />
-          <ul className="font-semibold bg-gray-200">
-            <li className="bg-gray-200">1. Name</li>
-            <li className="bg-gray-200">2. Email</li>
-            <li className="bg-gray-200">3. Address</li>
-            <li className="bg-gray-200">4. Contact Details</li>
-            <li className="bg-gray-200">6. Academic Details</li>
-            <li className="bg-gray-200">7. Payment Information</li>
-          </ul>
+
+        <h2 className="text-2xl font-semibold mb-4">2. Information We Collect</h2>
+        <p className="text-base leading-6 mb-4">
+          We may collect personal information from you when you use our website or avail yourself of our assignment services. This information may include, but is not limited to:
         </p>
-        <br />
-        <h2 className="text-lg font-bold mb-2 text-black bg-gray-200">
-          3. How We Use Your Information
-        </h2>
-        <p className="text-black bg-gray-200">
-          To request our services, you must provide accurate and complete
-          information, including assignment details, deadlines, and any specific
-          requirements. MindMosaic reserves the right to refuse service if we
-          believe the request violates any academic integrity policies.
+        <ul className="list-disc list-inside mb-4">
+          <li>Name</li>
+          <li>Email</li>
+          <li>Address</li>
+          <li>Contact Details</li>
+          <li>Academic Details</li>
+          <li>Payment Information</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mb-4">3. How We Use Your Information</h2>
+        <p className="text-base leading-6 mb-4">
+          To request our services, you must provide accurate and complete information, including assignment details, deadlines, and any specific requirements. MindMosaic reserves the right to refuse service if we believe the request violates any academic integrity policies.
         </p>
-        <br />
-        <h2 className="text-lg font-bold mb-2 text-black bg-gray-200">
-          4. Payment
-        </h2>
-        <p className="text-black bg-gray-200">
+
+        <h2 className="text-2xl font-semibold mb-4">4. Payment</h2>
+        <p className="text-base leading-6 mb-4">
           We use the collected information for the following purposes:
-          <br />
-          <br />
-          <ul className="font-semibold">
-            <li className="bg-gray-200">1. To provide and improve our assignment services</li>
-            <li className="bg-gray-200">2. To process payments and prevent fraud</li>
-            <li className="bg-gray-200">3. To personalize your user experience</li>
-            <li className="bg-gray-200">4. To comply with legal obligations</li>
-          </ul>
         </p>
-        <br />
-        <h2 className="text-lg font-bold mb-2 text-black bg-gray-200">
-          4. Information Sharing and Disclosure
-        </h2>
-        <p className="text-black bg-gray-200">
-          We do not sell, trade, or otherwise transfer your personal information
-          to outside parties. However, we may share your information with
-          trusted third parties who assist us in operating our website,
-          conducting our business, or providing services to you, as long as
-          those parties agree to keep this information confidential.
+        <ul className="list-disc list-inside mb-4">
+          <li>To provide and improve our assignment services</li>
+          <li>To process payments and prevent fraud</li>
+          <li>To personalize your user experience</li>
+          <li>To comply with legal obligations</li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mb-4">5. Information Sharing and Disclosure</h2>
+        <p className="text-base leading-6 mb-4">
+          We do not sell, trade, or otherwise transfer your personal information to outside parties. However, we may share your information with trusted third parties who assist us in operating our website, conducting our business, or providing services to you, as long as those parties agree to keep this information confidential.
         </p>
-        <br />
-        <h2 className="text-lg font-bold mb-2 text-black bg-gray-200">5. Security</h2>
-        <p className="text-black bg-gray-200">
-          We take appropriate measures to protect your personal information from
-          unauthorized access, disclosure, alteration, and destruction. We use
-          industry-standard security protocols and technology to ensure the
-          security of your data.
+
+        <h2 className="text-2xl font-semibold mb-4">6. Security</h2>
+        <p className="text-base leading-6 mb-4">
+          We take appropriate measures to protect your personal information from unauthorized access, disclosure, alteration, and destruction. We use industry-standard security protocols and technology to ensure the security of your data.
         </p>
-        <br />
-        <h2 className="text-lg font-bold mb-2 text-black bg-gray-200">
-          6. Cookies and Tracking Technologies
-        </h2>
-        <p className="text-black bg-gray-200">
-          Our website may use cookies and similar tracking technologies to
-          enhance your user experience. You have the option to control cookies
-          through your browser settings, but please note that disabling cookies
-          may affect the functionality of our website.
+
+        <h2 className="text-2xl font-semibold mb-4">7. Cookies and Tracking Technologies</h2>
+        <p className="text-base leading-6 mb-4">
+          Our website may use cookies and similar tracking technologies to enhance your user experience. You have the option to control cookies through your browser settings, but please note that disabling cookies may affect the functionality of our website.
         </p>
-        <br />
-        <h2 className="text-lg font-bold mb-2 text-black bg-gray-200">7. Contact Us</h2>
-        <p className="text-black bg-gray-200">
-          If you have any questions or concerns regarding our Privacy Policy,
-          please contact us at nick@themindmosaic.com.
+
+        <h2 className="text-2xl font-semibold mb-4">8. Contact Us</h2>
+        <p className="text-base leading-6 mb-4">
+          If you have any questions or concerns regarding our Privacy Policy, please contact us at <a href="mailto:nick@themindmosaic.com" className="text-blue-500 underline">nick@themindmosaic.com</a>.
         </p>
       </section>
     </div>

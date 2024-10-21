@@ -10,7 +10,7 @@ const HowItWorks: React.FC = () => {
             How it Works
           </h3>
         </div>
-        <h1 className="text-4xl flex justify-center font-bold mb-8 pt-4 text-gray-900">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl flex justify-center font-bold mb-8 pt-4 text-gray-900">
           4 Simple Steps to Your Dedicated Outsourced Staff
         </h1>
         
@@ -20,7 +20,7 @@ const HowItWorks: React.FC = () => {
             <div className="relative w-full h-48 md:h-72 overflow-hidden rounded-lg shadow-md transition-shadow duration-300 hover:shadow-lg">
               <Image 
                 src="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
-                alt="Random image 5" 
+                alt="Collage image 1" 
                 layout="fill" 
                 objectFit="cover" 
                 className="rounded-lg"
@@ -29,7 +29,7 @@ const HowItWorks: React.FC = () => {
             <div className="relative w-full h-48 md:h-72 overflow-hidden rounded-lg shadow-md transition-shadow duration-300 hover:shadow-lg">
               <Image 
                 src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2968&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
-                alt="Random image 2" 
+                alt="Collage image 2" 
                 layout="fill" 
                 objectFit="cover" 
                 className="rounded-lg"
@@ -61,8 +61,8 @@ const HowItWorks: React.FC = () => {
                   <span className="absolute text-lg font-bold">{index + 1}</span>
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold mb-2 text-gray-900">{step.title}</h3>
-                  <p className="text-gray-600">{step.description}</p>
+                  <h3 className="text-lg sm:text-xl font-bold mb-2 text-gray-900">{step.title}</h3>
+                  <p className="text-gray-600 text-sm sm:text-base">{step.description}</p>
                 </div>
               </div>
             ))}
