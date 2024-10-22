@@ -23,6 +23,7 @@ const Hero = () => {
                 <meta name="description" content="Tailored outsourcing solutions designed to enhance your business growth and streamline operations. Our expert services simplify the outsourcing process for companies of all sizes." />
                 <meta name="keywords" content="outsourcing, business solutions, streamline operations, expert services, business growth" />
                 <meta name="author" content="AscendMind United" />
+                <meta name="google-site-verification" content="U4IaW2S3zF8nVOWbFClhYFpOTiPs34LtCei1pT8TByA" />
                 <link rel="icon" href="/favicon.ico" />
             </Head>
 
