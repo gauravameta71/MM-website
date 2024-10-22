@@ -107,7 +107,7 @@ const QuoteRequestForm: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto my-10 p-6 bg-white shadow-lg rounded-lg">
+    <div className="max-w-4xl mx-auto my-10 p-6 bg-white shadow-lg rounded-lg mt-28">
       <h1 className="text-3xl font-bold text-gray-800 mb-6">Get a Custom Quote for Our Premium Outsourcing Services</h1>
       <p className="text-gray-600 mb-8">
         Looking for reliable and professional outsourcing solutions? We're here to help! Fill out the form below to receive a customized quote for the services you need. Our team will get back to you promptly with the best solutions tailored to your business.
