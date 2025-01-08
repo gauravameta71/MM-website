@@ -111,8 +111,7 @@ const Page = () => {
                             Our Expertise
                         </h2>
                         <p className="mt-2 text-sm text-black">
-                            We are a dynamic organization dedicated to providing top-notch outsourcing services. Our team of experts excels in delivering solutions in content creation, administrative support, IT services, and creative design. We are committed to excellence, quality, and customer satisfaction, continuously refining our services based on client feedback.
-                        </p>
+                        Moryn Network is a leading outsourcing company dedicated to delivering high-quality, customized solutions across a wide range of industries. Our team of experts is committed to providing innovative, efficient, and scalable services that meet the unique needs of businesses worldwide. We leverage advanced technology, industry best practices, and a client-centric approach to ensure top-tier quality and customer satisfaction. At Moryn Network, we continuously refine our offerings based on valuable client feedback to help your business thrive in a competitive global market. Partner with us for reliable, cost-effective outsourcing solutions that drive growth and success.                        </p>
                     </div>
 
                     <div className="p-6 rounded-lg shadow-md flex-1 bg-indigo-100">

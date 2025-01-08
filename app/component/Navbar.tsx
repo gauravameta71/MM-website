@@ -55,8 +55,8 @@ const Navbar = () => {
                 <div className="mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex justify-between items-center h-16">
                         <Link href="/" className="flex items-center">
-                            <Image src="/MM.png" alt="MindMosaic Logo" width={40} height={40} className="mr-2" />
-                            <span className="text-2xl sm:text-3xl font-semibold text-black">MindMosaic.</span>
+                            <Image src="/Moryn.png" alt="Moryn Logo" width={40} height={40} className="mr-2" />
+                            <span className="text-2xl sm:text-3xl font-semibold text-black">MORYN</span>
                         </Link>
                         <div className="hidden md:flex items-center space-x-6">
                             {navItems.map((item) => (

@@ -46,8 +46,8 @@ const Footer: React.FC = () => {
           className="mb-8"
         >
           <Link href="/" className="flex items-center">
-            <Image src="/MM.png" alt="MindMosaic Logo" width={40} height={40} className="mr-2" />
-            <span className="text-2xl font-semibold text-[#1d1d1f]">MindMosaic.</span>
+            <Image src="/Moryn.png" alt="MindMosaic Logo" width={40} height={40} className="mr-2" />
+            <span className="text-2xl font-semibold text-[#1d1d1f]">Moryn Network</span>
           </Link>
           <p className="mt-4 text-sm text-[#424245] max-w-md">
             Empowering minds through innovative mosaics of knowledge and growth. Join us on an extraordinary journey of self-discovery and personal transformation.
@@ -96,7 +96,7 @@ const Footer: React.FC = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.8 }}
           >
-            © 2024 <Link href="/" className="hover:underline">MindMosaic!™</Link>. All Rights Reserved.
+            © 2025 <Link href="/" className="hover:underline">Moryn Network™</Link>. All Rights Reserved.
           </MotionDiv>
           <MotionDiv
             initial={{ opacity: 0 }}

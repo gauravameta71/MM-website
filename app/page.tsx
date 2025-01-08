@@ -9,6 +9,7 @@ import Testimonial from './component/Testimonial'
 import HowItWorks from './component/HowItWork'
 // import Footer from './component/Footer'
 import HiringBanner from './component/Hiring'
+import SubCompanies from './component/SubCompanies'
 
 
 
@@ -22,6 +23,7 @@ const page = () => {
       <OutsourcedServices/>
       <HowItWorks/>
       <Testimonial/>
+      <SubCompanies/>
       <Contact/>
       <HiringBanner/>
      

@@ -9,10 +9,10 @@ import Navbar from "./component/Navbar";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "MindMosaic.",
+  title: "MORYN",
   description: "An Outsourcing service providers.",
   icons: {
-    icon: '/assets/mm.png'
+    icon: '/assets/Moryn.png'
   },
 };
 

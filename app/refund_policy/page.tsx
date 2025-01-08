@@ -5,8 +5,8 @@ import React from "react";
 
 const Terms = () => {
   return (
-    <div className=" mb-8  mx-auto mt-8 p-4 lg:ml-32 lg:mr-32 sm:ml-8 sm:mr-8 ml-8 mr-8 bg-gray-200 shadow-lg rounded-lg">
-     <div className="mb-4">
+    <div className="mb-8 mx-auto mt-24 p-4 lg:ml-32 lg:mr-32 sm:ml-8 sm:mr-8 ml-8 mr-8 bg-gray-200 shadow-lg rounded-lg">
+      <div className="mb-4">
         {/* <Link href="/" legacyBehavior>
           <a className="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50">
             <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
@@ -16,10 +16,10 @@ const Terms = () => {
           </a>
         </Link> */}
       </div>
-      <h1 className="text-2xl font-bold mb-4 text-black  bg-gray-200">
-        Refund Policy - MindMosaic
+      <h1 className="text-2xl font-bold mb-4 text-black bg-gray-200">
+        Refund Policy - Moryn Network
       </h1>
-      <h1 className="text-xl font-bold mb-4 text-black  bg-gray-200">
+      <h1 className="text-xl font-bold mb-4 text-black bg-gray-200">
         We Resolve All Refund Requests as Per the Given Terms and Conditions:
       </h1>
 
@@ -28,87 +28,52 @@ const Terms = () => {
           Expert’s Unavailability:
         </h2>
         <p className="text-black bg-gray-200">
-          When this case happens where an expert is not available for you help
-          and you paid the full amount for assignment then you can order the new
-          assignment of same price. Between this period, the full amount paid by
-          you then you will get 10GBP additional bonus.
+          If an expert is unavailable to complete the outsourcing services you've requested, and you've paid the full amount, you may place a new order for a service of equal value. Additionally, you will receive a 10GBP bonus for any delays in service delivery due to expert unavailability.
         </p>
         <br />
         <h2 className="text-lg font-bold mb-2 text-black bg-gray-200">
           When the Deadline is Missed:
         </h2>
         <p className="text-black bg-gray-200">
-          When you give work to us then you will get an assigned writer. If your
-          assigned writer is unable to help you complete your assignment at a
-          given time then you can make a complaint regarding refund, which will
-          be solved by our customer support team. If your information is not
-          correct regarding the assignment and lack of information provided by
-          you then we will be unable to do full or partial refund request.
-          <br />
-          In case you do not get help for your assignment within the given
-          deadline by us because of our expert’s inability then you will get
-          100% refund of your order. The amount can be used for the new
-          assignment or can be transferred to your account. However, we will
-          take straight action against the writer for the delay. The decision of
-          our customer support team will be authentic and will be taken after
-          analyzing the whole problem.
+          If you assign a project to us and the designated expert fails to complete it by the agreed deadline, you can request a refund, which will be processed by our customer support team. If the delay is due to incorrect or insufficient information provided by you, no refund will be issued. However, if the expert’s failure to meet the deadline results in incomplete service, you will receive a full refund or credit for a new project. We will take appropriate action against the expert involved. Our customer support team will make the final decision after reviewing the situation.
         </p>
         <br />
         <h2 className="text-lg font-bold mb-2 text-black bg-gray-200">
-          Failed Grades on Work:
+          Failed Service Deliverables:
         </h2>
         <p className="text-black bg-gray-200">
-          If you get a fail grade in your assignment then you will have to
-          submit the feedback report within 60 days of your assignment received
-          then you will able to get your refund. In this case, we will check
-          your feedback report and investigate if the cause is due to the low
-          writing quality or any other reason. We firmly suggest our clients
-          take the feedback on the work from the tutor before going for the
-          final submission in order to improve the grades. If any mistake is
-          found in the writer’s work, then we will process a 50-100% refund in
-          your account. The final decision will be taken by our customer support
-          team. Please note that any refund request will be valid only between
-          60 days of receiving your assignment.
+          If the service provided does not meet the agreed standards or fails to meet your expectations, you can submit a feedback report within 60 days from the date of delivery. After reviewing the feedback, if we determine that the quality of the work is below our standards or failed to meet your requirements, you will be eligible for a refund ranging from 50-100%, depending on the investigation results. To ensure high-quality services, we recommend discussing your project with our experts before final delivery.
         </p>
         <br />
         <h2 className="text-lg font-bold mb-2 text-black bg-gray-200">
           Money-Back Guarantee:
         </h2>
         <p className="text-black bg-gray-200">
-          Money-Back Guarantee request can be processed if you fail in the
-          assignment. You will have to submit your original fail report which is
-          investigated by our customer support team. The last decision on Money
-          Back totally depends on our customer support team.
+          If the service is not delivered as expected, a Money-Back Guarantee request can be processed. You will need to submit the original feedback report, which will be reviewed by our customer support team. The final decision will be made by our customer support team, who will assess the validity of the claim.
         </p>
         <br />
         <h2 className="text-lg font-bold mb-2 text-black bg-gray-200">
-          Case Scenarios Where Refund requests will not be processed:
+          Case Scenarios Where Refund Requests Will Not Be Processed:
         </h2>
         <ul className="bg-gray-200">
           <li className="bg-gray-200 text-black m-2 font-semibold">
-            1. When your partial payment is due for the assignment.
+            1. When partial payments for the outsourcing services are still due.
           </li>
           <li className="bg-gray-200 text-black m-2 font-semibold">
-            2. If you submit your feedback report after 60 days when you got your
-            assignment
+            2. If feedback is submitted after 60 days from the completion of the service.
           </li>
           <li className="bg-gray-200 text-black m-2 font-semibold">
-            3. The assignment submission deadline is less than 72 hours.
+            3. If the service deadline is less than 72 hours.
           </li>
           <li className="bg-gray-200 text-black m-2 font-semibold">
-            4. Refund will not be possible if you regulate the deadline within 3
-            days of delivering of the work
+            4. Refunds will not be processed if the deadline adjustment is requested within 3 days of service delivery.
           </li>
           <li className="bg-gray-200 text-black m-2 font-semibold">
-            5. We are only responsible for refund in the case where a student is
-            active in communication with our expert and make us avail all the
-            essential information which is usable for the assignment.
+            5. Refunds will not be issued if the client does not actively communicate with the expert and fails to provide the necessary information for the outsourcing service.
           </li>
           <li className="bg-gray-200 text-black m-2 font-semibold">
-            6. The refund request will be considered only when the student gives
-            the feedback report on company mail not on any platform.
+            6. Refund requests will only be considered if the feedback is provided through the official company email and not through any third-party platforms.
           </li>
-       
         </ul>
       </section>
 
