@@ -56,7 +56,7 @@ const Navbar = () => {
                     <div className="flex justify-between items-center h-16">
                         <Link href="/" className="flex items-center">
                             <Image src="/Moryn.png" alt="Moryn Logo" width={40} height={40} className="mr-2" />
-                            <span className="text-2xl sm:text-3xl font-semibold text-black">MORYN</span>
+                            <span className="text-2xl sm:text-3xl font-semibold text-black">MORYN NETWORK</span>
                         </Link>
                         <div className="hidden md:flex items-center space-x-6">
                             {navItems.map((item) => (
@@ -101,7 +101,7 @@ const Navbar = () => {
                             <div className="flex justify-between items-center p-4 border-b">
                                 <Link href="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
                                     <Image src="/Moryn.png" alt="MindMosaic Logo" width={32} height={32} className="mr-2" />
-                                    <span className="text-xl font-semibold">MORYN</span>
+                                    <span className="text-xl font-semibold">MORYN NETWORK</span>
                                 </Link>
                                 <button
                                     className="text-gray-600 hover:text-indigo-600 focus:outline-none transition-colors duration-300"
