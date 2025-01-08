@@ -100,8 +100,8 @@ const Navbar = () => {
                         <div className="flex flex-col h-full">
                             <div className="flex justify-between items-center p-4 border-b">
                                 <Link href="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
-                                    <Image src="/MM.png" alt="MindMosaic Logo" width={32} height={32} className="mr-2" />
-                                    <span className="text-xl font-semibold">MindMosaic.</span>
+                                    <Image src="/Moryn.png" alt="MindMosaic Logo" width={32} height={32} className="mr-2" />
+                                    <span className="text-xl font-semibold">MORYN</span>
                                 </Link>
                                 <button
                                     className="text-gray-600 hover:text-indigo-600 focus:outline-none transition-colors duration-300"
