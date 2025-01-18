@@ -10,13 +10,13 @@ type TestimonialCardProps = {
 const testimonials: TestimonialCardProps[] = [
   {
     review:
-      "As a Freelance React Developer, I've worked with many platforms, but MindMosaic stands out. Their interface is intuitive, and the site is incredibly fast. It's made managing my portfolio a breeze.",
+      "As a Freelance React Developer, I've worked with many platforms, but Moryn Network's stands out. Their interface is intuitive, and the site is incredibly fast. It's made managing my portfolio a breeze.",
     name: "Mr. Parveen Verma",
     role: "Freelance React Developer",
   },
   {
     review:
-      "MindMosaic has transformed our marketing strategy. The tools they provide are perfect for tracking campaigns and optimizing our outreach. It's a must-have for any Digital Marketer.",
+      "Moryn Network's has transformed our marketing strategy. The tools they provide are perfect for tracking campaigns and optimizing our outreach. It's a must-have for any Digital Marketer.",
     name: "Sonali Thakkar",
     role: "Digital Marketer",
   },
