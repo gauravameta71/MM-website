@@ -17,8 +17,8 @@ const SubCompanies = () => {
       description:
         "Professional video editing and graphics firm delivering high-end visual solutions.",
       backgroundColor: "bg-red-600",
-      logo: "/sb.png",
-      link: "#",
+      logo: "/sblogo.jpeg",
+      link: "https://www.scendblend.com/",
     },
   ];
 
@@ -27,9 +27,9 @@ const SubCompanies = () => {
       <div className="space-y-12">
         <div className="text-center space-y-4">
           <div className="flex justify-center items-center mb-6">
-            <h3 className="text-xs sm:text-sm md:text-base lg:text-xs xl:text-xs text-white inline-block bg-black py-2 px-4 rounded-full">
-              Our Sub-Companies
-            </h3>
+          <span className="text-xs uppercase tracking-wider font-medium text-gray-900 bg-gray-100 px-4 py-2 rounded-full">
+           Our Sub-Companies
+          </span>
           </div>
 
           <p className="text-gray-600 max-w-2xl mx-auto">

@@ -44,13 +44,13 @@ const ContactForm = () => {
   return (
     <div className="container mx-auto p-4 t-[300px] sm:p-6 lg:p-8">
       <div className="flex justify-center items-center mb-6">
-        <h3 className="text-xs sm:text-sm md:text-base lg:text-xs xl:text-xs text-white inline-block bg-black py-2 px-4 rounded-full">
-          Contact Us
-        </h3>
+      <span className="text-xs uppercase tracking-wider font-medium text-gray-900 bg-gray-100 px-4 py-2 rounded-full">
+            Contact Us
+          </span>
       </div>
 
-      <h1 className="text-3xl sm:text-4xl font-bold mb-6 mt-4 text-center">
-        Boost Your Business Efficiency with Our <span className="text-indigo-600">Outsourcing Solutions</span>
+      <h1 className="text-3xl sm:text-4xl font-light mb-6 mt-4 text-center">
+        Boost Your Business Efficiency with Our <span className="text-black font-medium">Outsourcing Solutions</span>
       </h1>
 
       <p className="mb-8 text-gray-600 text-center">

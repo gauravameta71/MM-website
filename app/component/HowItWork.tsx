@@ -6,11 +6,11 @@ const HowItWorks: React.FC = () => {
     <div className="bg-white p-8">
       <div className="container mx-auto">
         <div className="flex justify-center items-center">
-          <h3 className="text-xs sm:text-sm md:text-base lg:text-sm xl:text-sm text-white inline-block bg-black py-2 px-4 rounded-full">
-            How it Works
-          </h3>
+        <span className="text-xs uppercase tracking-wider font-medium text-gray-900 bg-gray-100 px-4 py-2 rounded-full">
+            How its Work
+          </span>
         </div>
-        <h1 className="text-2xl sm:text-4xl md:text-5xl flex justify-center font-bold mb-8 pt-4 text-gray-900">
+        <h1 className="text-2xl sm:text-4xl md:text-3xl flex justify-center font-light mb-8 pt-4 text-gray-900">
           4 Simple Steps to Your Dedicated Outsourced Staff
         </h1>
         

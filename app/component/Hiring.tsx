@@ -12,7 +12,7 @@ const HiringBanner = () => {
 
   return (
     <div className="flex flex-col items-center justify-center bg-white shadow-lg py-10 rounded-lg">
-      <h1 className="text-2xl md:text-4xl font-bold mb-2 text-gray-900 text-center">Source smarter. Hire faster.</h1>
+      <h1 className="text-2xl md:text-3xl font-light mb-2 text-gray-900 text-center">Source smarter. Hire faster.</h1>
       <h2 className="text-xl md:text-2xl mb-6 text-gray-700 text-center">Spend less</h2>
       <div className="flex mb-6">
         {avatars.map((avatar, index) => (

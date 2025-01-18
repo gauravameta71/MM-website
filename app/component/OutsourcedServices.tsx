@@ -19,89 +19,46 @@ interface ServiceCardProps {
 }
 
 const ServiceCard: React.FC<ServiceCardProps> = ({ title, icon, description }) => (
-  <div className="bg-white rounded-xl shadow-sm overflow-hidden transition duration-300 hover:shadow-md flex flex-col h-full w-full sm:max-w-xs p-6">
-    <div className="flex-grow flex flex-col items-center">
-      <div className="text-indigo-600 w-12 h-12 mb-4">{icon}</div>
-      <h3 className="text-lg font-medium mb-2 text-gray-800 text-center">{title}</h3>
-      <p className="text-sm text-gray-600 text-center">{description}</p>
+  <div className="bg-white rounded-lg shadow-sm transition-transform duration-300 hover:scale-105 flex flex-col p-6 text-center">
+    <div className="flex justify-center items-center w-12 h-12 mb-4 text-indigo-600">
+      {icon}
     </div>
+    <h3 className="text-lg font-medium text-gray-900">{title}</h3>
+    <p className="text-sm text-gray-600 mt-2">{description}</p>
   </div>
 );
 
 const OutsourcedServices: React.FC = () => {
   const services: ServiceCardProps[] = [
-    {
-      title: "Software and IT",
-      icon: <Grid className="w-full h-full" />,
-      description: "Custom software development and IT support tailored to your needs."
-    },
-    {
-      title: "SEO Optimized Content",
-      icon: <Search className="w-full h-full" />,
-      description: "High-quality, SEO-optimized content creation for maximum online visibility."
-    },
-    {
-      title: "Education & Training",
-      icon: <BookOpen className="w-full h-full" />,
-      description: "Comprehensive educational programs and training services for skill development."
-    },
-    {
-      title: "Creative Services",
-      icon: <Palette className="w-full h-full" />,
-      description: "Innovative design solutions and creative services to enhance your brand."
-    },
-    {
-      title: "Business Process Outsourcing",
-      icon: <BarChart2 className="w-full h-full" />,
-      description: "Streamline your operations with our comprehensive BPO services."
-    },
-    {
-      title: "Digital Marketing",
-      icon: <TrendingUp className="w-full h-full" />,
-      description: "Boost your online presence with our expert digital marketing strategies."
-    },
-    {
-      title: "Legal Services",
-      icon: <Scale className="w-full h-full" />,
-      description: "Professional legal support and consultation for your business needs."
-    },
-    {
-      title: "Financial Services",
-      icon: <DollarSign className="w-full h-full" />,
-      description: "Comprehensive financial services to support your business growth."
-    },
-    {
-      title: "Real Estate Services",
-      icon: <Home className="w-full h-full" />,
-      description: "Expert real estate management and consulting services."
-    },
-    {
-      title: "Engineering & CAD",
-      icon: <Compass className="w-full h-full" />,
-      description: "Precision engineering and CAD services for your technical projects."
-    }
+    { title: "Software and IT", icon: <Grid />, description: "Custom software development and IT support tailored to your needs." },
+    { title: "SEO Optimized Content", icon: <Search />, description: "High-quality, SEO-optimized content creation for maximum online visibility." },
+    { title: "Creative Services", icon: <Palette />, description: "Innovative design solutions and creative services to enhance your brand." },
+    { title: "Business Process Outsourcing", icon: <BarChart2 />, description: "Streamline your operations with our comprehensive BPO services." },
+    { title: "Digital Marketing", icon: <TrendingUp />, description: "Boost your online presence with our expert digital marketing strategies." },
+    { title: "Legal Services", icon: <Scale />, description: "Professional legal support and consultation for your business needs." },
+    { title: "Financial Services", icon: <DollarSign />, description: "Comprehensive financial services to support your business growth." },
+    { title: "Real Estate Services", icon: <Home />, description: "Expert real estate management and consulting services." },
+    { title: "Engineering & CAD", icon: <Compass />, description: "Precision engineering and CAD services for your technical projects." }
   ];
 
   return (
-    <section className="bg-gradient-to-br from-gray-50 to-indigo-50 py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12">
-        <h3 className="text-xs sm:text-sm md:text-base lg:text-base xl:text-base text-white inline-block bg-black py-2 px-4 rounded-full">
-  Industries We Serve
-</h3>
-<h1 className="text-3xl sm:text-3xl md:text-4xl lg:text-4xl font-bold text-center mt-4 text-gray-900">
-  Outsourced <span className="text-indigo-600">Industry Categories</span>
-</h1>
-
+    <section className="bg-gray-50 py-16">
+      <div className="max-w-6xl mx-auto px-6">
+        {/* Header */}
+        <div className="text-center">
+          <span className="text-xs uppercase tracking-wide font-medium text-gray-800 bg-gray-100 px-4 py-2 rounded-full">
+            Industries We Serve
+          </span>
+          <h1 className="text-3xl font-light text-gray-900 mt-6">
+            Outsourced <span className="font-medium text-black">Industry Categories</span>
+          </h1>
         </div>
-        <div className="flex flex-wrap justify-center gap-8">
-          {services.slice(0, services.length - 1).map((service, index) => (
+
+        {/* Services Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+          {services.map((service, index) => (
             <ServiceCard key={index} {...service} />
           ))}
-        </div>
-        <div className="flex justify-center mt-8">
-          {/* Render the last card separately if you want it to stand out */}
-          <ServiceCard {...services[services.length - 1]} />
         </div>
       </div>
     </section>

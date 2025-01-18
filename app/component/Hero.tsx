@@ -30,7 +30,7 @@ const Hero = () => {
             {/* Lottie Animation */}
             <LottieAnimation className={undefined} />
 
-            <main className="h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-10 pb-10 lg:pt-20 lg:pb-20 z-10">
+            <main className="h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-10 pb-[-900px] lg:pt-20 lg:pb-20 z-10">
                 <motion.div
                     initial="hidden"
                     animate={isVisible ? "visible" : "hidden"}

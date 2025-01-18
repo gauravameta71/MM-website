@@ -9,7 +9,7 @@ import Navbar from "./component/Navbar";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "MORYN",
+  title: "MORYN NETWORK",
   description: "An Outsourcing service providers.",
   icons: {
     icon: '/assets/Moryn.png'
