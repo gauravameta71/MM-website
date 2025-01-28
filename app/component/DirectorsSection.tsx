@@ -5,14 +5,14 @@ const DirectorsSection = () => {
   const directors = [
     {
       name: "Gaurav Ameta",
-      role: "Founder and CEO",
+      role: "Founder & CEO",
       background:
         "With a strong foundation in Computer Science and Engineering, Gaurav brings technical expertise and visionary leadership to the company. His background enables him to drive innovation and technological advancement in our solutions.",
       imageUrl:"/d1.jpg",
     },
     {
       name: "Nick Ameta",
-      role: "Co-founder",
+      role: "Co-founder & COO",
       background:
         "Specializing in Hospitality Management and CRM, Nick brings valuable expertise in customer relations and service excellence. His background ensures our solutions meet the highest standards of user experience and customer satisfaction.",
       imageUrl:
