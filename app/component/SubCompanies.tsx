@@ -7,15 +7,15 @@ const SubCompanies = () => {
   const companies = [
     {
       name: "AscendMind United",
-      description: "Academic consultation and global training support.",
+      description: "AscendMind United: Your Trusted Education Consultancy, Powered by Moryn Network.",
       backgroundColor: "bg-blue-600",
       logo: "/amu.webp",
       link: "https://www.ascendmindunited.com/",
     },
     {
-      name: "SceneBlend",
+      name: "Scene Blend",
       description:
-        "Professional video editing and graphics firm delivering high-end visual solutions.",
+        "Scene Blend: A creative division of Moryn Network Pvt. Ltd.",
       backgroundColor: "bg-red-600",
       logo: "/sblogo.jpeg",
       link: "https://www.scendblend.com/",
@@ -28,7 +28,7 @@ const SubCompanies = () => {
         <div className="text-center space-y-4">
           <div className="flex justify-center items-center mb-6">
           <span className="text-xs uppercase tracking-wider font-medium text-gray-900 bg-gray-100 px-4 py-2 rounded-full">
-           Our Sub-Companies
+          Our Divisions
           </span>
           </div>
 
