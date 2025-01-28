@@ -33,8 +33,7 @@ const SubCompanies = () => {
           </div>
 
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Explore the ventures that help us innovate and grow under the
-            Mindmosaic umbrella.
+          Explore the divisions driving innovation and growth within the MORYN NETWORK umbrella.
           </p>
         </div>
 
