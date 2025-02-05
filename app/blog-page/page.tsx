@@ -2,7 +2,7 @@ import React from 'react'
 
 const SoftwareOutsourcingBlog = () => {
   return (
-    <div className="w-screen bg-white pt-8">
+    <div className="w-screen bg-white pt-24">
       <main className="relative mx-auto px-10 md:max-w-screen-md">
         <div className="top-20 -left-56 mb-10 w-full max-w-xs rounded-md border bg-white px-6 py-6 shadow-md lg:absolute lg:w-56">
           <div className="pb-2 text-xl font-medium text-indigo-600">Table of Contents</div>
