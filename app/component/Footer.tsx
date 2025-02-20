@@ -32,6 +32,7 @@ const Footer: React.FC = () => {
       items: [
         { text: "Blog", href: "/blog" },
         { text: "Contact", href: "/contact" },
+        { text: "Internship", href: "/internship" },
       ],
     },
   ];
@@ -103,10 +104,10 @@ const Footer: React.FC = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 1 }}
           >
-            <Link href="http://wa.me/443308225961" className="text-[#424245] hover:underline">
+            {/* <Link href="http://wa.me/443308225961" className="text-[#424245] hover:underline">
               <Image src="/assets/whatsapp.png" alt="WhatsApp" width={16} height={16} className="inline mr-1" />
               WhatsApp
-            </Link>
+            </Link> */}
           </MotionDiv>
         </div>
       </div>
