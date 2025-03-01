@@ -18,7 +18,7 @@ const SubCompanies = () => {
         "Scene Blend: A creative division of Moryn Network Pvt. Ltd.",
       backgroundColor: "bg-red-600",
       logo: "/sblogo.jpeg",
-      link: "https://www.scendblend.com/",
+      link: "https://cromanova.vercel.app/",
     },
   ];
 
