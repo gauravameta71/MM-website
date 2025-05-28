@@ -6,17 +6,17 @@ const DirectorsSection = () => {
     {
       name: "Gaurav Ameta",
       role: "Founder & CEO",
-      background:
-        "With a strong foundation in Computer Science and Engineering, Gaurav brings technical expertise and visionary leadership to the company. His background enables him to drive innovation and technological advancement in our solutions.",
-      imageUrl:"/d1.jpg",
+      background: "I’m Gaurav Ameta, CEO & Founder of Moryn Network and SceneBlend Studio a creative tech ecosystem redefining how brands and ideas come alive through AI, automation, and cinematic storytelling.\n" +
+"What I build isn’t just content it’s emotional infrastructure. I engineer digital experiences where synthetic media, virtual characters, and brand narratives blend into one seamless story engine. From AI-generated films to real-world campaigns, my work helps businesses scale attention, trust, and engagement in a noisy world.\n" +
+"Rooted in innovation, I operate where creative intuition meets machine precision. Whether it's helping UK brands connect with local audiences or turning bold ideas into automated content pipelines, I design with purpose and scale with systems.\n",
+imageUrl: "/d1.jpg",
     },
     {
       name: "Nick Ameta",
       role: "Co-founder & COO",
       background:
-        "Specializing in Hospitality Management and CRM, Nick brings valuable expertise in customer relations and service excellence. His background ensures our solutions meet the highest standards of user experience and customer satisfaction.",
-      imageUrl:
-        "/d2.png",
+        "I’m Nick Ameta, a futurist entrepreneur architecting human centered ecosystems at the edge of AI, culture, and business transformation. As Co-founder of Moryn Network, I drive scalable solutions across industries from digital infrastructure to immersive brand experiences. My mission is to redefine how people, systems, and ideas connect in the age of intelligent disruption. He don’t follow trends he decodes them, humanize them, and turn them into exponential business models. I operate where technology meets human behavior building ventures that aren’t just profitable, but purposeful, adaptive, and globally relevant.",
+        imageUrl: "/d2.png",
     },
   ];
 
