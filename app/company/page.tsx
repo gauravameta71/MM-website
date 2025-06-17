@@ -1,137 +1,237 @@
 import React from 'react';
 import Image from 'next/image';
 
-const Page = () => {
+const ServicesPage = () => {
     return (
-        <>
-            {/* Heading */}
-            <div className="flex items-center pt-28  text-white py-4 px-4 md:px-8">
-                {/* Back Button (commented out) */}
-            </div>
-
-            <div className="mb-4 pl-6">
-                <div className="text-center">
-                <h2 className="text-3xl font-extrabold leading-tight text-gray-900">
-                    Expert Outsourcing Solutions
-                </h2>
-                <p className="mb-12 text-lg text-gray-500">
-                    Elevate your business with our comprehensive range of professional outsourcing services.
-                </p>
+        <div className="bg-white">
+            {/* Hero Section */}
+            <section className="relative  bg-gradient-to-r from-blue-900 to-indigo-900 py-20 md:py-28 px-4">
+                <div className="max-w-7xl mt-6 mx-auto text-center">
+                    <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-4">
+                        Expert Outsourcing & Offshoring Solutions
+                    </h1>
+                    <p className="text-lg md:text-xl text-blue-100 max-w-3xl mx-auto">
+                        Elevate your business with our comprehensive range of professional global workforce solutions.
+                    </p>
                 </div>
-            </div>
+            </section>
 
             {/* Why Choose Us Section */}
-            <section className="bg-white">
-                <div className="max-w-screen-lg mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center">
-                        <div className="flex justify-center items-center mb-4">
-                            <h3 className="text-xs sm:text-sm text-white inline-block bg-black py-2 px-4 rounded-full">
-                                Why Choose Us?
-                            </h3>
-                        </div>
-                        <h2 className="text-xl sm:text-2xl font-extrabold leading-tight text-gray-900">
-                            Unlock efficiency with our tailored outsourcing services.
+            <section className="py-16 px-4">
+                <div className="max-w-7xl mx-auto">
+                    <div className="text-center mb-12">
+                        <span className="inline-block text-xs uppercase tracking-wider font-medium text-white bg-blue-600 px-4 py-2 rounded-full mb-4">
+                            Why Choose Moryn Network?
+                        </span>
+                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+                            Strategic Advantages for Your Business
                         </h2>
-                        <p className="mt-4 text-sm text-gray-500">
-                            From content creation to administrative support, we've got you covered.
+                        <p className="text-gray-600 max-w-3xl mx-auto">
+                            We combine global talent with local expertise to deliver seamless outsourcing solutions.
                         </p>
                     </div>
 
-                    <div className="mt-8 flex flex-col sm:flex-row sm:space-x-8">
-                        <div className="mb-6 sm:w-1/2">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                        <div className="relative h-56 md:h-80 rounded-xl overflow-hidden shadow-lg">
                             <Image
                                 src="/assets/wrw3.png"
-                                alt="Outsourcing Services"
-                                layout="responsive"
-                                width={700}
-                                height={400}
-                                className="object-cover object-center rounded-lg shadow-lg"
+                                alt="Global team collaboration"
+                                layout="fill"
+                                objectFit="cover"
+                                className="transition-transform duration-500 hover:scale-105"
                             />
                         </div>
-                        <div className="mb-6 sm:w-1/2">
+                        <div className="relative h-56 md:h-80 rounded-xl overflow-hidden shadow-lg">
                             <Image
                                 src="/assets/wrw2.jpg"
-                                alt="Professional Support"
-                                layout="responsive"
-                                width={700}
-                                height={600}
-                                className="object-cover object-center rounded-lg shadow-lg"
+                                alt="Professional support team"
+                                layout="fill"
+                                objectFit="cover"
+                                className="transition-transform duration-500 hover:scale-105"
                             />
                         </div>
                     </div>
 
-                    <div className="bg-gray-100 p-6 rounded-lg shadow-lg mt-8">
-                        <h1 className="text-lg sm:text-xl font-bold text-center text-black">
-                            Choose Us for Seamless Business Growth!
-                        </h1>
-                        <p className="mt-4 text-gray-700 text-center text-sm">
-                            We are your trusted partner in achieving business success through efficient and reliable outsourcing solutions.
+                    <div className="bg-blue-50 p-8 rounded-xl border border-blue-100 shadow-sm">
+                        <h3 className="text-xl md:text-2xl font-bold text-center text-gray-900 mb-4">
+                            Your Trusted Partner in Business Transformation
+                        </h3>
+                        <p className="text-gray-700 text-center max-w-4xl mx-auto">
+                            We deliver measurable results through cost-effective, scalable outsourcing solutions tailored to your specific business requirements.
                         </p>
                     </div>
                 </div>
             </section>
 
-            {/* What We Do Section */}
-            <div className="bg-gray-100 p-4">
-                <div className="max-w-screen-lg mx-auto">
-                    <div className="bg-indigo-100 p-6 rounded-lg shadow-md">
-                        <h2 className="text-xl sm:text-2xl font-bold text-black pb-4">
-                            Our Services
+            {/* Services Section */}
+            <section className="py-16 bg-gray-50 px-4">
+                <div className="max-w-7xl mx-auto">
+                    <div className="text-center mb-12">
+                        <span className="inline-block text-xs uppercase tracking-wider font-medium text-white bg-blue-600 px-4 py-2 rounded-full mb-4">
+                            Our Core Services
+                        </span>
+                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+                            Comprehensive Outsourcing Solutions
                         </h2>
-                        <p className="text-sm text-black">
-                            We specialize in providing comprehensive outsourcing solutions across various domains:
-                            <br /><br />
-                            <span className="font-bold">Content Creation:</span> High-quality writing, editing, and multimedia production to effectively communicate your message.
-                            <br /><br />
-                            <span className="font-bold">Administrative Support:</span> Efficient handling of day-to-day tasks, allowing you to focus on core business activities.
-                            <br /><br />
-                            <span className="font-bold">IT Services:</span> Cutting-edge technology solutions, from software development to IT support, ensuring seamless operations.
-                            <br /><br />
-                            <span className="font-bold">Creative Design:</span> Innovative design services to enhance your brand identity and visual communication.
-                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div className="bg-white p-8 rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-shadow">
+                            <h3 className="text-xl font-bold text-gray-900 mb-4">Content & Creative Services</h3>
+                            <ul className="space-y-3 text-gray-700">
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>High-quality content writing and editing</span>
+                                </li>
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>Multimedia production and video editing</span>
+                                </li>
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>SEO-optimized digital content</span>
+                                </li>
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>Brand identity and graphic design</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div className="bg-white p-8 rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-shadow">
+                            <h3 className="text-xl font-bold text-gray-900 mb-4">Business Process Outsourcing</h3>
+                            <ul className="space-y-3 text-gray-700">
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>Virtual administrative support</span>
+                                </li>
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>Customer service and helpdesk</span>
+                                </li>
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>Data entry and processing</span>
+                                </li>
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>Back-office operations</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div className="bg-white p-8 rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-shadow">
+                            <h3 className="text-xl font-bold text-gray-900 mb-4">Technology Solutions</h3>
+                            <ul className="space-y-3 text-gray-700">
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>Software development teams</span>
+                                </li>
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>IT support and maintenance</span>
+                                </li>
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>Cloud solutions and infrastructure</span>
+                                </li>
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>QA and testing services</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div className="bg-white p-8 rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-shadow">
+                            <h3 className="text-xl font-bold text-gray-900 mb-4">Specialized Offshoring</h3>
+                            <ul className="space-y-3 text-gray-700">
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>Dedicated offshore teams</span>
+                                </li>
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>Department-level outsourcing</span>
+                                </li>
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>Global talent acquisition</span>
+                                </li>
+                                <li className="flex items-start">
+                                    <span className="text-blue-500 mr-2">•</span>
+                                    <span>Cross-border HR management</span>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            {/* Who We Are Section */}
-            <div className="bg-gray-100 p-6">
-                <div className="text-center mb-4">
-                    <div className="flex justify-center items-center mb-4">
-                        <h3 className="text-xs sm:text-sm text-white inline-block bg-black py-2 px-4 rounded-full">
-                            Who We Are?
-                        </h3>
+            {/* About Section */}
+            <section className="py-16 px-4">
+                <div className="max-w-7xl mx-auto">
+                    <div className="text-center mb-12">
+                        <span className="inline-block text-xs uppercase tracking-wider font-medium text-white bg-blue-600 px-4 py-2 rounded-full mb-4">
+                            About Moryn Network
+                        </span>
+                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+                            Your Global Workforce Partner
+                        </h2>
                     </div>
-                    <p className="text-lg sm:text-xl font-semibold leading-8 text-gray-900">
-                        About Our Company
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div className="bg-white p-8 rounded-xl shadow-md border border-gray-100">
+                            <h3 className="text-xl font-bold text-gray-900 mb-4">Our Expertise</h3>
+                            <p className="text-gray-700 mb-4">
+                                Moryn Network specializes in connecting businesses with top-tier global talent through comprehensive outsourcing and offshoring solutions.
+                            </p>
+                            <p className="text-gray-700">
+                                With years of experience across industries, we've developed proven methodologies to deliver seamless workforce integration, operational efficiency, and significant cost savings for our clients worldwide.
+                            </p>
+                        </div>
+
+                        <div className="bg-white p-8 rounded-xl shadow-md border border-gray-100">
+                            <h3 className="text-xl font-bold text-gray-900 mb-4">Our Mission</h3>
+                            <p className="text-gray-700 mb-4">
+                                To revolutionize how businesses access global talent by providing ethical, efficient, and scalable workforce solutions that drive growth and innovation.
+                            </p>
+                            <div className="space-y-3">
+                                <div className="flex items-start">
+                                    <span className="text-blue-500 mr-2">✓</span>
+                                    <span className="text-gray-700">Borderless talent acquisition</span>
+                                </div>
+                                <div className="flex items-start">
+                                    <span className="text-blue-500 mr-2">✓</span>
+                                    <span className="text-gray-700">Cultural and operational alignment</span>
+                                </div>
+                                <div className="flex items-start">
+                                    <span className="text-blue-500 mr-2">✓</span>
+                                    <span className="text-gray-700">Continuous performance optimization</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* CTA Section */}
+            <section className="py-16 bg-blue-900 text-white px-4">
+                <div className="max-w-7xl mx-auto text-center">
+                    <h2 className="text-2xl md:text-3xl font-bold mb-6">Ready to Transform Your Workforce Strategy?</h2>
+                    <p className="text-lg text-blue-100 mb-8 max-w-3xl mx-auto">
+                        Discover how our outsourcing solutions can reduce costs while maintaining quality and efficiency.
                     </p>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-4">
-                    <div className="p-6 rounded-lg shadow-md flex-1 bg-indigo-100">
-                        <h2 className="text-xl sm:text-2xl font-semibold text-black">
-                            Our Expertise
-                        </h2>
-                        <p className="mt-2 text-sm text-black">
-                        Moryn Network is a leading outsourcing company dedicated to delivering high-quality, customized solutions across a wide range of industries. Our team of experts is committed to providing innovative, efficient, and scalable services that meet the unique needs of businesses worldwide. We leverage advanced technology, industry best practices, and a client-centric approach to ensure top-tier quality and customer satisfaction. At Moryn Network, we continuously refine our offerings based on valuable client feedback to help your business thrive in a competitive global market. Partner with us for reliable, cost-effective outsourcing solutions that drive growth and success.                        </p>
-                    </div>
+                   
 
-                    <div className="p-6 rounded-lg shadow-md flex-1 bg-indigo-100">
-                        <h2 className="text-xl sm:text-2xl font-semibold text-black">
-                            Our Mission
-                        </h2>
-                        <p className="mt-2 text-sm text-black">
-                            Our mission is to drive business success with efficient and reliable outsourcing services tailored to your needs.
-                            <br /><br />
-                            <span className="font-bold">Global Reach:</span> We support businesses worldwide with innovative solutions and a commitment to excellence.
-                            <br /><br />
-                            <span className="font-bold">Client-Centric Approach:</span> We prioritize understanding your unique requirements to deliver customized outsourcing solutions.
-                            <br /><br />
-                            <span className="font-bold">Continuous Improvement:</span> We stay at the forefront of industry trends to provide cutting-edge outsourcing services.
-                        </p>
-                    </div>
+                    <a href="/quote-request-form">
+                    <button className="bg-white text-blue-900 font-bold py-3 px-8 rounded-full hover:bg-blue-100 transition-colors">
+                        Get a Free Consultation
+                    </button>
+                    </a>
                 </div>
-            </div>
-        </>
+            </section>
+        </div>
     );
-}
+};
 
-export default Page;
+export default ServicesPage;

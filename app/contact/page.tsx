@@ -66,10 +66,7 @@ const ContactFormWithInfo = () => {
                 GET IN TOUCH WITH US
               </h2>
               <p className="text-base leading-relaxed text-body-color text-black mb-9">
-                MindMosaic, where academic prowess meets personalized
-                assistance. At MindMosaic, we understand the intricate tapestry
-                of learning, and our mission is to provide comprehensive support
-                in various fields of study.
+              Moryn Network is where operational excellence meets strategic outsourcing. We specialize in delivering end-to-end offshoring solutions, empowering businesses to scale efficiently, reduce costs, and focus on what truly matters - growth.
               </p>
               <div className="mb-8 flex w-full max-w-[370px]">
                 <div className="bg-primary/5 text-primary mr-6 flex h-[60px] w-full max-w-[60px] items-center justify-center overflow-hidden rounded sm:h-[70px] sm:max-w-[70px] text-black">
@@ -154,7 +151,7 @@ const ContactFormWithInfo = () => {
                     Email Address
                   </h4>
                   <p className="text-base text-body-color text-black">
-                  gaurav@themindmosaic.com
+                  connect@morynnetwork.com
                   </p>
                 </div>
               </div>

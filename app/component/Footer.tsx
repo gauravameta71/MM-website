@@ -14,8 +14,8 @@ const Footer: React.FC = () => {
       title: "Contact Us",
       items: [
         { icon: "/assets/location.png", text: "Bruche, Warrington, England, UK" },
-        { icon: "/assets/mail.png", text: "nick@themindmosaic.com", href: "mailto:nick@themindmosaic.com" },
-        { icon: "/assets/whatsapp.png", text: "+44 330-828-5951", href: "https://wa.me/message/LBGOR7HIIXZPO1" },
+        { icon: "/assets/mail.png", text: "contact@morynnetwork.com", href: "mailto:contact@morynnetwork.com" },
+        { icon: "/assets/whatsapp.png", text: "+44 330-828-5961", href: "https://wa.me/443308285961" },
       ],
     },
     {
@@ -38,7 +38,7 @@ const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-[#f5f5f7] text-[#1d1d1f]">
+    <footer className="bg-white text-gray-900 border-t border-gray-200">
       <div className="mx-auto max-w-[980px] px-4 py-12">
         <MotionDiv
           initial={{ opacity: 0, y: 20 }}
@@ -47,11 +47,11 @@ const Footer: React.FC = () => {
           className="mb-8"
         >
           <Link href="/" className="flex items-center">
-            <Image src="/Moryn.png" alt="MindMosaic Logo" width={40} height={40} className="mr-2" />
-            <span className="text-2xl font-semibold text-[#1d1d1f]">Moryn Network</span>
+            <Image src="/Moryn.png" alt="Moryn Network Logo" width={40} height={40} className="mr-2" />
+            <span className="text-2xl font-semibold text-gray-900">Moryn Network</span>
           </Link>
-          <p className="mt-4 text-sm text-[#424245] max-w-md">
-            Empowering minds through innovative mosaics of knowledge and growth. Join us on an extraordinary journey of self-discovery and personal transformation.
+          <p className="mt-4 text-sm text-gray-600 max-w-md">
+            Empowering businesses through innovative outsourcing solutions.
           </p>
         </MotionDiv>
 
@@ -63,17 +63,29 @@ const Footer: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <h2 className="text-sm font-semibold mb-4">{section.title}</h2>
+              <h2 className="text-sm font-semibold mb-4 text-blue-600">{section.title}</h2>
               <ul className="space-y-3">
                 {section.items.map((item, itemIndex) => (
                   <li key={itemIndex}>
                     {('icon' in item) ? (
-                      <Link href={item.href || '#'} className="flex items-center text-[12px] text-[#424245] hover:underline">
-                        <Image src={item.icon} alt="" width={14} height={14} className="mr-2" />
+                      <Link 
+                        href={item.href || '#'} 
+                        className="flex items-center text-sm text-gray-600 hover:text-blue-600 transition-colors"
+                      >
+                        <Image 
+                          src={item.icon} 
+                          alt="" 
+                          width={16} 
+                          height={16} 
+                          className="mr-2" 
+                        />
                         <span>{item.text}</span>
                       </Link>
                     ) : (
-                      <Link href={item.href} className="text-[12px] text-[#424245] hover:underline">
+                      <Link 
+                        href={item.href} 
+                        className="text-sm text-gray-600 hover:text-blue-600 transition-colors"
+                      >
                         {item.text}
                       </Link>
                     )}
@@ -85,29 +97,57 @@ const Footer: React.FC = () => {
         </div>
 
         <MotionHr
-          className="my-8 border-[#d2d2d7]"
+          className="my-8 border-gray-200"
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 0.8, delay: 0.5 }}
         />
 
-        <div className="flex flex-col items-start justify-between space-y-4 text-[12px] text-[#86868b] sm:flex-row sm:space-y-0">
+        <div className="flex flex-col items-start justify-between space-y-4 text-sm text-gray-500 sm:flex-row sm:items-center sm:space-y-0">
           <MotionDiv
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.8 }}
           >
-            © 2025 <Link href="/" className="hover:underline">Moryn Network™</Link>. All Rights Reserved.
+            © 2024 <Link href="/" className="hover:text-blue-600 transition-colors">Moryn Network™</Link>. All Rights Reserved.
           </MotionDiv>
+          
           <MotionDiv
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 1 }}
+            className="flex space-x-4"
           >
-            {/* <Link href="http://wa.me/443308225961" className="text-[#424245] hover:underline">
-              <Image src="/assets/whatsapp.png" alt="WhatsApp" width={16} height={16} className="inline mr-1" />
-              WhatsApp
-            </Link> */}
+            <Link 
+              href="https://wa.me/443308285961" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center hover:text-blue-600 transition-colors"
+            >
+              <Image 
+                src="whatsapp.svg" 
+                alt="WhatsApp" 
+                width={72} 
+                height={40} 
+                className="mr-1" 
+              />
+              {/* Chat with us */}
+            </Link>
+            <Link 
+              href="https://www.linkedin.com/company/moryn-network" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center hover:text-blue-600 transition-colors"
+            >
+              <Image 
+                src="/linkedin.svg" 
+                alt="LinkedIn" 
+                width={54} 
+                height={40} 
+                className="mr-1" 
+              />
+              {/* LinkedIn */}
+            </Link>
           </MotionDiv>
         </div>
       </div>

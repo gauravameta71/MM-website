@@ -14,6 +14,7 @@ import DirectorsSection from './component/DirectorsSection'
 
 
 
+
 const page = () => {
   return (
     <div>
@@ -27,6 +28,7 @@ const page = () => {
       <DirectorsSection/>
       <SubCompanies/>
       <Contact/>
+   
       <HiringBanner/>
      
       

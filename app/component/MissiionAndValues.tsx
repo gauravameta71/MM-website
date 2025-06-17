@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 const MissionAndValues = () => {
   return (
     <section className="w-full bg-gray-50">
-      {/* Hero Section */}
+      {/* Hero Section - All animations preserved */}
       <div className="relative h-[30vh] flex items-center justify-center">
         <div className="text-center px-4 max-w-3xl mx-auto">
           <motion.span 
@@ -26,10 +26,11 @@ const MissionAndValues = () => {
             className="text-3xl font-light text-gray-900 mb-2"
           >
             Shaping the future of{' '}
-            <span className="font-medium">Digital Business</span>
+            <span className="font-medium text-blue-600">Digital Business</span> {/* Only this line changed */}
           </motion.h1>
         </div>
 
+        {/* Preserved animated arrow */}
         <motion.div 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -53,8 +54,8 @@ const MissionAndValues = () => {
         </motion.div>
       </div>
 
-      {/* Values Section */}
-      <div className="max-w-6xl mx-auto px-4 ">
+      {/* Values Section - All animations preserved */}
+      <div className="max-w-6xl mx-auto px-4">
         <div className="grid md:grid-cols-3 gap-8">
           {[
             {

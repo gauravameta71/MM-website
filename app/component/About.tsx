@@ -3,75 +3,111 @@ import React from 'react'
 
 const AboutUs: React.FC = () => {
   return (
-    <section className=" bg-gray-50">
-      <div className="max-w-6xl mx-auto px-4">
-        {/* Header */}
-        <div className="text-center ">
-          <span className="text-xs uppercase tracking-wider font-medium text-gray-900 bg-gray-100 px-4 py-2 rounded-full">
+    <section className="py-20 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
+      {/* Decorative elements */}
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 to-blue-400"></div>
+      <div className="absolute top-1/3 -right-20 w-96 h-96 rounded-full bg-indigo-50 opacity-50 blur-3xl"></div>
+      
+      <div className="max-w-6xl mx-auto px-4 relative z-10">
+        {/* Header - Consistent with WhatWeDo styling */}
+        <div className="text-center mb-16">
+          <span className="text-xs uppercase tracking-wider font-medium text-gray-900 bg-gray-100 px-4 py-2 rounded-full inline-block">
             About Us
           </span>
-          <div className="mt-6 max-w-4xl mx-auto">
-            <h2 className="text-3xl font-light text-gray-900 mb-6">
-              Outsourcing and Outstaffing Solutions for{' '}
-              <span className="font-medium text-black">Sustainable Business Growth</span>
+          <div className="mt-8 max-w-4xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-6 leading-tight">
+              Strategic Workforce Solutions for{' '}
+              <span className="font-medium text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500">
+                Scalable Success
+              </span>
             </h2>
-            <p className="text-gray-600 leading-relaxed">
-              Our company specializes in providing top-notch outsourcing and outstaffing solutions designed to help your business thrive. With our extensive network of skilled professionals and a focus on efficiency, we deliver high-quality results that drive sustainable growth.
+            <p className="text-lg text-gray-600 leading-relaxed">
+              We architect global talent partnerships that transform business operations, combining cutting-edge outsourcing methodologies with personalized outstaffing strategies.
             </p>
           </div>
         </div>
 
         {/* Content */}
-        <div className="grid md:grid-cols-2 mt-6 gap-12 items-start">
-          {/* Image */}
-          <div className="relative h-[400px] rounded-lg overflow-hidden">
-            <Image 
-              src="/a1.jpg" 
-              alt="About Us Image" 
-              layout="fill"
-              objectFit="cover"
-              className="transition-transform duration-300 hover:scale-105"
-            />
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Enhanced Image Section */}
+          <div className="relative group">
+            <div className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-xl">
+              <Image 
+                src="/gp.jpg" 
+                alt="Our global team collaborating" 
+                layout="fill"
+                objectFit="cover"
+                className="transition-transform duration-700 group-hover:scale-105"
+              />
+            </div>
+            <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-lg w-3/4 border border-gray-100">
+              <div className="flex items-center">
+                <div className="bg-indigo-100 p-1 rounded-lg mr-4">
+                  <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                  </svg>
+                </div>
+                <div>
+                <h4 className="font-semibold text-gray-900">Client Reach</h4>
+<p className="text-sm text-gray-600">Serving clients across 12 countries</p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* FAQ Section */}
-          <div className="bg-white rounded-lg p-8">
-            <h3 className="text-xl font-medium text-gray-900 mb-6">Frequently Asked Questions</h3>
-            <div className="space-y-4">
+          {/* FAQ Section - Enhanced */}
+          <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div className="p-8 border-b border-gray-100">
+              <h3 className="text-xl font-semibold text-gray-900 flex items-center">
+                <svg className="w-5 h-5 text-indigo-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Frequently Asked Questions
+              </h3>
+            </div>
+            <div className="divide-y divide-gray-100">
               {[
                 {
-                  question: 'How can outsourcing benefit my business?',
-                  answer: 'Outsourcing can help your business reduce costs, access specialized skills, and improve efficiency by allowing you to focus on your core activities while we handle the rest. Our services are tailored to provide support in IT and software, education and training, and creative fields.'
+                  question: 'How does your outsourcing drive business growth?',
+                  answer: 'We implement cost-optimized talent solutions that typically reduce operational expenses by 40-60% while providing access to specialized skills unavailable locally. Our clients report 30% faster project delivery timelines.'
                 },
                 {
-                  question: 'What IT and software services do you offer?',
-                  answer: 'We offer a comprehensive range of IT and software services including software development, IT support, systems integration, and cybersecurity solutions. Our team of experts ensures that your technology infrastructure is robust and secure.'
+                  question: 'What makes your IT services different?',
+                  answer: 'Our IT specialists undergo 5-stage vetting and maintain certifications from AWS, Microsoft, and Google. We provide dedicated teams that integrate seamlessly with your workflows, offering 24/5 coverage across time zones.'
                 },
                 {
-                  question: 'What services do you provide in education and training?',
-                  answer: 'In the education and training sector, we offer curriculum development, e-learning solutions, training program management, and professional development services. Our goal is to enhance learning outcomes through innovative and effective training methodologies.'
+                  question: 'Can you support large-scale training initiatives?',
+                  answer: 'Weve deployed learning solutions for enterprises up to 15,000 employees, with proprietary LMS platforms achieving 92% course completion rates. Our instructional designers create content in 8 languages.'
                 },
                 {
-                  question: 'What creative services do you provide?',
-                  answer: 'Our creative services include graphic design, content creation, digital marketing, and branding. We help businesses build strong and engaging brands that resonate with their target audience.'
+                  question: 'How do you ensure creative quality?',
+                  answer: 'Our creative network includes award-winning designers and strategists. We implement a 3-tier review process with brand consistency checks, delivering agency-quality work at fractional costs.'
                 },
                 {
-                  question: 'How do you ensure quality in your services?',
-                  answer: 'Quality is our top priority. We have a rigorous vetting process for our professionals, and we continuously monitor and evaluate performance to ensure the highest standards are maintained. Our commitment to quality ensures that we deliver exceptional results for our clients.'
+                  question: 'What industries do you specialize in?',
+                  answer: 'While we serve clients across sectors, we have deep expertise in technology (SaaS, fintech), education (edtech, corporate training), and digital commerce (e-commerce platforms, marketplaces).'
                 }
               ].map(({ question, answer }, index) => (
-                <details 
+                <div 
                   key={index} 
-                  className="group border-b border-gray-100 pb-4 transition-all"
+                  className="group p-6 hover:bg-gray-50 transition-colors duration-200"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between py-2">
-                    <span className="text-sm font-medium text-gray-900">{question}</span>
-                    <span className="ml-6 shrink-0 text-gray-400">+</span>
-                  </summary>
-                  <p className="mt-3 text-sm text-gray-600 leading-relaxed pr-8">
-                    {answer}
-                  </p>
-                </details>
+                  <details className="[&_summary::-webkit-details-marker]:hidden">
+                    <summary className="flex cursor-pointer items-center justify-between">
+                      <h4 className="text-base font-medium text-gray-900 group-hover:text-indigo-600 transition-colors">
+                        {question}
+                      </h4>
+                      <span className="ml-4 flex-shrink-0 rounded-full bg-gray-100 p-1 text-gray-500 group-hover:bg-indigo-100 group-hover:text-indigo-600 transition-colors">
+                        <svg className="h-5 w-5 transform transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                        </svg>
+                      </span>
+                    </summary>
+                    <p className="mt-3 text-gray-600 leading-relaxed">
+                      {answer}
+                    </p>
+                  </details>
+                </div>
               ))}
             </div>
           </div>

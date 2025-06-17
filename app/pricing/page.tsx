@@ -1,114 +1,207 @@
 import React from 'react';
-import Link from 'next/link';
+import { Check, ArrowRight, Briefcase, Rocket, Building2, Globe } from 'lucide-react';
 
-type Service = {
-  name: string;
-  price: number;
+interface PricingCardProps {
+  title: string;
+  price: string;
   description: string;
   features: string[];
-};
+  ctaText: string;
+  icon: React.ReactNode;
+  isPopular?: boolean;
+}
 
-const services: Service[] = [
-  {
-    name: "IT Services",
-    price: 69,
-    description: "Comprehensive IT solutions for your business  ",
-    features: ["24/7 Support", "Cloud Solutions", "Network Security", "Hardware Maintenance"]
-  },
-  {
-    name: "BPO",
-    price: 39,
-    description: "Streamline your operations with our BPO services",
-    features: ["Customer Support", "Data Entry", "Back Office Operations", "Quality Assurance"]
-  },
-  {
-    name: "Creative & Design",
-    price: 59,
-    description: "Bring your vision to life with our creative expertise",
-    features: ["Graphic Design", "UI/UX Design", "Branding", "Illustration"]
-  },
-  {
-    name: "Digital Marketing",
-    price: 74,
-    description: "Boost your online presence and reach",
-    features: ["SEO", "Social Media Management", "PPC Campaigns", "Content Marketing"]
-  },
-  {
-    name: "Writing & Content",
-    price: 34,
-    description: "Engaging content to tell your story",
-    features: ["Copywriting", "Content Strategy", "Proofreading", "Technical Writing"]
-  },
-  {
-    name: "Engineering & CAD",
-    price: 84,
-    description: "Expert engineering and design solutions",
-    features: ["3D Modeling", "AutoCAD Services", "Product Design", "Structural Analysis"]
-  },
-  {
-    name: "Legal",
-    price: 139,
-    description: "Professional legal services tailored to your needs",
-    features: ["Contract Review", "Legal Research", "Compliance Assistance", "IP Protection"]
-  },
-  {
-    name: "Education",
-    price: 44,
-    description: "Empowering learners with quality education services",
-    features: ["Online Tutoring", "Course Development", "Educational Content", "Learning Assessment"]
-  },
-  {
-    name: "Financial",
-    price: 89,
-    description: "Comprehensive financial services for your peace of mind",
-    features: ["Bookkeeping", "Financial Analysis", "Tax Preparation", "Investment Planning"]
-  },
-  {
-    name: "Real Estate",
-    price: 79,
-    description: "Your partner in real estate success",
-    features: ["Property Management", "Real Estate Marketing", "Market Analysis", "Investment Consulting"]
-  }
-];
-
-const PricingComponent: React.FC = () => {
+const PricingCard: React.FC<PricingCardProps> = ({
+  title,
+  price,
+  description,
+  features,
+  ctaText,
+  icon,
+  isPopular = false
+}) => {
   return (
-    <div className="container mx-auto px-4 py-16 bg-gray-100 pt-28">
-      <h2 className="text-4xl font-bold text-center mb-4 text-gray-800">Our Services</h2>
-      <p className="text-center text-gray-600 mb-12">Professional solutions tailored to your needs</p>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {services.map((service, index) => (
-          <div key={index} className="bg-white rounded-lg shadow-lg overflow-hidden transform transition duration-500 hover:scale-105">
-            <div className="px-6 py-8">
-              <h3 className="text-2xl font-semibold text-gray-800 mb-2">{service.name}</h3>
-              <p className="text-gray-600 mb-4">{service.description}</p>
-              <div className="flex items-center justify-center mb-6">
-                <span className="text-5xl font-bold text-gray-800">£{service.price}</span>
-                <span className="text-gray-600 ml-2">/hour</span>
-              </div>
-              <ul className="text-sm text-gray-600">
-                {service.features.map((feature, featureIndex) => (
-                  <li key={featureIndex} className="mb-2 flex items-center">
-                    <svg className="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                    </svg>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="px-6 py-4 bg-gray-50">
-              <Link href="/contact" passHref>
-                <button className="w-full bg-blue-600 text-white rounded-md py-3 font-semibold hover:bg-blue-700 transition duration-300">
-                  Get Started
-                </button>
-              </Link>
-            </div>
+    <div className={`relative bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 ${isPopular ? 'ring-2 ring-blue-500 ring-opacity-50' : ''}`}>
+      {isPopular && (
+        <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+          <span className="bg-blue-500 text-white px-4 py-1 rounded-full text-sm font-medium">
+            Most Popular
+          </span>
+        </div>
+      )}
+      
+      <div className="p-8">
+        <div className="flex items-center mb-4">
+          <div className="p-2 bg-blue-100 rounded-lg mr-3">
+            {icon}
           </div>
-        ))}
+          <h3 className="text-xl font-bold text-gray-900">{title}</h3>
+        </div>
+        
+        <div className="mb-4">
+          <span className="text-3xl font-bold text-gray-900">{price}</span>
+          <span className="text-gray-600 ml-1">/month</span>
+        </div>
+        
+        <p className="text-gray-600 mb-6 text-sm leading-relaxed">{description}</p>
+        
+        <ul className="space-y-3 mb-8">
+          {features.map((feature, index) => (
+            <li key={index} className="flex items-start">
+              <Check className="h-5 w-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
+              <span className="text-gray-700 text-sm">{feature}</span>
+            </li>
+          ))}
+        </ul>
+        
+        <button className={`w-full py-3 px-6 rounded-lg font-medium transition-all duration-200 flex items-center justify-center group ${
+          isPopular 
+            ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl' 
+            : 'bg-gray-100 hover:bg-gray-200 text-gray-900 hover:text-gray-800'
+        }`}>
+          {ctaText}
+          <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+        </button>
       </div>
     </div>
   );
 };
 
-export default PricingComponent;
+const PricingSection: React.FC = () => {
+  const pricingPlans: PricingCardProps[] = [
+    {
+      title: "Essential Services",
+      price: "From $1,800",
+      description: "Perfect for startups and small businesses looking to outsource core operations",
+      features: [
+        "Virtual Assistant Services",
+        "Customer Support (Email/Chat)",
+        "Data Entry & Research",
+        "Social Media Management",
+        "Basic Graphic Design",
+        "Project Management Tools",
+        "Weekly Progress Reports"
+      ],
+      ctaText: "Start Essential Plan",
+      icon: <Briefcase className="h-6 w-6 text-blue-600" />
+    },
+    {
+      title: "Growth Package",
+      price: "From $3,200",
+      description: "Comprehensive solution for growing companies ready to scale operations",
+      features: [
+        "Everything in Essential",
+        "Content Creation & Marketing",
+        "SEO & Digital Marketing",
+        "Lead Generation Services",
+        "E-commerce Management",
+        "Advanced Analytics & Reporting",
+        "Dedicated Account Manager",
+        "24/7 Priority Support"
+      ],
+      ctaText: "Choose Growth Package",
+      icon: <Rocket className="h-6 w-6 text-blue-600" />,
+      isPopular: true
+    },
+    {
+      title: "Enterprise Solution",
+      price: "From $5,500",
+      description: "Full-scale outsourcing for established businesses and enterprises",
+      features: [
+        "Everything in Growth Package",
+        "Custom Software Development",
+        "IT Support & Infrastructure",
+        "Finance & Accounting Services",
+        "HR & Recruitment Support",
+        "Business Process Automation",
+        "Compliance & Risk Management",
+        "Dedicated Team & Manager"
+      ],
+      ctaText: "Get Enterprise Solution",
+      icon: <Building2 className="h-6 w-6 text-blue-600" />
+    }
+  ];
+
+  return (
+    <section className="py-16 px-4 sm:px-6 mt-10 lg:px-8 bg-gray-50">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+            Transparent, Scalable Pricing
+          </h2>
+          <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            From single hires to full teams - choose the plan that fits, or let us build your custom squad.
+          </p>
+        </div>
+
+        {/* Pricing Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 mb-12">
+          {pricingPlans.map((plan, index) => (
+            <PricingCard key={index} {...plan} />
+          ))}
+        </div>
+
+        {/* Add-on Services */}
+        <div className="bg-white rounded-2xl shadow-lg p-8 mb-12">
+          <div className="text-center mb-8">
+            <Globe className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+            <h3 className="text-2xl font-bold text-gray-900 mb-2">Additional Services</h3>
+            <p className="text-gray-600">Enhance any package with our specialized services</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="text-center p-4 rounded-lg bg-gray-50">
+              <h4 className="font-semibold text-gray-900 mb-2">Web Development</h4>
+              <p className="text-sm text-gray-600">From $800/month</p>
+            </div>
+            <div className="text-center p-4 rounded-lg bg-gray-50">
+              <h4 className="font-semibold text-gray-900 mb-2">Mobile App Development</h4>
+              <p className="text-sm text-gray-600">From $1,200/month</p>
+            </div>
+            <div className="text-center p-4 rounded-lg bg-gray-50">
+              <h4 className="font-semibold text-gray-900 mb-2">Video Production</h4>
+              <p className="text-sm text-gray-600">From $600/month</p>
+            </div>
+            <div className="text-center p-4 rounded-lg bg-gray-50">
+              <h4 className="font-semibold text-gray-900 mb-2">Translation Services</h4>
+              <p className="text-sm text-gray-600">From $400/month</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Currency Note */}
+        <div className="text-center mb-12">
+          <p className="text-sm text-gray-500 italic">
+            *Pricing in USD. Custom quotes available for UK, EU, and Asia-Pacific clients.
+          </p>
+        </div>
+
+        {/* Custom CTA */}
+        <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl shadow-xl p-8 sm:p-12 text-center text-white">
+          <h3 className="text-2xl sm:text-3xl font-bold mb-4">
+            Need a Custom Solution?
+          </h3>
+          <p className="text-blue-100 mb-8 text-lg max-w-2xl mx-auto">
+            Every business is unique. Let's discuss your specific requirements and create a tailored outsourcing solution that perfectly matches your needs and budget.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+           <a href="/quote-request-form">
+           <button className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 flex items-center group">
+              Request Custom Quote
+              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+           </a>
+            <a href="/contact">
+            <button className="border-2 border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-200 flex items-center group">
+              Schedule Consultation
+              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+            </button></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default PricingSection;
