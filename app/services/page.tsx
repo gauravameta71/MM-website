@@ -1,6 +1,7 @@
 'use client'
 import React, { useState } from 'react';
 import { ChevronRight, Check } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const CategoryButton = ({ name, isActive, onClick }: { name: string; isActive: boolean; onClick: () => void }) => (
   <button
@@ -14,8 +15,27 @@ const CategoryButton = ({ name, isActive, onClick }: { name: string; isActive: b
   </button>
 );
 
-const ServiceCard = ({ name, description, features }: { name: string; description: string; features: string[] }) => (
-  <div className="bg-white rounded-lg shadow-lg overflow-hidden transition-transform duration-300 transform hover:scale-105">
+// Service Card Component (Apple-style animation)
+const ServiceCard = ({
+  name,
+  description,
+  features,
+}: {
+  name: string;
+  description: string;
+  features: string[];
+}) => (
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ type: 'spring', stiffness: 50, damping: 12 }}
+    whileHover={{
+      scale: 1.02,
+      boxShadow: '0 12px 20px rgba(0, 0, 0, 0.08)',
+    }}
+    viewport={{ once: true }}
+    className="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300"
+  >
     <div className="p-6">
       <h3 className="text-xl font-semibold text-gray-900 mb-2">{name}</h3>
       <p className="text-gray-600 mb-4">{description}</p>
@@ -36,8 +56,9 @@ const ServiceCard = ({ name, description, features }: { name: string; descriptio
         Get a Quote <ChevronRight className="inline-block w-4 h-4 ml-1" />
       </a>
     </div>
-  </div>
+  </motion.div>
 );
+
 
 const PremiumOutsourcingServicesComponent = () => {
   const [activeCategory, setActiveCategory] = useState('IT Services');
@@ -234,7 +255,7 @@ const PremiumOutsourcingServicesComponent = () => {
   return (
     <div className="bg-gradient-to-b from-indigo-100 to-white py-16 px-4 pt-28 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 text-center mb-6 md:mb-8 px-4">
+        <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 text-center mb-6 md:mb-8 px-4">
           Premium Outsourcing Services
         </h2>
         <p className="text-lg md:text-xl text-gray-600 text-center mb-8 md:mb-12 max-w-3xl mx-auto px-4">

@@ -1,5 +1,8 @@
 import React from 'react';
 import { Check, ArrowRight, Briefcase, Rocket, Building2, Globe } from 'lucide-react';
+import Link from 'next/link';
+import CalendarPop from '../component/CalenderPop';
+import CalendarPopUpButton from '../component/CalendarPopupButton'
 
 interface PricingCardProps {
   title: string;
@@ -53,22 +56,13 @@ const PricingCard: React.FC<PricingCardProps> = ({
             </li>
           ))}
         </ul>
-        
-        <button className={`w-full py-3 px-6 rounded-lg font-medium transition-all duration-200 flex items-center justify-center group ${
-          isPopular 
-            ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl' 
-            : 'bg-gray-100 hover:bg-gray-200 text-gray-900 hover:text-gray-800'
-        }`}>
-          {ctaText}
-          <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-        </button>
       </div>
     </div>
   );
 };
 
 const PricingSection: React.FC = () => {
-  const pricingPlans: PricingCardProps[] = [
+  const pricingPlans = [
     {
       title: "Essential Services",
       price: "From $1,800",
@@ -137,9 +131,150 @@ const PricingSection: React.FC = () => {
 
         {/* Pricing Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 mb-12">
-          {pricingPlans.map((plan, index) => (
-            <PricingCard key={index} {...plan} />
-          ))}
+          {/* Essential Services Card */}
+          <div className="relative bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+            <div className="p-8">
+              <div className="flex items-center mb-4">
+                <div className="p-2 bg-blue-100 rounded-lg mr-3">
+                  <Briefcase className="h-6 w-6 text-blue-600" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">Essential Services</h3>
+              </div>
+              
+              <div className="mb-4">
+                <span className="text-3xl font-bold text-gray-900">From $1,800</span>
+                <span className="text-gray-600 ml-1">/month</span>
+              </div>
+              
+              <p className="text-gray-600 mb-6 text-sm leading-relaxed">
+                Perfect for startups and small businesses looking to outsource core operations
+              </p>
+              
+              <ul className="space-y-3 mb-8">
+                {[
+                  "Virtual Assistant Services",
+                  "Customer Support (Email/Chat)",
+                  "Data Entry & Research",
+                  "Social Media Management",
+                  "Basic Graphic Design",
+                  "Project Management Tools",
+                  "Weekly Progress Reports"
+                ].map((feature, index) => (
+                  <li key={index} className="flex items-start">
+                    <Check className="h-5 w-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700 text-sm">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              
+              <Link 
+                href="/contact?plan=essential" 
+                className="w-full py-3 px-6 rounded-lg font-medium transition-all duration-200 flex items-center justify-center group bg-gray-100 hover:bg-gray-200 text-gray-900 hover:text-gray-800"
+              >
+                Start Essential Plan
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Growth Package Card */}
+          <div className="relative bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 ring-2 ring-blue-500 ring-opacity-50">
+            <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+              <span className="bg-blue-500 text-white px-4 py-1 rounded-full text-sm font-medium">
+                Most Popular
+              </span>
+            </div>
+            
+            <div className="p-8">
+              <div className="flex items-center mb-4">
+                <div className="p-2 bg-blue-100 rounded-lg mr-3">
+                  <Rocket className="h-6 w-6 text-blue-600" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">Growth Package</h3>
+              </div>
+              
+              <div className="mb-4">
+                <span className="text-3xl font-bold text-gray-900">From $3,200</span>
+                <span className="text-gray-600 ml-1">/month</span>
+              </div>
+              
+              <p className="text-gray-600 mb-6 text-sm leading-relaxed">
+                Comprehensive solution for growing companies ready to scale operations
+              </p>
+              
+              <ul className="space-y-3 mb-8">
+                {[
+                  "Everything in Essential",
+                  "Content Creation & Marketing",
+                  "SEO & Digital Marketing",
+                  "Lead Generation Services",
+                  "E-commerce Management",
+                  "Advanced Analytics & Reporting",
+                  "Dedicated Account Manager",
+                  "24/7 Priority Support"
+                ].map((feature, index) => (
+                  <li key={index} className="flex items-start">
+                    <Check className="h-5 w-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700 text-sm">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              
+              <Link 
+                href="/contact?plan=growth" 
+                className="w-full py-3 px-6 rounded-lg font-medium transition-all duration-200 flex items-center justify-center group bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl"
+              >
+                Choose Growth Package
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Enterprise Solution Card */}
+          <div className="relative bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+            <div className="p-8">
+              <div className="flex items-center mb-4">
+                <div className="p-2 bg-blue-100 rounded-lg mr-3">
+                  <Building2 className="h-6 w-6 text-blue-600" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">Enterprise Solution</h3>
+              </div>
+              
+              <div className="mb-4">
+                <span className="text-3xl font-bold text-gray-900">From $5,500</span>
+                <span className="text-gray-600 ml-1">/month</span>
+              </div>
+              
+              <p className="text-gray-600 mb-6 text-sm leading-relaxed">
+                Full-scale outsourcing for established businesses and enterprises
+              </p>
+              
+              <ul className="space-y-3 mb-8">
+                {[
+                  "Everything in Growth Package",
+                  "Custom Software Development",
+                  "IT Support & Infrastructure",
+                  "Finance & Accounting Services",
+                  "HR & Recruitment Support",
+                  "Business Process Automation",
+                  "Compliance & Risk Management",
+                  "Dedicated Team & Manager"
+                ].map((feature, index) => (
+                  <li key={index} className="flex items-start">
+                    <Check className="h-5 w-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700 text-sm">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              
+              <CalendarPop
+                label="Get Enterprise Solution"
+                url="https://calendar.app.google/KVdRip45jVDFR5bG7"
+               
+               
+              />
+            </div>
+          </div>
         </div>
 
         {/* Add-on Services */}
@@ -186,17 +321,16 @@ const PricingSection: React.FC = () => {
             Every business is unique. Let's discuss your specific requirements and create a tailored outsourcing solution that perfectly matches your needs and budget.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-           <a href="/quote-request-form">
-           <button className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 flex items-center group">
-              Request Custom Quote
-              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-            </button>
-           </a>
-            <a href="/contact">
-            <button className="border-2 border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-200 flex items-center group">
-              Schedule Consultation
-              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-            </button></a>
+            <Link href="/quote-request-form">
+              <button className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-[13px] rounded-full font-semibold text-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 flex items-center group">
+                Request Custom Quote
+                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              </button>
+            </Link>
+            <CalendarPopUpButton
+              label="Schedule Your Free Strategy Call"
+              url="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1lM4qIaPYddnswrdSRz7bGH9od-q47m_Gt2MO5h6AauhovWnc0bL3LLCzj1J1Sg31QU8QzGn0k?gv=true"
+            />
           </div>
         </div>
       </div>

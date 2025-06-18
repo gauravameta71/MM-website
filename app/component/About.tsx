@@ -1,37 +1,114 @@
-import Image from 'next/image'
-import React from 'react'
+'use client';
+
+import { motion } from 'framer-motion';
+import Image from 'next/image';
+import React from 'react';
 
 const AboutUs: React.FC = () => {
+  // Animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+        delayChildren: 0.3
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.6,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
+  const hoverVariants = {
+    hover: {
+      y: -5,
+      transition: { duration: 0.3, ease: "easeOut" }
+    }
+  };
+
+  const fadeIn = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { duration: 0.8 } }
+  };
+
   return (
     <section className="py-20 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
       {/* Decorative elements */}
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 to-blue-400"></div>
-      <div className="absolute top-1/3 -right-20 w-96 h-96 rounded-full bg-indigo-50 opacity-50 blur-3xl"></div>
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.5 }}
+        transition={{ duration: 1.5 }}
+        className="absolute top-1/3 -right-20 w-96 h-96 rounded-full bg-indigo-50 blur-3xl"
+      ></motion.div>
       
       <div className="max-w-6xl mx-auto px-4 relative z-10">
-        {/* Header - Consistent with WhatWeDo styling */}
-        <div className="text-center mb-16">
-          <span className="text-xs uppercase tracking-wider font-medium text-gray-900 bg-gray-100 px-4 py-2 rounded-full inline-block">
+        {/* Header - Animated */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-16"
+        >
+          <motion.span 
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+            className="text-xs uppercase tracking-wider font-medium text-indigo-600 bg-gray-100 px-4 py-2 rounded-full inline-block"
+          >
             About Us
-          </span>
+          </motion.span>
           <div className="mt-8 max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mb-6 leading-tight">
+            <motion.h2 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.6 }}
+              className="text-3xl md:text-3xl font-light text-gray-900 mb-6 leading-tight"
+            >
               Strategic Workforce Solutions for{' '}
               <span className="font-medium text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500">
                 Scalable Success
               </span>
-            </h2>
-            <p className="text-lg text-gray-600 leading-relaxed">
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5, duration: 0.8 }}
+              className="text-md text-gray-600 leading-relaxed"
+            >
               We architect global talent partnerships that transform business operations, combining cutting-edge outsourcing methodologies with personalized outstaffing strategies.
-            </p>
+            </motion.p>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Content */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        {/* Content - Animated */}
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid lg:grid-cols-2 gap-12 items-center"
+        >
           {/* Enhanced Image Section */}
-          <div className="relative group">
-            <div className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-xl">
+          <motion.div 
+            variants={itemVariants}
+            className="relative group"
+          >
+            <motion.div 
+              whileHover="hover"
+              variants={hoverVariants}
+              className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-xl"
+            >
               <Image 
                 src="/gp.jpg" 
                 alt="Our global team collaborating" 
@@ -39,8 +116,14 @@ const AboutUs: React.FC = () => {
                 objectFit="cover"
                 className="transition-transform duration-700 group-hover:scale-105"
               />
-            </div>
-            <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-lg w-3/4 border border-gray-100">
+            </motion.div>
+            <motion.div 
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.4, duration: 0.6 }}
+              viewport={{ once: true }}
+              className="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-lg w-3/4 border border-gray-100"
+            >
               <div className="flex items-center">
                 <div className="bg-indigo-100 p-1 rounded-lg mr-4">
                   <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -48,15 +131,18 @@ const AboutUs: React.FC = () => {
                   </svg>
                 </div>
                 <div>
-                <h4 className="font-semibold text-gray-900">Client Reach</h4>
-<p className="text-sm text-gray-600">Serving clients across 12 countries</p>
+                  <h4 className="font-semibold text-gray-900">Client Reach</h4>
+                  <p className="text-sm text-gray-600">Serving clients across 12 countries</p>
                 </div>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* FAQ Section - Enhanced */}
-          <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+          <motion.div 
+            variants={itemVariants}
+            className="bg-white rounded-xl shadow-lg overflow-hidden"
+          >
             <div className="p-8 border-b border-gray-100">
               <h3 className="text-xl font-semibold text-gray-900 flex items-center">
                 <svg className="w-5 h-5 text-indigo-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -88,8 +174,10 @@ const AboutUs: React.FC = () => {
                   answer: 'While we serve clients across sectors, we have deep expertise in technology (SaaS, fintech), education (edtech, corporate training), and digital commerce (e-commerce platforms, marketplaces).'
                 }
               ].map(({ question, answer }, index) => (
-                <div 
-                  key={index} 
+                <motion.div 
+                  key={index}
+                  variants={itemVariants}
+                  whileHover="hover"
                   className="group p-6 hover:bg-gray-50 transition-colors duration-200"
                 >
                   <details className="[&_summary::-webkit-details-marker]:hidden">
@@ -103,18 +191,22 @@ const AboutUs: React.FC = () => {
                         </svg>
                       </span>
                     </summary>
-                    <p className="mt-3 text-gray-600 leading-relaxed">
+                    <motion.p 
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      className="mt-3 text-gray-600 leading-relaxed overflow-hidden"
+                    >
                       {answer}
-                    </p>
+                    </motion.p>
                   </details>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default AboutUs
+export default AboutUs;

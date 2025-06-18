@@ -65,7 +65,7 @@ const Testimonial: React.FC = () => {
   };
 
   return (
-    <section className="py-16 bg-gradient-to-b from-white to-gray-50 overflow-hidden">
+    <section className="py-14 bg-gradient-to-b from-white to-gray-50 overflow-hidden">
       <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
         <div className="flex flex-col items-center">
           <motion.span 

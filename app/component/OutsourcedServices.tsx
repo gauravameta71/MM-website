@@ -1,6 +1,45 @@
+'use client';
+
+import { motion } from 'framer-motion';
 import React from 'react';
 
 const OutsourcedServices: React.FC = () => {
+  // Animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.3
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.6,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
+  const hoverVariants = {
+    hover: {
+      y: -5,
+      transition: { duration: 0.3, ease: "easeOut" }
+    }
+  };
+
+  const fadeIn = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { duration: 0.8 } }
+  };
+
   const services = [
     { 
       title: "Software & IT Solutions", 
@@ -61,34 +100,80 @@ const OutsourcedServices: React.FC = () => {
   return (
     <section className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <span className="inline-block text-xs font-medium tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-4">
-            Our Services
-          </span>
-          <h2 className="text-3xl font-light text-gray-900 mb-3">
+        {/* Animated Header */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="text-center mb-12"
+        >
+          <motion.span 
+            initial={{ scale: 0.9, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+            className="inline-block text-xs font-medium tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-4"
+          >
+            OUR SERVICES
+          </motion.span>
+          <motion.h2 
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="text-3xl font-light text-gray-900 mb-3"
+          >
             Comprehensive <span className="font-medium text-indigo-600">Business Solutions</span>
-          </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          </motion.h2>
+          <motion.p 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ delay: 0.5, duration: 0.8 }}
+            className="text-gray-600 max-w-2xl mx-auto"
+          >
             Expert services tailored to your operational needs
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Animated Services Grid */}
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
           {services.map((service, index) => (
-            <div key={index} className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-all">
+            <motion.div 
+              key={index}
+              variants={itemVariants}
+              whileHover="hover"
+              className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-all"
+            >
               <div className="flex items-center mb-4">
-                <div className="bg-indigo-100 p-2 rounded-lg text-indigo-600 mr-4">
+                <motion.div 
+                  whileHover={{ rotate: 10 }}
+                  className="bg-indigo-100 p-2 rounded-lg text-indigo-600 mr-4"
+                >
                   {service.icon}
-                </div>
+                </motion.div>
                 <h3 className="text-lg font-medium text-gray-900">{service.title}</h3>
               </div>
               <p className="text-gray-600 pl-12">{service.description}</p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        <div className="mt-12 text-center">
-          <a
+        {/* Animated CTA Button */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.8 }}
+          viewport={{ once: true }}
+          className="mt-12 text-center"
+        >
+          <motion.a
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             href="/services"
             className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 transition-colors"
           >
@@ -96,8 +181,8 @@ const OutsourcedServices: React.FC = () => {
             <svg className="ml-2 -mr-1 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
             </svg>
-          </a>
-        </div>
+          </motion.a>
+        </motion.div>
       </div>
     </section>
   );

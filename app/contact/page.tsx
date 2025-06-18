@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import React, { useState } from "react";
 
 const ContactFormWithInfo = () => {
@@ -10,224 +9,243 @@ const ContactFormWithInfo = () => {
     message: "",
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [focusedField, setFocusedField] = useState("");
+  const [submitStatus, setSubmitStatus] = useState(null); // 'success' or 'error'
+
   const postUserData = (event: { target: { name: any; value: any; }; }) => {
     const name = event.target.name;
     const value = event.target.value;
-
     setUserData({ ...userData, [name]: value });
   };
 
-  // Connect with Firebase
   const submitData = async (event: { preventDefault: () => void; }) => {
     event.preventDefault();
     const { name, email, phone, message } = userData;
 
     if (name && email && phone && message) {
+      setIsSubmitting(true);
+      setSubmitStatus(null);
+      
       try {
-        const res = await fetch(
-          "https://mindmosaic-221c5-default-rtdb.firebaseio.com/userDataRecords.json",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ name, email, phone, message }),
-          }
-        );
+        const response = await fetch("https://formspree.io/f/mzzgvvke", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            phone: phone,
+            message: message,
+          }),
+        });
 
-        if (res.ok) {
+        if (response.ok) {
           setUserData({ name: "", email: "", phone: "", message: "" });
-          alert("Submitted Successfully.");
+          
         } else {
-          alert("Failed to submit. Please try again.");
+          const errorData = await response.json();
+          console.error("Formspree error:", errorData);
+          
         }
       } catch (error) {
-        console.error("Error submitting data:", error);
-        alert("An error occurred. Please try again later.");
+        console.error("Network error:", error);
+       
+      } finally {
+        setIsSubmitting(false);
       }
     } else {
-      alert("Fill in all the required data.");
+      alert("Please fill in all the required fields.");
     }
   };
 
-
   return (
-    // <!-- ====== Contact Section Start -->
-    <section className=" overflow-hidden bg-white pt-28 p-12">
-      <div className="container mx-auto">
-      
-        <div className="flex flex-wrap -mx-4 lg:justify-between">
+    <section className="relative overflow-hidden bg-gradient-to-br from-gray-50 to-white pt-28 p-12">
+      {/* Background decoration */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 -right-32 w-80 h-80 bg-indigo-100 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"></div>
+        <div className="absolute -bottom-40 -left-32 w-80 h-80 bg-purple-100 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"></div>
+      </div>
+
+      <div className="container mx-auto relative z-10">
+        <div className="flex flex-wrap -mx-4 lg:justify-between items-start">
+          {/* Left Column - Company Info */}
           <div className="w-full px-4 lg:w-1/2 xl:w-6/12">
             <div className="mb-12 max-w-[570px] lg:mb-0">
-              <span className="block mb-4 text-base font-semibold text-black">
-                Contact Us
-              </span>
-              <h2 className="text-dark text-black mb-6 text-[32px] font-bold uppercase sm:text-[40px] lg:text-[36px] xl:text-[40px]">
-                GET IN TOUCH WITH US
-              </h2>
-              <p className="text-base leading-relaxed text-body-color text-black mb-9">
-              Moryn Network is where operational excellence meets strategic outsourcing. We specialize in delivering end-to-end offshoring solutions, empowering businesses to scale efficiently, reduce costs, and focus on what truly matters - growth.
-              </p>
-              <div className="mb-8 flex w-full max-w-[370px]">
-                <div className="bg-primary/5 text-primary mr-6 flex h-[60px] w-full max-w-[60px] items-center justify-center overflow-hidden rounded sm:h-[70px] sm:max-w-[70px] text-black">
-                  <svg
-                    width="32"
-                    height="32"
-                    viewBox="0 0 32 32"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M30.6 11.8002L17.7 3.5002C16.65 2.8502 15.3 2.8502 14.3 3.5002L1.39998 11.8002C0.899983 12.1502 0.749983 12.8502 1.04998 13.3502C1.39998 13.8502 2.09998 14.0002 2.59998 13.7002L3.44998 13.1502V25.8002C3.44998 27.5502 4.84998 28.9502 6.59998 28.9502H25.4C27.15 28.9502 28.55 27.5502 28.55 25.8002V13.1502L29.4 13.7002C29.6 13.8002 29.8 13.9002 30 13.9002C30.35 13.9002 30.75 13.7002 30.95 13.4002C31.3 12.8502 31.15 12.1502 30.6 11.8002ZM13.35 26.7502V18.5002C13.35 18.0002 13.75 17.6002 14.25 17.6002H17.75C18.25 17.6002 18.65 18.0002 18.65 18.5002V26.7502H13.35ZM26.3 25.8002C26.3 26.3002 25.9 26.7002 25.4 26.7002H20.9V18.5002C20.9 16.8002 19.5 15.4002 17.8 15.4002H14.3C12.6 15.4002 11.2 16.8002 11.2 18.5002V26.7502H6.69998C6.19998 26.7502 5.79998 26.3502 5.79998 25.8502V11.7002L15.5 5.4002C15.8 5.2002 16.2 5.2002 16.5 5.4002L26.3 11.7002V25.8002Z"
-                      fill="currentColor"
-                    />
-                  </svg>
-                </div>
-                <div className="w-full">
-                  <h4 className="mb-1 text-xl font-bold text-black">
-                    Our Location
-                  </h4>
-                  <p className="text-base text-body-color text-black">
-                    Bruche, Warrington, England, UK
-                  </p>
-                </div>
+              <div className="mb-8">
+                <span className="inline-block mb-4 text-base font-semibold text-indigo-600 bg-indigo-50 px-4 py-2 rounded-full">
+                  Contact Us
+                </span>
+                <h2 className="text-gray-900 mb-6 text-[32px] font-bold sm:text-[40px] lg:text-[36px] xl:text-[40px] leading-tight">
+                  GET IN TOUCH WITH{" "}
+                  <span className="text-indigo-600 relative">
+                    US
+                    <div className="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full"></div>
+                  </span>
+                </h2>
+                <p className="text-base leading-relaxed text-gray-600 mb-9">
+                  Moryn Network is where operational excellence meets strategic outsourcing. We specialize in delivering end-to-end offshoring solutions, empowering businesses to scale efficiently, reduce costs, and focus on what truly matters - growth.
+                </p>
               </div>
-              <div className="mb-8 flex w-full max-w-[370px] text-black">
-                <div className="bg-primary/5 text-primary mr-6 flex h-[60px] w-full max-w-[60px] items-center justify-center overflow-hidden rounded sm:h-[70px] sm:max-w-[70px]">
-                  <svg
-                    width="32"
-                    height="32"
-                    viewBox="0 0 32 32"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <g clipPath="url(#clip0_941_17577)">
-                      <path
-                        d="M24.3 31.1499C22.95 31.1499 21.4 30.7999 19.7 30.1499C16.3 28.7999 12.55 26.1999 9.19997 22.8499C5.84997 19.4999 3.24997 15.7499 1.89997 12.2999C0.39997 8.59994 0.54997 5.54994 2.29997 3.84994C2.34997 3.79994 2.44997 3.74994 2.49997 3.69994L6.69997 1.19994C7.74997 0.599942 9.09997 0.899942 9.79997 1.89994L12.75 6.29994C13.45 7.34994 13.15 8.74994 12.15 9.44994L10.35 10.6999C11.65 12.7999 15.35 17.9499 21.25 21.6499L22.35 20.0499C23.2 18.8499 24.55 18.4999 25.65 19.2499L30.05 22.1999C31.05 22.8999 31.35 24.2499 30.75 25.2999L28.25 29.4999C28.2 29.5999 28.15 29.6499 28.1 29.6999C27.2 30.6499 25.9 31.1499 24.3 31.1499ZM3.79997 5.54994C2.84997 6.59994 2.89997 8.74994 3.99997 11.4999C5.24997 14.6499 7.64997 18.0999 10.8 21.2499C13.9 24.3499 17.4 26.7499 20.5 27.9999C23.2 29.0999 25.35 29.1499 26.45 28.1999L28.85 24.0999C28.85 24.0499 28.85 24.0499 28.85 23.9999L24.45 21.0499C24.45 21.0499 24.35 21.0999 24.25 21.2499L23.15 22.8499C22.45 23.8499 21.1 24.1499 20.1 23.4999C13.8 19.5999 9.89997 14.1499 8.49997 11.9499C7.84997 10.8999 8.09997 9.54994 9.09997 8.84994L10.9 7.59994V7.54994L7.94997 3.14994C7.94997 3.09994 7.89997 3.09994 7.84997 3.14994L3.79997 5.54994Z"
-                        fill="currentColor"
-                      />
-                      <path
-                        d="M29.3 14.25C28.7 14.25 28.25 13.8 28.2 13.2C27.8 8.15003 23.65 4.10003 18.55 3.75003C17.95 3.70003 17.45 3.20003 17.5 2.55003C17.55 1.95003 18.05 1.45003 18.7 1.50003C24.9 1.90003 29.95 6.80003 30.45 13C30.5 13.6 30.05 14.15 29.4 14.2C29.4 14.25 29.35 14.25 29.3 14.25Z"
-                        fill="currentColor"
-                      />
-                      <path
-                        d="M24.35 14.7002C23.8 14.7002 23.3 14.3002 23.25 13.7002C22.95 11.0002 20.85 8.90018 18.15 8.55018C17.55 8.50018 17.1 7.90018 17.15 7.30018C17.2 6.70018 17.8 6.25018 18.4 6.30018C22.15 6.75018 25.05 9.65018 25.5 13.4002C25.55 14.0002 25.15 14.5502 24.5 14.6502C24.4 14.7002 24.35 14.7002 24.35 14.7002Z"
-                        fill="currentColor"
-                      />
-                    </g>
-                    <defs>
-                      <clipPath id="clip0_941_17577">
-                        <rect width="32" height="32" fill="white" />
-                      </clipPath>
-                    </defs>
-                  </svg>
+
+              {/* Contact Info Cards */}
+              <div className="space-y-6">
+                <div className="group flex items-start p-6 bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100">
+                  <div className="bg-indigo-50 text-indigo-600 mr-5 flex h-[50px] w-[50px] items-center justify-center rounded-lg">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="mb-1 text-lg font-semibold text-gray-900">Our Location</h4>
+                    <p className="text-gray-600">Bruche, Warrington, England, UK</p>
+                  </div>
                 </div>
-                <div className="w-full">
-                  <h4 className="mb-1 text-xl font-bold text-black">
-                    Whatsapp Number
-                  </h4>
-                  <p className="text-base text-body-color text-black">
-                   +44 330-828-5961
-                  </p>
+
+                <div className="group flex items-start p-6 bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100">
+                  <div className="bg-green-50 text-green-600 mr-5 flex h-[50px] w-[50px] items-center justify-center rounded-lg">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="mb-1 text-lg font-semibold text-gray-900">WhatsApp Number</h4>
+                    <p className="text-gray-600">+44 330-828-5961</p>
+                  </div>
                 </div>
-              </div>
-              <div className="mb-8 flex w-full max-w-[370px] text-black">
-                <div className="bg-primary/5 text-primary mr-6 flex h-[60px] w-full max-w-[60px] items-center justify-center overflow-hidden rounded sm:h-[70px] sm:max-w-[70px]">
-                  <svg
-                    width="32"
-                    height="32"
-                    viewBox="0 0 32 32"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M28 4.7998H3.99998C2.29998 4.7998 0.849976 6.1998 0.849976 7.9498V24.1498C0.849976 25.8498 2.24998 27.2998 3.99998 27.2998H28C29.7 27.2998 31.15 25.8998 31.15 24.1498V7.8998C31.15 6.1998 29.7 4.7998 28 4.7998ZM28 7.0498C28.05 7.0498 28.1 7.0498 28.15 7.0498L16 14.8498L3.84998 7.0498C3.89998 7.0498 3.94998 7.0498 3.99998 7.0498H28ZM28 24.9498H3.99998C3.49998 24.9498 3.09998 24.5498 3.09998 24.0498V9.2498L14.8 16.7498C15.15 16.9998 15.55 17.0998 15.95 17.0998C16.35 17.0998 16.75 16.9998 17.1 16.7498L28.8 9.2498V24.0998C28.9 24.5998 28.5 24.9498 28 24.9498Z"
-                      fill="currentColor"
-                    />
-                  </svg>
-                </div>
-                <div className="w-full">
-                  <h4 className="mb-1 text-xl font-bold text-dark text-black">
-                    Email Address
-                  </h4>
-                  <p className="text-base text-body-color text-black">
-                  connect@morynnetwork.com
-                  </p>
+
+                <div className="group flex items-start p-6 bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100">
+                  <div className="bg-blue-50 text-blue-600 mr-5 flex h-[50px] w-[50px] items-center justify-center rounded-lg">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="mb-1 text-lg font-semibold text-gray-900">Email Address</h4>
+                    <p className="text-gray-600">connect@morynnetwork.com</p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+
+          {/* Right Column - Contact Form */}
           <div className="w-full px-4 lg:w-1/2 xl:w-5/12">
-            <div className="relative p-8 bg-white rounded-lg shadow-lg sm:p-12 text-black">
-              <form method="POST">
-                <div className="mb-6">
+            <div className="relative p-8 bg-white/80 backdrop-blur-lg rounded-3xl shadow-2xl sm:p-12 border border-gray-200">
+              {/* Form Header */}
+              <div className="text-center mb-8">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Send us a Message</h3>
+                <p className="text-gray-600">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+              </div>
+
+              {/* Submission status messages */}
+              {submitStatus === 'success' && (
+                <div className="mb-6 p-4 bg-green-50 text-green-700 rounded-lg border border-green-200">
+                  Message sent successfully! We'll get back to you soon.
+                </div>
+              )}
+              {submitStatus === 'error' && (
+                <div className="mb-6 p-4 bg-red-50 text-red-700 rounded-lg border border-red-200">
+                  There was an error submitting your message. Please try again.
+                </div>
+              )}
+
+              <form onSubmit={submitData} className="space-y-6">
+                <div className="relative">
                   <input
                     type="text"
                     name="name"
                     placeholder="Enter Your Name"
                     value={userData.name}
                     onChange={postUserData}
-                    className="border-stroke dark:border-dark-3 dark:text-dark-6 dark:bg-dark text-body-color focus:border-primary w-full rounded border py-3 px-[14px] text-base outline-none"
+                    onFocus={() => setFocusedField("name")}
+                    onBlur={() => setFocusedField("")}
+                    className={`w-full px-4 py-4 text-gray-900 bg-gray-50 border-2 rounded-xl outline-none transition-all duration-300 placeholder:text-gray-400 ${
+                      focusedField === "name" ? "border-indigo-500 bg-white shadow-lg" : "border-gray-200 hover:border-gray-300"
+                    }`}
+                    required
                   />
                 </div>
-                <div className="mb-6">
+
+                <div className="relative">
                   <input
                     type="email"
                     name="email"
                     placeholder="Enter Your Email"
                     value={userData.email}
                     onChange={postUserData}
-                    className="text-black border-stroke dark:border-dark-3 dark:text-dark-6 dark:bg-dark text-body-color focus:border-primary w-full rounded border py-3 px-[14px] text-base outline-none"
+                    onFocus={() => setFocusedField("email")}
+                    onBlur={() => setFocusedField("")}
+                    className={`w-full px-4 py-4 text-gray-900 bg-gray-50 border-2 rounded-xl outline-none transition-all duration-300 placeholder:text-gray-400 ${
+                      focusedField === "email" ? "border-indigo-500 bg-white shadow-lg" : "border-gray-200 hover:border-gray-300"
+                    }`}
+                    required
                   />
                 </div>
-                <div className="mb-6">
+
+                <div className="relative">
                   <input
-                    type="text"
+                    type="tel"
                     name="phone"
                     placeholder="Enter Your Phone Number"
                     value={userData.phone}
                     onChange={postUserData}
-                    className="border-stroke dark:border-dark-3 dark:text-dark-6 dark:bg-dark text-body-color focus:border-primary w-full rounded border py-3 px-[14px] text-base outline-none text-black"
+                    onFocus={() => setFocusedField("phone")}
+                    onBlur={() => setFocusedField("")}
+                    className={`w-full px-4 py-4 text-gray-900 bg-gray-50 border-2 rounded-xl outline-none transition-all duration-300 placeholder:text-gray-400 ${
+                      focusedField === "phone" ? "border-indigo-500 bg-white shadow-lg" : "border-gray-200 hover:border-gray-300"
+                    }`}
+                    required
                   />
                 </div>
 
-                <div className="mb-6">
+                <div className="relative">
                   <textarea
-                   
                     name="message"
                     rows={6}
-                    placeholder="Enter Your Messages"
+                    placeholder="Enter Your Message"
                     value={userData.message}
                     onChange={postUserData}
-                   className="border-stroke text-body-color focus:border-primary w-full resize-none rounded border py-3 px-[14px] text-base outline-none text-black"
+                    onFocus={() => setFocusedField("message")}
+                    onBlur={() => setFocusedField("")}
+                    className={`w-full px-4 py-4 text-gray-900 bg-gray-50 border-2 rounded-xl outline-none transition-all duration-300 resize-none placeholder:text-gray-400 ${
+                      focusedField === "message" ? "border-indigo-500 bg-white shadow-lg" : "border-gray-200 hover:border-gray-300"
+                    }`}
+                    required
                   />
                 </div>
 
-                <div>
-                  <button
-                    type="submit"
-                    className="w-full p-3 text-white bg-indigo-600 transition border rounded border-primary bg-primary hover:bg-opacity-90"
-                    onClick={submitData}
-                  >
-                    Submit
-                  </button>
-                </div>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className={`w-full px-8 py-4 text-white font-semibold rounded-xl transition-all duration-300 ${
+                    isSubmitting
+                      ? "bg-gray-400 cursor-not-allowed"
+                      : "bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                  }`}
+                >
+                  {isSubmitting ? (
+                    <div className="flex items-center justify-center">
+                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                      Submitting...
+                    </div>
+                  ) : (
+                    "Send Message"
+                  )}
+                </button>
               </form>
-              <div>
-                
-                {/* </span> */}
-              </div>
+
+              {/* Decorative elements */}
+              <div className="absolute top-4 right-4 w-20 h-20 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-full opacity-50"></div>
+              <div className="absolute bottom-4 left-4 w-16 h-16 bg-gradient-to-br from-purple-100 to-pink-100 rounded-full opacity-50"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
-    // <!-- ====== Contact Section End -->
   );
 };
 
 export default ContactFormWithInfo;
-
-
-
-
