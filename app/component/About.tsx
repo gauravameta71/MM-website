@@ -2,9 +2,15 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import React from 'react';
+import React, { useState } from 'react';
 
 const AboutUs: React.FC = () => {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const toggleFAQ = (index: number) => {
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
   // Animation variants
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -41,10 +47,32 @@ const AboutUs: React.FC = () => {
     visible: { opacity: 1, transition: { duration: 0.8 } }
   };
 
+  const faqItems = [
+    {
+      question: 'How does your outsourcing drive business growth?',
+      answer: 'We implement cost-optimized talent solutions that typically reduce operational expenses by 40-60% while providing access to specialized skills unavailable locally. Our clients report 30% faster project delivery timelines.'
+    },
+    {
+      question: 'What makes your IT services different?',
+      answer: 'Our IT specialists undergo 5-stage vetting and maintain certifications from AWS, Microsoft, and Google. We provide dedicated teams that integrate seamlessly with your workflows, offering 24/5 coverage across time zones.'
+    },
+    {
+      question: 'Can you support large-scale training initiatives?',
+      answer: 'Weve deployed learning solutions for enterprises up to 15,000 employees, with proprietary LMS platforms achieving 92% course completion rates. Our instructional designers create content in 8 languages.'
+    },
+    {
+      question: 'How do you ensure creative quality?',
+      answer: 'Our creative network includes award-winning designers and strategists. We implement a 3-tier review process with brand consistency checks, delivering agency-quality work at fractional costs.'
+    },
+    {
+      question: 'What industries do you specialize in?',
+      answer: 'While we serve clients across sectors, we have deep expertise in technology (SaaS, fintech), education (edtech, corporate training), and digital commerce (e-commerce platforms, marketplaces).'
+    }
+  ];
+
   return (
     <section className="py-20 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
       {/* Decorative elements */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 to-blue-400"></div>
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 0.5 }}
@@ -152,53 +180,42 @@ const AboutUs: React.FC = () => {
               </h3>
             </div>
             <div className="divide-y divide-gray-100">
-              {[
-                {
-                  question: 'How does your outsourcing drive business growth?',
-                  answer: 'We implement cost-optimized talent solutions that typically reduce operational expenses by 40-60% while providing access to specialized skills unavailable locally. Our clients report 30% faster project delivery timelines.'
-                },
-                {
-                  question: 'What makes your IT services different?',
-                  answer: 'Our IT specialists undergo 5-stage vetting and maintain certifications from AWS, Microsoft, and Google. We provide dedicated teams that integrate seamlessly with your workflows, offering 24/5 coverage across time zones.'
-                },
-                {
-                  question: 'Can you support large-scale training initiatives?',
-                  answer: 'Weve deployed learning solutions for enterprises up to 15,000 employees, with proprietary LMS platforms achieving 92% course completion rates. Our instructional designers create content in 8 languages.'
-                },
-                {
-                  question: 'How do you ensure creative quality?',
-                  answer: 'Our creative network includes award-winning designers and strategists. We implement a 3-tier review process with brand consistency checks, delivering agency-quality work at fractional costs.'
-                },
-                {
-                  question: 'What industries do you specialize in?',
-                  answer: 'While we serve clients across sectors, we have deep expertise in technology (SaaS, fintech), education (edtech, corporate training), and digital commerce (e-commerce platforms, marketplaces).'
-                }
-              ].map(({ question, answer }, index) => (
+              {faqItems.map(({ question, answer }, index) => (
                 <motion.div 
                   key={index}
                   variants={itemVariants}
                   whileHover="hover"
                   className="group p-6 hover:bg-gray-50 transition-colors duration-200"
                 >
-                  <details className="[&_summary::-webkit-details-marker]:hidden">
-                    <summary className="flex cursor-pointer items-center justify-between">
-                      <h4 className="text-base font-medium text-gray-900 group-hover:text-indigo-600 transition-colors">
-                        {question}
-                      </h4>
-                      <span className="ml-4 flex-shrink-0 rounded-full bg-gray-100 p-1 text-gray-500 group-hover:bg-indigo-100 group-hover:text-indigo-600 transition-colors">
-                        <svg className="h-5 w-5 transform transition-transform duration-300 group-open:rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                        </svg>
-                      </span>
-                    </summary>
+                  <div 
+                    className="flex cursor-pointer items-center justify-between"
+                    onClick={() => toggleFAQ(index)}
+                  >
+                    <h4 className={`text-base font-medium ${openIndex === index ? 'text-indigo-600' : 'text-gray-900'} group-hover:text-indigo-600 transition-colors`}>
+                      {question}
+                    </h4>
+                    <span className={`ml-4 flex-shrink-0 rounded-full p-1 ${openIndex === index ? 'bg-indigo-100 text-indigo-600' : 'bg-gray-100 text-gray-500'} group-hover:bg-indigo-100 group-hover:text-indigo-600 transition-colors`}>
+                      <svg 
+                        className={`h-5 w-5 transform transition-transform duration-300 ${openIndex === index ? 'rotate-45' : ''}`} 
+                        fill="none" 
+                        stroke="currentColor" 
+                        viewBox="0 0 24 24"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                      </svg>
+                    </span>
+                  </div>
+                  {openIndex === index && (
                     <motion.p 
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3 }}
                       className="mt-3 text-gray-600 leading-relaxed overflow-hidden"
                     >
                       {answer}
                     </motion.p>
-                  </details>
+                  )}
                 </motion.div>
               ))}
             </div>

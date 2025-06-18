@@ -7,10 +7,9 @@ import MissionAndValues from './component/MissiionAndValues'
 import OutsourcedServices from './component/OutsourcedServices'
 import Testimonial from './component/Testimonial'
 import HowItWorks from './component/HowItWork'
-// import Footer from './component/Footer'
-import HiringBanner from './component/Hiring'
 import SubCompanies from './component/SubCompanies'
 import DirectorsSection from './component/DirectorsSection'
+import WhyChooseMoryn from './component/WhyChooseMoryn'
 
 
 
@@ -20,6 +19,7 @@ const page = () => {
     <div>
       <Hero/>
       <WhatWeDo/>
+      <WhyChooseMoryn/>
       <About/>
       <MissionAndValues/>
       <OutsourcedServices/>
@@ -28,8 +28,6 @@ const page = () => {
       <DirectorsSection/>
       <SubCompanies/>
       <Contact/>
-   
-      <HiringBanner/>
      
       
     </div>

@@ -13,9 +13,9 @@ const MissionAndValues = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-xs uppercase tracking-wider font-medium text-indigo-600 bg-gray-100 px-4  rounded-full inline-block mb-6"
+            className="text-xs uppercase tracking-wider font-medium text-indigo-600 bg-gray-100 px-4 py-2  rounded-full inline-block mb-6"
           >
-            Why Choose Us
+           OUR MISSION & VALUES
           </motion.span>
           
           <motion.h1 

@@ -100,7 +100,7 @@ const ContactFormWithInfo = () => {
                   </div>
                   <div className="flex-1">
                     <h4 className="mb-1 text-lg font-semibold text-gray-900">Our Location</h4>
-                    <p className="text-gray-600">Bruche, Warrington, England, UK</p>
+                    <p className="text-gray-600">Remote Operations, UK</p>
                   </div>
                 </div>
 

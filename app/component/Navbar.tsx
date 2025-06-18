@@ -2,6 +2,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Home, Zap, Users, Building, FileText, Gem } from 'lucide-react';
 
@@ -10,6 +11,7 @@ const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [hoveredItem, setHoveredItem] = useState<string | null>(null);
     const mobileMenuRef = useRef<HTMLDivElement>(null);
+    const pathname = usePathname();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -70,6 +72,14 @@ const Navbar = () => {
         open: { opacity: 1, x: 0 }
     };
 
+    // Function to check if the current path matches the nav item
+    const isActive = (href: string) => {
+        if (href === '/') {
+            return pathname === '/';
+        }
+        return pathname.startsWith(href);
+    };
+
     return (
         <>
             <nav className={`fixed top-0 left-1/2 transform -translate-x-1/2 w-11/12 max-w-7xl mt-4 rounded-2xl shadow-2xl z-50 transition-all duration-500 ${
@@ -122,18 +132,23 @@ const Navbar = () => {
                         <div className="hidden lg:flex items-center space-x-1 relative z-10">
                             {navItems.map((item) => {
                                 const IconComponent = item.icon;
+                                const active = isActive(item.href);
                                 return (
                                     <Link
                                         key={item.href}
                                         href={item.href}
-                                        className="relative px-4 py-2.5 text-sm font-medium text-gray-700 hover:text-blue-600 rounded-xl transition-all duration-300 flex items-center z-20"
+                                        className={`relative px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-300 flex items-center z-20 ${
+                                            active 
+                                                ? 'text-blue-600 bg-gradient-to-r from-blue-50 to-indigo-50' 
+                                                : 'text-gray-700 hover:text-blue-600'
+                                        }`}
                                         onMouseEnter={() => setHoveredItem(item.href)}
                                         onMouseLeave={() => setHoveredItem(null)}
                                     >
                                         <span className="relative z-30">{item.label}</span>
                                         
                                         {/* Enhanced hover background - Fixed z-index */}
-                                        {hoveredItem === item.href && (
+                                        {hoveredItem === item.href && !active && (
                                             <motion.div
                                                 className="absolute inset-0 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl z-10"
                                                 layoutId="hover-bg"
@@ -143,13 +158,23 @@ const Navbar = () => {
                                             />
                                         )}
                                         
-                                        {/* Enhanced bottom border */}
+                                        {/* Enhanced bottom border - shows for active or hovered */}
                                         <motion.div
                                             className="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-600 rounded-full z-10"
                                             initial={{ scaleX: 0 }}
-                                            animate={{ scaleX: hoveredItem === item.href ? 1 : 0 }}
+                                            animate={{ scaleX: (active || hoveredItem === item.href) ? 1 : 0 }}
                                             transition={{ duration: 0.3, ease: "easeInOut" }}
                                         />
+
+                                        {/* Active indicator dot */}
+                                        {active && (
+                                            <motion.div
+                                                className="absolute -top-1 -right-1 w-2 h-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full z-30"
+                                                initial={{ scale: 0 }}
+                                                animate={{ scale: 1 }}
+                                                transition={{ type: "spring", stiffness: 400 }}
+                                            />
+                                        )}
                                     </Link>
                                 );
                             })}
@@ -292,6 +317,7 @@ const Navbar = () => {
                             >
                                 {navItems.map((item, index) => {
                                     const IconComponent = item.icon;
+                                    const active = isActive(item.href);
                                     return (
                                         <motion.div
                                             key={item.href}
@@ -300,18 +326,35 @@ const Navbar = () => {
                                         >
                                             <Link
                                                 href={item.href}
-                                                className="flex items-center space-x-3 px-4 py-3 text-lg font-medium text-gray-700 hover:text-blue-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-indigo-50 rounded-xl transition-all duration-300 group"
+                                                className={`flex items-center space-x-3 px-4 py-3 text-lg font-medium rounded-xl transition-all duration-300 group relative ${
+                                                    active 
+                                                        ? 'text-blue-600 bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-blue-500' 
+                                                        : 'text-gray-700 hover:text-blue-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-indigo-50'
+                                                }`}
                                                 onClick={() => setIsMobileMenuOpen(false)}
                                             >
                                                 <IconComponent 
                                                     size={20} 
-                                                    className="opacity-70 group-hover:opacity-100 transition-opacity duration-300" 
+                                                    className={`transition-all duration-300 ${
+                                                        active ? 'opacity-100 text-blue-600' : 'opacity-70 group-hover:opacity-100'
+                                                    }`} 
                                                 />
                                                 <span>{item.label}</span>
-                                                <motion.div
-                                                    className="ml-auto w-2 h-2 bg-blue-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                                                    whileHover={{ scale: 1.2 }}
-                                                />
+                                                
+                                                {/* Active indicator for mobile */}
+                                                {active ? (
+                                                    <motion.div
+                                                        className="ml-auto w-2 h-2 bg-blue-500 rounded-full"
+                                                        initial={{ scale: 0 }}
+                                                        animate={{ scale: 1 }}
+                                                        transition={{ type: "spring", stiffness: 400 }}
+                                                    />
+                                                ) : (
+                                                    <motion.div
+                                                        className="ml-auto w-2 h-2 bg-blue-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                                                        whileHover={{ scale: 1.2 }}
+                                                    />
+                                                )}
                                             </Link>
                                         </motion.div>
                                     );

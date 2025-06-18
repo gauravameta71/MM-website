@@ -15,7 +15,7 @@ const Footer: React.FC = () => {
       items: [
         { icon: "/assets/location.png", text: "Bruche, Warrington, England, UK" },
         { icon: "/assets/mail.png", text: "contact@morynnetwork.com", href: "mailto:contact@morynnetwork.com" },
-        { icon: "/assets/whatsapp.png", text: "+44 330-828-5961", href: "https://wa.me/443308285961" },
+        { icon: "/assets/whatsapp.png", text: "+44 330-828-5961", href: "https://wa.me/443308225961" },
       ],
     },
     {
@@ -119,7 +119,7 @@ const Footer: React.FC = () => {
             className="flex space-x-4"
           >
             <Link 
-              href="https://wa.me/443308285961" 
+              href="https://wa.me/443308225961" 
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center hover:text-blue-600 transition-colors"

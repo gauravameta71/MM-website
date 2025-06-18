@@ -65,37 +65,10 @@ const Hero = () => {
         }}></div>
       </div>
 
-      {/* Mobile Background Elements - FIXED: Removed interfering elements */}
+      {/* Mobile Background Elements - Removed interfering elements */}
       <div className="lg:hidden">
         {/* Top Right Gradient */}
         <div className="absolute top-0 right-0 w-2/3 h-48 bg-gradient-to-bl from-blue-50 via-transparent to-transparent opacity-80"></div>
-        
-        {/* REMOVED: Floating elements that were interfering with navigation */}
-        {/* These elements were positioned with absolute positioning and could interfere with mobile navigation */}
-        
-        {/* Mobile Visual Card - Repositioned to avoid navigation area */}
-        <div className="absolute top-1/2 -translate-y-1/2 right-4 w-20 bg-white rounded-lg shadow-lg border border-gray-100 p-3 opacity-90 pointer-events-none">
-          <div className="flex items-center justify-between mb-2">
-            <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-            <div className="text-xs font-semibold text-gray-800">Active</div>
-          </div>
-          <div className="w-full h-1 bg-gray-200 rounded-full">
-            <div className="w-3/4 h-1 bg-blue-600 rounded-full"></div>
-          </div>
-        </div>
-
-        {/* Mobile Stats Card - Added pointer-events-none to prevent interference */}
-        <div className="absolute bottom-20 left-4 bg-white rounded-xl shadow-lg border border-gray-100 p-4 opacity-95 pointer-events-none">
-          <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center">
-              <div className="w-3 h-3 bg-white rounded-sm"></div>
-            </div>
-            <div>
-              <div className="text-sm font-bold text-gray-900">99.9%</div>
-              <div className="text-xs text-gray-600">Success Rate</div>
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* Desktop Geometric Accent */}
@@ -163,7 +136,7 @@ const Hero = () => {
               </motion.a>
             </motion.div>
 
-            {/* Enhanced Key Benefits for Mobile */}
+            {/* Enhanced Key Benefits */}
             <motion.div
               className="pt-6 md:pt-8"
               variants={fadeInUp}
@@ -189,7 +162,7 @@ const Hero = () => {
                     <div className="text-xs text-gray-600">Support</div>
                   </div>
                   <div className="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-gray-100 shadow-sm text-center">
-                    <div className="text-xl font-bold text-blue-600 mb-1">99.9%</div>
+                    <div className="text-xl font-bold text-blue-600 mb-1">97.6%</div>
                     <div className="text-xs text-gray-600">Reliability</div>
                   </div>
                 </div>
