@@ -45,7 +45,7 @@ const Hero = () => {
   };
 
   return (
-    <div className='relative min-h-[100dvh] mt-20 bg-white overflow-hidden'>
+    <div className='relative min-h-[100dvh] lg:mt-20 bg-white overflow-hidden'>
       <Head>
         <title>Professional Outsourcing Solutions | Business Excellence</title>
         <meta name="description" content="Expert outsourcing services for businesses seeking operational excellence. Streamlined solutions that drive efficiency and growth." />
@@ -65,23 +65,261 @@ const Hero = () => {
         }}></div>
       </div>
 
-      {/* Mobile Background Elements - Removed interfering elements */}
-      <div className="lg:hidden">
-        {/* Top Right Gradient */}
-        <div className="absolute top-0 right-0 w-2/3 h-48 bg-gradient-to-bl from-blue-50 via-transparent to-transparent opacity-80"></div>
+      {/* Mobile Background Elements - Creative Global Outsourcing Theme */}
+      <div className="lg:hidden overflow-hidden">
+        {/* Dynamic Gradient Backgrounds */}
+        <div className="absolute top-0 right-0 w-4/5 h-80 bg-gradient-to-bl from-blue-100 via-purple-50 to-transparent opacity-70"></div>
+        <div className="absolute bottom-0 left-0 w-3/5 h-48 bg-gradient-to-tr from-emerald-50 via-blue-25 to-transparent opacity-60"></div>
+        <div className="absolute top-1/3 left-0 w-2/3 h-32 bg-gradient-to-r from-orange-50 to-transparent opacity-40"></div>
+        
+        {/* Floating Global Network Elements */}
+        {/* Large Globe Icon */}
+        <motion.div
+          className="absolute top-16 right-4 w-12 h-12 text-blue-500 opacity-40"
+          animate={{
+            rotate: [0, 360],
+            scale: [1, 1.1, 1],
+            y: [-8, 8, -8],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        >
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </motion.div>
+
+        {/* Connected Dots Network */}
+        <motion.div
+          className="absolute top-28 left-6 w-8 h-8 text-purple-400 opacity-35"
+          animate={{
+            x: [-6, 6, -6],
+            y: [-4, 4, -4],
+            rotate: [0, 180, 360],
+          }}
+          transition={{
+            duration: 5,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        >
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </motion.div>
+
+        {/* Cloud Computing */}
+        <motion.div
+          className="absolute top-48 right-8 w-10 h-10 text-cyan-400 opacity-30"
+          animate={{
+            y: [-12, 12, -12],
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.5, 0.3],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        >
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+          </svg>
+        </motion.div>
+
+        {/* Team/Users Icon */}
+        <motion.div
+          className="absolute top-72 left-4 w-9 h-9 text-emerald-500 opacity-35"
+          animate={{
+            rotate: [0, -15, 15, 0],
+            x: [-5, 5, -5],
+            scale: [1, 1.15, 1],
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        >
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+        </motion.div>
+
+        {/* 24/7 Clock */}
+        <motion.div
+          className="absolute bottom-72 right-6 w-8 h-8 text-orange-400 opacity-40"
+          animate={{
+            rotate: [0, 360],
+            y: [-6, 6, -6],
+          }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        >
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </motion.div>
+
+        {/* Money/Cost Savings */}
+        <motion.div
+          className="absolute bottom-56 left-8 w-7 h-7 text-green-500 opacity-35"
+          animate={{
+            scale: [1, 1.3, 1],
+            rotate: [0, 5, -5, 0],
+            x: [-3, 3, -3],
+          }}
+          transition={{
+            duration: 4.5,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        >
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </motion.div>
+
+        {/* Growth Arrow */}
+        <motion.div
+          className="absolute bottom-40 right-12 w-9 h-9 text-blue-600 opacity-45"
+          animate={{
+            y: [-10, -20, -10],
+            x: [0, 5, 0],
+            scale: [1, 1.2, 1],
+          }}
+          transition={{
+            duration: 3.5,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        >
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+        </motion.div>
+
+        {/* Shield Security */}
+        <motion.div
+          className="absolute bottom-28 left-12 w-6 h-6 text-indigo-500 opacity-30"
+          animate={{
+            scale: [1, 1.1, 1],
+            y: [-4, 4, -4],
+            rotate: [0, 10, -10, 0],
+          }}
+          transition={{
+            duration: 5.5,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        >
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </motion.div>
+
+        {/* Productivity Gear */}
+        <motion.div
+          className="absolute top-96 right-16 w-7 h-7 text-gray-500 opacity-25"
+          animate={{
+            rotate: [0, 360],
+            scale: [1, 1.15, 1],
+            x: [-3, 3, -3],
+          }}
+          transition={{
+            duration: 7,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        >
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </motion.div>
+
+        {/* Communication/Phone */}
+        <motion.div
+          className="absolute top-80 left-16 w-6 h-6 text-pink-400 opacity-30"
+          animate={{
+            y: [-8, 8, -8],
+            rotate: [0, 15, -15, 0],
+            scale: [1, 1.1, 1],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        >
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+        </motion.div>
+
+        {/* Floating Geometric Shapes */}
+        <motion.div
+          className="absolute top-32 left-20 w-4 h-4 bg-blue-400 rounded-full opacity-20"
+          animate={{
+            y: [-15, 15, -15],
+            x: [-8, 8, -8],
+            scale: [1, 1.5, 1],
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+
+        <motion.div
+          className="absolute bottom-48 right-20 w-3 h-3 bg-purple-400 opacity-25"
+          style={{ clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)' }}
+          animate={{
+            rotate: [0, 360],
+            y: [-10, 10, -10],
+            scale: [1, 1.3, 1],
+          }}
+          transition={{
+            duration: 5,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+
+        <motion.div
+          className="absolute top-64 right-4 w-5 h-5 bg-emerald-400 opacity-15"
+          style={{ clipPath: 'polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%)' }}
+          animate={{
+            rotate: [0, -360],
+            scale: [1, 1.4, 1],
+            x: [-6, 6, -6],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
       </div>
 
       {/* Desktop Geometric Accent */}
       <div className="hidden lg:block fixed top-0 right-0 w-1/3 h-full bg-gradient-to-l from-blue-50 to-transparent opacity-60"></div>
 
-      <main className="relative pt-4 pb-8 flex items-center justify-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto h-full">
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center w-full">
+      <main className="relative flex items-center justify-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-[100dvh] lg:pt-4 lg:pb-8">
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-12 items-center w-full py-8 lg:py-0">
           {/* Left Content */}
           <motion.div
             initial="hidden"
             animate={isVisible ? "visible" : "hidden"}
             variants={staggerContainer}
-            className="space-y-6 md:space-y-8 relative z-10"
+            className="space-y-4 md:space-y-6 lg:space-y-8 relative z-10"
           >
             <motion.div
               className="inline-flex items-center px-3 py-1.5 md:px-4 md:py-2 border border-blue-600 rounded-full text-blue-600 text-xs md:text-sm font-medium bg-blue-50/50 backdrop-blur-sm"
@@ -91,7 +329,7 @@ const Hero = () => {
             </motion.div>
 
             <motion.h1
-              className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-bold text-black leading-tight md:leading-tight"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-black leading-tight"
               variants={fadeInUp}
             >
               Professional{' '}
@@ -104,14 +342,14 @@ const Hero = () => {
             </motion.h1>
 
             <motion.p
-              className="text-base md:text-lg text-gray-600 leading-relaxed max-w-xl"
+              className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed max-w-xl"
               variants={fadeInUp}
             >
               Transform your business operations with our expert outsourcing services. We deliver measurable results that drive efficiency and sustainable growth.
             </motion.p>
 
             <motion.div
-              className="flex flex-col sm:flex-row gap-3 sm:gap-4"
+              className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2"
               variants={fadeInUp}
             >
               <motion.a
@@ -136,13 +374,13 @@ const Hero = () => {
               </motion.a>
             </motion.div>
 
-            {/* Enhanced Key Benefits */}
+            {/* Enhanced Key Benefits - Optimized spacing */}
             <motion.div
-              className="pt-6 md:pt-8"
+              className="pt-4 md:pt-6 lg:pt-8"
               variants={fadeInUp}
             >
-              {/* Mobile: Vertical Stack */}
-              <div className="sm:hidden space-y-4">
+              {/* Mobile: Compact Vertical Stack */}
+              <div className="sm:hidden space-y-3">
                 <div className="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-gray-100 shadow-sm">
                   <div className="flex items-center justify-between">
                     <div>
@@ -157,12 +395,12 @@ const Hero = () => {
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-gray-100 shadow-sm text-center">
+                  <div className="bg-white/80 backdrop-blur-sm rounded-xl p-3 border border-gray-100 shadow-sm text-center">
                     <div className="text-xl font-bold text-blue-600 mb-1">24/7</div>
                     <div className="text-xs text-gray-600">Support</div>
                   </div>
-                  <div className="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-gray-100 shadow-sm text-center">
-                    <div className="text-xl font-bold text-blue-600 mb-1">97.6%</div>
+                  <div className="bg-white/80 backdrop-blur-sm rounded-xl p-3 border border-gray-100 shadow-sm text-center">
+                    <div className="text-xl font-bold text-blue-600 mb-1">99.9%</div>
                     <div className="text-xs text-gray-600">Reliability</div>
                   </div>
                 </div>
