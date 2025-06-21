@@ -55,7 +55,7 @@ const Hero = () => {
       </Head>
 
       {/* Subtle Grid Pattern */}
-      <div className="fixed inset-0 opacity-5">
+      <div className="fixed inset-0 pt-8 opacity-5">
         <div className="h-full w-full" style={{
           backgroundImage: `
             linear-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px),
