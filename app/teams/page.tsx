@@ -284,7 +284,7 @@ const TeamBuildingSection: React.FC = () => {
             {/* Schedule Call Button (with popup) */}
             <CalendarPopupButton
               label="Schedule Your Free Strategy Call"
-              url="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1lM4qIaPYddnswrdSRz7bGH9od-q47m_Gt2MO5h6AauhovWnc0bL3LLCzj1J1Sg31QU8QzGn0k?gv=true"
+              url="https://cal.com/moryn-network"
             />
 
             {/* Other Button */}

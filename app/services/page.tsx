@@ -1,286 +1,205 @@
 'use client'
-import React, { useState } from 'react';
-import { ChevronRight, Check } from 'lucide-react';
+import React from 'react';
+import { GraduationCap, Briefcase, ArrowRight, Users, CheckCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-const CategoryButton = ({ name, isActive, onClick }: { name: string; isActive: boolean; onClick: () => void }) => (
-  <button
-    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 ${isActive
-        ? 'bg-indigo-600 text-white'
-        : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-      }`}
-    onClick={onClick}
-  >
-    {name}
-  </button>
-);
-
-// Service Card Component (Apple-style animation)
-const ServiceCard = ({
-  name,
+// Reusable Minimalist Card
+const SelectionCard = ({
+  title,
+  subtitle,
   description,
-  features,
+  icon: Icon,
+  href,
+  theme
 }: {
-  name: string;
+  title: string;
+  subtitle: string;
   description: string;
-  features: string[];
-}) => (
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ type: 'spring', stiffness: 50, damping: 12 }}
-    whileHover={{
-      scale: 1.02,
-      boxShadow: '0 12px 20px rgba(0, 0, 0, 0.08)',
-    }}
-    viewport={{ once: true }}
-    className="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300"
-  >
-    <div className="p-6">
-      <h3 className="text-xl font-semibold text-gray-900 mb-2">{name}</h3>
-      <p className="text-gray-600 mb-4">{description}</p>
-      <ul className="space-y-2">
-        {features.map((feature, index) => (
-          <li key={index} className="flex items-center text-sm text-gray-700">
-            <Check className="w-5 h-5 text-green-500 mr-2" />
-            {feature}
-          </li>
-        ))}
-      </ul>
-    </div>
-    <div className="px-6 py-4 bg-gray-50">
-      <a
-        href="/quote-request-form"
-        className="block text-center text-indigo-600 hover:text-indigo-800 font-medium transition-colors duration-200"
-      >
-        Get a Quote <ChevronRight className="inline-block w-4 h-4 ml-1" />
-      </a>
-    </div>
-  </motion.div>
-);
-
-
-const PremiumOutsourcingServicesComponent = () => {
-  const [activeCategory, setActiveCategory] = useState('IT Services');
-
-  const categories = [
-    'IT Services',
-    'BPO',
-    'Creative & Design',
-    'Digital Marketing',
-    'Writing & Content',
-    'Engineering & CAD',
-    'Legal',
-    'Education',
-    'Financial',
-    'Real Estate',
-
-  ];
-
-  const services = {
-    'IT Services': [
-      {
-        name: 'Software Development',
-        description: 'Custom software solutions tailored to your business needs',
-        features: ['Agile methodology', 'Full-stack development', 'Cloud integration']
-      },
-      {
-        name: 'Cybersecurity',
-        description: 'Protect your digital assets with our advanced security solutions',
-        features: ['Threat detection', 'Penetration testing', '24/7 monitoring']
-      },
-      {
-        name: 'AI & Machine Learning',
-        description: 'Harness the power of AI to drive business growth',
-        features: ['Predictive analytics', 'Natural language processing', 'Computer vision']
-      }
-    ],
-    'BPO': [
-      {
-        name: 'Customer Support',
-        description: 'Elevate your customer experience with our support services',
-        features: ['Multilingual support', 'Omnichannel solutions', 'CRM integration']
-      },
-      {
-        name: 'Data Processing',
-        description: 'Efficient and accurate data management services',
-        features: ['Data entry', 'Data cleansing', 'Data analysis']
-      },
-      {
-        name: 'Human Resources Management',
-        description: 'Streamline your HR processes with our comprehensive services',
-        features: ['Recruitment support', 'Payroll processing', 'Performance management']
-      }
-    ],
-    'Creative & Design': [
-      {
-        name: 'UI/UX Design',
-        description: 'Create intuitive and engaging user experiences',
-        features: ['User research', 'Wireframing', 'Prototyping']
-      },
-      {
-        name: 'Graphic Design',
-        description: 'Visually stunning designs to enhance your brand',
-        features: ['Logo design', 'Marketing collateral', 'Infographics']
-      },
-      {
-        name: 'Video Production',
-        description: 'Compelling video content to engage your audience',
-        features: ['Scriptwriting', 'Animation', 'Post-production editing']
-      }
-    ],
-    'Digital Marketing': [
-      {
-        name: 'SEO Services',
-        description: 'Boost your online visibility and organic traffic',
-        features: ['Keyword research', 'On-page optimization', 'Link building']
-      },
-      {
-        name: 'Social Media Marketing',
-        description: 'Engage your audience across social platforms',
-        features: ['Content creation', 'Community management', 'Paid advertising']
-      },
-      {
-        name: 'Email Marketing',
-        description: 'Drive conversions with targeted email campaigns',
-        features: ['List management', 'Campaign design', 'Performance analytics']
-      }
-    ],
-    'Writing & Content': [
-      {
-        name: 'Content Writing',
-        description: 'Compelling content that resonates with your audience',
-        features: ['Blog posts', 'Whitepapers', 'Case studies']
-      },
-      {
-        name: 'Technical Writing',
-        description: 'Clear and concise technical documentation',
-        features: ['User manuals', 'API documentation', 'Process guides']
-      },
-      {
-        name: 'Copywriting',
-        description: 'Persuasive copy that drives action',
-        features: ['Website copy', 'Ad copy', 'Product descriptions']
-      }
-    ],
-    'Engineering & CAD': [
-      {
-        name: 'Mechanical Engineering',
-        description: 'Expert mechanical design and analysis services',
-        features: ['3D modeling', 'FEA analysis', 'Product prototyping']
-      },
-      {
-        name: 'Electrical Engineering',
-        description: 'Innovative electrical system design solutions',
-        features: ['Circuit design', 'PCB layout', 'Power systems']
-      },
-      {
-        name: 'CAD Services',
-        description: 'Precision CAD drafting and modeling',
-        features: ['2D drafting', '3D modeling', 'BIM services']
-      }
-    ],
-
-    'Legal': [
-      {
-        name: 'Legal Research',
-        description: 'Thorough legal research and analysis',
-        features: ['Case law research', 'Statutory analysis', 'Legal memoranda']
-      },
-      {
-        name: 'Contract Management',
-        description: 'Comprehensive contract lifecycle management',
-        features: ['Contract drafting', 'Review and negotiation', 'Compliance monitoring']
-      },
-      {
-        name: 'Intellectual Property',
-        description: 'Protect and manage your intellectual property',
-        features: ['Patent searches', 'Trademark filing', 'Copyright registration']
-      }
-    ],
-    'Education': [
-      {
-        name: 'E-learning Development',
-        description: 'Create engaging online learning experiences',
-        features: ['Course design', 'Interactive content', 'LMS integration']
-      },
-      {
-        name: 'Tutoring Services',
-        description: 'Expert tutoring across various subjects',
-        features: ['One-on-one sessions', 'Group classes', 'Exam preparation']
-      },
-      {
-        name: 'Educational Content Creation',
-        description: 'Develop impactful educational materials',
-        features: ['Textbook writing', 'Educational videos', 'Assessment creation']
-      }
-    ],
-    'Financial': [
-      {
-        name: 'Bookkeeping',
-        description: 'Accurate and timely bookkeeping services',
-        features: ['Transaction recording', 'Bank reconciliation', 'Financial reporting']
-      },
-      {
-        name: 'Financial Analysis',
-        description: 'In-depth financial analysis and reporting',
-        features: ['Ratio analysis', 'Forecasting', 'Budgeting support']
-      },
-      {
-        name: 'Tax Preparation',
-        description: 'Comprehensive tax preparation and planning',
-        features: ['Individual taxes', 'Corporate taxes', 'Tax strategy']
-      }
-    ],
-    'Real Estate': [
-      {
-        name: 'Property Management',
-        description: 'Efficient management of your real estate assets',
-        features: ['Tenant screening', 'Maintenance coordination', 'Rent collection']
-      },
-      {
-        name: 'Real Estate Marketing',
-        description: 'Effective marketing strategies for properties',
-        features: ['Listing optimization', 'Virtual tours', 'Social media marketing']
-      },
-      {
-        name: 'Real Estate Analysis',
-        description: 'Thorough analysis of real estate investments',
-        features: ['Market research', 'Investment analysis', 'Property valuation']
-      }
-    ],
-
+  icon: any;
+  href: string;
+  theme: 'blue' | 'indigo';
+}) => {
+  
+  // Theme configuration
+  const styles = {
+    blue: {
+      iconBg: 'bg-blue-50',
+      iconColor: 'text-blue-600',
+      hoverBorder: 'group-hover:border-blue-200',
+      hoverShadow: 'group-hover:shadow-blue-200/50'
+    },
+    indigo: {
+      iconBg: 'bg-indigo-50',
+      iconColor: 'text-indigo-600',
+      hoverBorder: 'group-hover:border-indigo-200',
+      hoverShadow: 'group-hover:shadow-indigo-200/50'
+    }
   };
 
-  return (
-    <div className="bg-gradient-to-b from-indigo-100 to-white py-16 px-4 pt-28 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 text-center mb-6 md:mb-8 px-4">
-          Premium Outsourcing Services
-        </h2>
-        <p className="text-lg md:text-xl text-gray-600 text-center mb-8 md:mb-12 max-w-3xl mx-auto px-4">
-          Elevate your business with our comprehensive range of professional outsourcing solutions.
-          From cutting-edge IT services to creative design, we've got you covered.
-        </p>
+  const currentStyle = styles[theme];
 
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {categories.map((category) => (
-            <CategoryButton
-              key={category}
-              name={category}
-              isActive={activeCategory === category}
-              onClick={() => setActiveCategory(category)}
-            />
-          ))}
+  return (
+    <motion.a
+      href={href}
+      className={`group relative flex flex-col h-full p-8 md:p-10 bg-white rounded-2xl border border-gray-100 transition-all duration-300 hover:shadow-xl ${currentStyle.hoverBorder} ${currentStyle.hoverShadow}`}
+      whileHover={{ y: -4 }}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+    >
+      <div className="flex items-start justify-between mb-6">
+        <div className={`p-4 rounded-xl transition-colors duration-300 ${currentStyle.iconBg}`}>
+          <Icon className={`w-8 h-8 ${currentStyle.iconColor} stroke-[1.5]`} />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services[activeCategory as keyof typeof services]?.map((service, index) => (
-            <ServiceCard key={index} {...service} />
-          ))}
+        <div className="p-2 rounded-full bg-gray-50 group-hover:bg-blue-50 transition-colors duration-300">
+          <ArrowRight className={`w-5 h-5 text-gray-400 ${currentStyle.iconColor} transition-colors`} />
         </div>
+      </div>
+
+      <div className="flex-grow">
+        <span className="block text-xs font-bold tracking-wider text-gray-400 uppercase mb-2">
+          {subtitle}
+        </span>
+        <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 group-hover:text-blue-900 transition-colors">
+          {title}
+        </h3>
+        <p className="text-gray-500 leading-relaxed text-base md:text-lg">
+          {description}
+        </p>
+      </div>
+      
+      <div className="mt-8 pt-6 border-t border-gray-50 flex items-center justify-between">
+        <span className="text-sm font-bold text-blue-600 group-hover:text-blue-700 transition-colors">
+          Visit Division
+        </span>
+        <ArrowRight className="w-4 h-4 text-blue-600 transform group-hover:translate-x-1 transition-transform duration-300" />
+      </div>
+    </motion.a>
+  );
+};
+
+const ServiceGateway = () => {
+  return (
+    <div className="min-h-screen mt-20 bg-gradient-to-b from-blue-50/50 via-white to-white flex flex-col justify-center py-16 px-4 sm:px-6 lg:px-8">
+      
+      <div className="max-w-6xl mx-auto w-full">
+        {/* Minimal Header */}
+        <div className="mb-8 md:mb-12 text-center max-w-2xl mx-auto">
+          <motion.h1 
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-6"
+          >
+            How can we help you?
+          </motion.h1>
+          <motion.p 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="text-lg text-gray-500"
+          >
+            Please select the division that matches your needs.
+          </motion.p>
+        </div>
+
+        {/* REDESIGNED: Virtual Team Outsourcing Announcement */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.3 }}
+          viewport={{ once: true }}
+          className="max-w-4xl mx-auto mb-16"
+        >
+          <div className="relative bg-gradient-to-br from-indigo-600 to-indigo-700 rounded-2xl p-8 md:p-10 shadow-xl overflow-hidden">
+            {/* Decorative elements */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500 rounded-full opacity-20 blur-3xl"></div>
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500 rounded-full opacity-20 blur-3xl"></div>
+            
+            <div className="relative z-10">
+              {/* Header with Icon */}
+              <div className="flex items-center gap-3 mb-6">
+                <div className="p-3 bg-white/10 backdrop-blur-sm rounded-xl">
+                  <Users className="w-7 h-7 text-white" />
+                </div>
+                <h2 className="text-2xl md:text-3xl font-bold text-white">
+                  Virtual Teams & Outsourcing
+                </h2>
+              </div>
+
+              {/* Main Description */}
+              <p className="text-indigo-50 text-base md:text-lg leading-relaxed mb-6">
+                We provide specialized virtual teams on request for various domains through our outsourcing model.
+              </p>
+
+              {/* Key Points */}
+              <div className="space-y-3 mb-6">
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-indigo-200 flex-shrink-0 mt-0.5" />
+                  <p className="text-indigo-100 text-sm md:text-base">
+                    Services delivered through <span className="font-semibold text-white">Moryn Education Consultancy</span> and <span className="font-semibold text-white">Moryn Career Guidance</span>
+                  </p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-indigo-200 flex-shrink-0 mt-0.5" />
+                  <p className="text-indigo-100 text-sm md:text-base">
+                    Clear verification and professional standards for all packages
+                  </p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-indigo-200 flex-shrink-0 mt-0.5" />
+                  <p className="text-indigo-100 text-sm md:text-base">
+                    General domain team outsourcing available upon request
+                  </p>
+                </div>
+              </div>
+
+              {/* CTA Button */}
+              <div className="mt-6 flex justify-center">
+        <a 
+          href="/contact" 
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 
+                     px-4 py-2 sm:px-6 sm:py-3  /* Adjusted Padding */
+                     bg-white text-indigo-700 rounded-lg font-semibold 
+                     hover:bg-indigo-50 transition-colors shadow-lg text-lg" 
+        >
+          Contact Us for Custom Teams
+          <ArrowRight className="w-4 h-4" />
+        </a>
+      </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* The Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+          
+          {/* Card 1: UK Education */}
+          <SelectionCard
+            theme="blue"
+            subtitle="Study Abroad"
+            title="Moryn Education Consultancy"
+            description="Expert guidance for students seeking admission to top United Kingdom universities. Visa support, applications, and university selection."
+            icon={GraduationCap}
+            href="/mec"
+          />
+
+          {/* Card 2: Career Guidance */}
+          <SelectionCard
+            theme="indigo"
+            subtitle="Professional Growth"
+            title="Moryn Career Guidance (PSW)"
+            description="Strategic career planning, personalized coaching, and skill development to help you navigate your professional journey with confidence."
+            icon={Briefcase}
+            href="/mcg"
+          />
+
+        </div>
+
+        {/* Subtle Footer */}
+      
       </div>
     </div>
   );
 };
 
-export default PremiumOutsourcingServicesComponent;
+export default ServiceGateway;

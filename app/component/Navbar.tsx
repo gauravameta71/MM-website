@@ -35,11 +35,11 @@ const Navbar = () => {
 
     const navItems = [
         { href: '/', label: 'Home', icon: Home },
-        { href: '/services', label: 'Services', icon: Zap },
+        { href: '/services', label: 'Service & Pricing', icon: Zap },
         { href: '/teams', label: 'Dedicated Teams', icon: Users },
-        { href: '/company', label: 'Company', icon: Building },
+        { href: '/about', label: 'About Us', icon: Building },
         { href: '/blog', label: 'Blog', icon: FileText },
-        { href: '/pricing', label: 'Pricing', icon: Gem },
+        // { href: '/pricing', label: 'Pricing', icon: Gem },
     ];
 
     const menuVariants = {
@@ -187,7 +187,7 @@ const Navbar = () => {
                                 whileTap={{ scale: 0.95 }}
                             >
                                 <Link
-                                    href="/hire"
+                                    href="https://cal.com/moryn-network"
                                     className="relative inline-flex items-center px-6 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 rounded-full shadow-lg hover:shadow-2xl transition-all duration-300 group overflow-hidden"
                                 >
                                     {/* Animated background */}
@@ -215,7 +215,7 @@ const Navbar = () => {
                                         }}
                                     />
                                     
-                                    <span className="relative z-10">Get Started</span>
+                                    <span className="relative z-10">Book a Call</span>
                                     <motion.svg 
                                         className="relative z-10 ml-2 w-4 h-4" 
                                         fill="none" 
