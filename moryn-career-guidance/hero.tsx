@@ -100,7 +100,7 @@ const MorynCareerHomepage = () => {
               Why Most Students Fail
             </h2>
             <p className="text-slate-600 max-w-2xl mx-auto">
-              International students graduating in the UK face critical challenges that delay their career by months. [cite: 21]
+              International students graduating in the UK face critical challenges that delay their career by months. 
             </p>
           </div>
 
@@ -135,7 +135,7 @@ const MorynCareerHomepage = () => {
 
           <div className="mt-12 text-center">
              <div className="inline-block p-4 bg-red-50 rounded-xl border border-red-100 text-red-800 font-medium">
-                RESULT: They waste 12+ months and lose confidence. [cite: 21]
+                RESULT: They waste 12+ months and lose confidence.
              </div>
           </div>
         </div>
@@ -153,7 +153,7 @@ const MorynCareerHomepage = () => {
               Our Solution: 6 Complete Services
             </h2>
             <p className="text-slate-600 max-w-2xl mx-auto">
-              We guide, you do the work. A complete professional ecosystem to get you job-ready. [cite: 31]
+              We guide, you do the work. A complete professional ecosystem to get you job-ready. 
             </p>
           </div>
 

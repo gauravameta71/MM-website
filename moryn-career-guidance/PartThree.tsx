@@ -51,8 +51,8 @@ const MorynPartThree = () => {
               <div className="flex items-center gap-3 pt-4 border-t border-slate-200/60">
                 <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold">P</div>
                 <div>
-                  <h4 className="font-bold text-slate-900 text-sm">Priya S.</h4>
-                  <p className="text-xs text-slate-500 font-medium">From India • HCA at London Care Home</p>
+                  <h4 className="font-bold text-slate-900 text-sm">Priya Singh.</h4>
+                  <p className="text-xs text-slate-500 font-medium">From India </p>
                 </div>
               </div>
             </div>
@@ -70,7 +70,7 @@ const MorynPartThree = () => {
               <div className="flex items-center gap-3 pt-4 border-t border-slate-200/60">
                 <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold">R</div>
                 <div>
-                  <h4 className="font-bold text-slate-900 text-sm">Rajesh K.</h4>
+                  <h4 className="font-bold text-slate-900 text-sm">Ahmed.</h4>
                   <p className="text-xs text-slate-500 font-medium">From Pakistan • Support Worker</p>
                 </div>
               </div>
@@ -89,7 +89,7 @@ const MorynPartThree = () => {
               <div className="flex items-center gap-3 pt-4 border-t border-slate-200/60">
                 <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold">D</div>
                 <div>
-                  <h4 className="font-bold text-slate-900 text-sm">Deepa M.</h4>
+                  <h4 className="font-bold text-slate-900 text-sm">Adeola M.</h4>
                   <p className="text-xs text-slate-500 font-medium">From Nigeria • Care Assistant</p>
                 </div>
               </div>
@@ -216,7 +216,7 @@ const MorynPartThree = () => {
           {/* CTA Button - Clean Design */}
           <div className="text-center">
             <a 
-              href="#packages" 
+              href="https://wa.me/443308285951" 
               className="inline-flex items-center gap-2 px-10 py-4 rounded-full text-indigo-600 border-2 border-blue-600 hover:bg-indigo-500 font-bold text-base  transition-all shadow-lg shadow-amber-400/20 hover:shadow-xl hover:shadow-amber-400/30"
             >
               <Gift className="w-5 h-5" />

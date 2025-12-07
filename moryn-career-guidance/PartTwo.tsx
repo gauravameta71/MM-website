@@ -136,7 +136,7 @@ const MorynPartTwoRevised = () => {
                 </span>
                 <div className="mt-4 flex items-baseline">
                   <span className="text-5xl font-extrabold text-slate-900">
-                    £299
+                    £99
                   </span>
                   <span className="ml-2 text-slate-500 font-medium">
                     one-time
@@ -214,7 +214,7 @@ const MorynPartTwoRevised = () => {
                 </span>
                 <div className="mt-4 flex items-baseline">
                   <span className="text-5xl font-extrabold text-slate-900">
-                    £99
+                    £299
                   </span>
                   <span className="ml-2 text-slate-500 font-medium">
                     one-time

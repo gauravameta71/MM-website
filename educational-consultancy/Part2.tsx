@@ -26,7 +26,7 @@ const MorynHomepagePart2 = () => {
   const semesterPackages = [
     { 
       level: "Single Subject", 
-      price: "From £99", 
+      price: "From £150", 
       desc: "Focused guidance for one challenging subject",
       features: [
         "Weekly 1:1 video sessions",
@@ -42,7 +42,7 @@ const MorynHomepagePart2 = () => {
     },
     { 
       level: "Three Subjects", 
-      price: "From £299", 
+      price: "From £400", 
       desc: "Comprehensive support for multiple core subjects",
       features: [
         "Personalized study plan",
@@ -59,7 +59,7 @@ const MorynHomepagePart2 = () => {
     },
     { 
       level: "Full Semester", 
-      price: "From £599", 
+      price: "From £800", 
       desc: "Complete guidance for your entire semester",
       features: [
         "Dedicated consultant",
@@ -290,7 +290,7 @@ const MorynHomepagePart2 = () => {
               Transparent Pricing
             </div>
             <h3 className="text-2xl font-bold text-slate-900 mb-3">
-              Flexible Pricing from £99 to £899
+              Flexible Pricing from £150 to £800
             </h3>
             <p className="text-slate-600 mb-4">
               Prices vary based on the number of subjects, university level, and intensity of support required. 
