@@ -9,7 +9,7 @@ const MorynHomepagePart1Revised = () => {
     <div className="font-sans text-slate-900 bg-white">
       
       {/* 1. HERO SECTION */}
-      <section className="pt-24 pb-16 md:pt-32 md:pb-20 bg-gradient-to-br from-indigo-50 to-white px-4">
+      <section className="pt-40 pb-16 md:pt-32 md:pb-20 bg-gradient-to-br from-indigo-50 to-white px-4">
         <div className="max-w-6xl mx-auto text-center">
           
           {/* Badge - Improved visual hierarchy */}
@@ -51,10 +51,10 @@ const MorynHomepagePart1Revised = () => {
             className="flex justify-center"
           >
             <Link
-              href="/services"
+              href="https://cal.com/moryn-network"
               className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-indigo-600 text-white rounded-xl font-semibold text-lg hover:bg-indigo-700 transition-all duration-300 shadow-xl shadow-indigo-300/50 hover:shadow-2xl hover:shadow-indigo-300/70"
             >
-              Explore Our Services
+              Get Started
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>

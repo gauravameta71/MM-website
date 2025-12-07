@@ -180,7 +180,7 @@ const CompanyServicesPage = () => {
                                 href="/mcg" 
                                 className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors shadow-lg hover:shadow-xl"
                             >
-                                View Packages 
+                                 Learn More
                                 <ArrowRight className="w-4 h-4" />
                             </a>
                         </div>
@@ -232,7 +232,7 @@ const CompanyServicesPage = () => {
                                 href="/mec" 
                                 className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 transition-colors shadow-lg hover:shadow-xl"
                             >
-                                Start Your Journey 
+                               Learn More
                                 <ArrowRight className="w-4 h-4" />
                             </a>
                         </div>
