@@ -42,58 +42,58 @@ const OutsourcedServices: React.FC = () => {
 
   const services = [
     { 
-      title: "Software & IT Solutions", 
+      title: "Academic Assist™", 
       icon: (
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
         </svg>
       ),
-      description: "Custom software development and IT infrastructure solutions" 
+      description: "Assignment structuring, referencing guidance, formatting assistance, and submission-readiness review for undergraduate students." 
     },
     { 
-      title: "Digital Marketing", 
+      title: "Coursework Advance™", 
       icon: (
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
         </svg>
       ),
-      description: "Data-driven marketing strategies for maximum online impact" 
+      description: "Comprehensive coursework support including case studies, technical reports, presentations, and deadline-focused academic assistance." 
     },
     { 
-      title: "Creative & Design", 
+      title: "Dissertation Mentorship™", 
       icon: (
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
         </svg>
       ),
-      description: "Brand identity and visual communication solutions" 
+      description: "End-to-end thesis consultancy from proposal to submission, including literature review, methodology, and chapter-by-chapter mentorship." 
     },
     { 
-      title: "Business Process", 
+      title: "Research Elite™", 
       icon: (
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
       ),
-      description: "End-to-end operational support and process optimization" 
+      description: "Advanced research consultancy for PhD candidates and academics, including publication preparation, systematic reviews, and journal formatting." 
     },
     { 
-      title: "Legal Services", 
+      title: "University Admissions Guidance", 
+      icon: (
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      ),
+      description: "Structured support for international university applications, personal statements, and documentation preparation." 
+    },
+    { 
+      title: "Visa & Scholarship Guidance", 
       icon: (
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
         </svg>
       ),
-      description: "Compliance, contracts and regulatory expertise" 
-    },
-    { 
-      title: "Financial Services", 
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-      description: "Accounting, bookkeeping and financial analysis" 
+      description: "Professional guidance on student visa requirements, scholarship applications, and financial aid opportunities." 
     }
   ];
 
@@ -112,7 +112,7 @@ const OutsourcedServices: React.FC = () => {
             initial={{ scale: 0.9, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-block text-xs font-medium tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-4"
+            className="inline-block text-xs font-medium tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-4"
           >
             OUR SERVICES
           </motion.span>
@@ -122,7 +122,7 @@ const OutsourcedServices: React.FC = () => {
             transition={{ delay: 0.3, duration: 0.6 }}
             className="text-3xl font-light text-gray-900 mb-3"
           >
-            Comprehensive <span className="font-medium text-indigo-600">Business Solutions</span>
+            Structured <span className="font-medium text-blue-600">Academic Guidance</span>
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0 }}
@@ -130,7 +130,7 @@ const OutsourcedServices: React.FC = () => {
             transition={{ delay: 0.5, duration: 0.8 }}
             className="text-gray-600 max-w-2xl mx-auto"
           >
-            Expert services tailored to your operational needs
+            Professional mentorship across every stage of your academic journey
           </motion.p>
         </motion.div>
 
@@ -152,7 +152,7 @@ const OutsourcedServices: React.FC = () => {
               <div className="flex items-center mb-4">
                 <motion.div 
                   whileHover={{ rotate: 10 }}
-                  className="bg-indigo-100 p-2 rounded-lg text-indigo-600 mr-4"
+                  className="bg-blue-100 p-2 rounded-lg text-blue-600 mr-4"
                 >
                   {service.icon}
                 </motion.div>
@@ -175,9 +175,9 @@ const OutsourcedServices: React.FC = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             href="/services"
-            className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 transition-colors"
+            className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 transition-colors"
           >
-            Explore All Services
+            View All Services
             <svg className="ml-2 -mr-1 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd" />
             </svg>

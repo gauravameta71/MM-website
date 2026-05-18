@@ -42,20 +42,20 @@ const DirectorsSection = () => {
 
   const directors = [
     {
-      name: "Gaurav Ameta",
-      role: "Founder & CEO",
+      name: "Nick Aameta",
+      role: "Founder",
       background:
-        "Gaurav Ameta is the driving force behind Moryn Network, a forward-thinking outsourcing partner that empowers businesses to scale smarter. With years of experience in global operations and service delivery, he has built a company that combines strategic talent sourcing with process innovation to deliver real value for clients worldwide.",
+        "Nikhil Aameta founded MORYN ANETWORK with a vision to create a premium academic consultancy that prioritises structured guidance, transparency, and student success. His understanding of international education systems and student challenges shapes the foundation of every service tier.",
       highlight:
-        "His mission is to make high-quality offshore support accessible to growing companies without compromising on standards or communication clarity.",
+        "His mission is to bridge the gap between student aspirations and academic achievement through professional, trustworthy mentorship.",
     },
     {
-      name: "Nick Ameta",
-      role: "Co-founder & COO",
+      name: "Gaurav Aameta",
+      role: "Co-founder",
       background:
-        "Nick Ameta brings a strategic mindset and operational excellence to Moryn Network. As Co-founder and COO, he focuses on aligning business goals with technological advancements, ensuring seamless workflows, optimized team structures, and sustainable growth for both internal operations and client projects.",
+        "Gaurav Aameta brings operational excellence and strategic direction to MORYN ANETWORK. As Co-founder, he focuses on building structured processes that ensure every student receives consistent, high-quality academic guidance from initial consultation through to submission.",
       highlight:
-        "He believes in building systems where human potential meets automation, enabling teams and clients to achieve more with less friction.",
+        "He believes in creating clear pathways where students feel supported, informed, and confident in their academic decisions.",
     },
   ];
 
@@ -74,7 +74,7 @@ const DirectorsSection = () => {
             initial={{ scale: 0.9, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-block text-xs uppercase tracking-wider font-medium text-indigo-600 bg-indigo-50 px-4 py-2 rounded-full mb-4"
+            className="inline-block text-xs uppercase tracking-wider font-medium text-blue-600 bg-blue-50 px-4 py-2 rounded-full mb-4"
           >
             Our Leadership
           </motion.span>
@@ -85,8 +85,8 @@ const DirectorsSection = () => {
             className="text-3xl md:text-4xl font-light text-gray-900 mb-3"
           >
             Meet the{" "}
-            <span className="font-medium text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500">
-              Visionaries
+            <span className="font-medium text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-500">
+              Academic Mentors
             </span>
           </motion.h2>
           <motion.p 
@@ -95,7 +95,7 @@ const DirectorsSection = () => {
             transition={{ delay: 0.5, duration: 0.8 }}
             className="text-lg text-gray-600 max-w-2xl mx-auto"
           >
-            The brilliant minds driving our company forward
+            The leadership behind your trusted academic guidance network
           </motion.p>
         </motion.div>
 
@@ -124,7 +124,7 @@ const DirectorsSection = () => {
                   </motion.h3>
                   <motion.p 
                     whileHover={{ x: 2 }}
-                    className="text-indigo-600 font-medium text-sm mb-4 uppercase tracking-wider"
+                    className="text-blue-600 font-medium text-sm mb-4 uppercase tracking-wider"
                   >
                     {director.role}
                   </motion.p>
@@ -133,7 +133,7 @@ const DirectorsSection = () => {
                     whileInView={{ width: 48 }}
                     transition={{ delay: 0.4, duration: 0.6 }}
                     viewport={{ once: true }}
-                    className="h-0.5 bg-indigo-100 mb-4"
+                    className="h-0.5 bg-blue-100 mb-4"
                   ></motion.div>
                 </div>
 

@@ -1,203 +1,256 @@
 'use client'
 import React from 'react';
-import { GraduationCap, Briefcase, ArrowRight, Users, CheckCircle } from 'lucide-react';
+import { 
+  GraduationCap, 
+  FileText, 
+  BookOpen, 
+  Award, 
+  ArrowRight, 
+  CheckCircle,
+  ChevronRight
+} from 'lucide-react';
 import { motion } from 'framer-motion';
-
-// Reusable Minimalist Card
-const SelectionCard = ({
-  title,
-  subtitle,
-  description,
-  icon: Icon,
-  href,
-  theme
-}: {
-  title: string;
-  subtitle: string;
-  description: string;
-  icon: any;
-  href: string;
-  theme: 'blue' | 'indigo';
-}) => {
-  
-  // Theme configuration
-  const styles = {
-    blue: {
-      iconBg: 'bg-blue-50',
-      iconColor: 'text-blue-600',
-      hoverBorder: 'group-hover:border-blue-200',
-      hoverShadow: 'group-hover:shadow-blue-200/50'
-    },
-    indigo: {
-      iconBg: 'bg-indigo-50',
-      iconColor: 'text-indigo-600',
-      hoverBorder: 'group-hover:border-indigo-200',
-      hoverShadow: 'group-hover:shadow-indigo-200/50'
-    }
-  };
-
-  const currentStyle = styles[theme];
-
-  return (
-    <motion.a
-      href={href}
-      className={`group relative flex flex-col h-full p-8 md:p-10 bg-white rounded-2xl border border-gray-100 transition-all duration-300 hover:shadow-xl ${currentStyle.hoverBorder} ${currentStyle.hoverShadow}`}
-      whileHover={{ y: -4 }}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-    >
-      <div className="flex items-start justify-between mb-6">
-        <div className={`p-4 rounded-xl transition-colors duration-300 ${currentStyle.iconBg}`}>
-          <Icon className={`w-8 h-8 ${currentStyle.iconColor} stroke-[1.5]`} />
-        </div>
-        <div className="p-2 rounded-full bg-gray-50 group-hover:bg-blue-50 transition-colors duration-300">
-          <ArrowRight className={`w-5 h-5 text-gray-400 ${currentStyle.iconColor} transition-colors`} />
-        </div>
-      </div>
-
-      <div className="flex-grow">
-        <span className="block text-xs font-bold tracking-wider text-gray-400 uppercase mb-2">
-          {subtitle}
-        </span>
-        <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 group-hover:text-blue-900 transition-colors">
-          {title}
-        </h3>
-        <p className="text-gray-500 leading-relaxed text-base md:text-lg">
-          {description}
-        </p>
-      </div>
-      
-      <div className="mt-8 pt-6 border-t border-gray-50 flex items-center justify-between">
-        <span className="text-sm font-bold text-blue-600 group-hover:text-blue-700 transition-colors">
-          Visit Division
-        </span>
-        <ArrowRight className="w-4 h-4 text-blue-600 transform group-hover:translate-x-1 transition-transform duration-300" />
-      </div>
-    </motion.a>
-  );
-};
+import Link from 'next/link';
 
 const ServiceGateway = () => {
+  const serviceTiers = [
+    {
+      id: "academic-assist",
+      name: "Academic Assist™",
+      level: "Undergraduate",
+      description: "Structured academic guidance for students developing confidence in UK university standards.",
+      features: [
+        "Assignment structuring support",
+        "Referencing & citation guidance",
+        "Formatting assistance",
+        "Originality alignment review",
+        "Topic refinement guidance",
+        "Submission-readiness review"
+      ],
+      bestFor: "Bachelor students, first-time clients, international students adjusting to UK academics",
+      icon: GraduationCap,
+      gradient: "from-blue-50 to-blue-100",
+      borderColor: "border-blue-200",
+      textColor: "text-blue-700"
+    },
+    {
+      id: "coursework-advance",
+      name: "Coursework Advance™",
+      level: "Master's & Professional",
+      description: "Comprehensive support for demanding modules and deadline-driven academic work.",
+      features: [
+        "Coursework guidance",
+        "Case study assistance",
+        "Technical report structuring",
+        "Presentation support",
+        "Critical analysis guidance",
+        "Multi-submission management"
+      ],
+      bestFor: "MBA, Nursing, IT, Engineering, Business students",
+      icon: FileText,
+      gradient: "from-indigo-50 to-indigo-100",
+      borderColor: "border-indigo-200",
+      textColor: "text-indigo-700"
+    },
+    {
+      id: "dissertation-mentorship",
+      name: "Dissertation Mentorship™",
+      level: "Master's & Doctoral",
+      description: "End-to-end thesis consultancy for serious postgraduate research.",
+      features: [
+        "Proposal structuring",
+        "Literature review guidance",
+        "Research methodology consultation",
+        "Chapter-by-chapter mentorship",
+        "Supervisor feedback integration",
+        "Submission preparation support"
+      ],
+      bestFor: "Master's students, dissertation-heavy programs, long-term clients",
+      icon: BookOpen,
+      gradient: "from-sky-50 to-sky-100",
+      borderColor: "border-sky-200",
+      textColor: "text-sky-700"
+    },
+    {
+      id: "research-elite",
+      name: "Research Elite™",
+      level: "PhD & Academic Professionals",
+      description: "Advanced academic consulting for researchers and publication-track professionals.",
+      features: [
+        "Research framework consultation",
+        "Publication preparation support",
+        "Systematic review guidance",
+        "Journal formatting assistance",
+        "Advanced academic editing",
+        "Publication-readiness review"
+      ],
+      bestFor: "PhD researchers, postgraduate students, academic professionals",
+      icon: Award,
+      gradient: "from-violet-50 to-violet-100",
+      borderColor: "border-violet-200",
+      textColor: "text-violet-700"
+    }
+  ];
+
   return (
-    <div className="min-h-screen mt-20 bg-gradient-to-b from-blue-50/50 via-white to-white flex flex-col justify-center py-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-white">
       
-      <div className="max-w-6xl mx-auto w-full">
-        {/* Minimal Header */}
-        <div className="mb-8 md:mb-12 text-center max-w-2xl mx-auto">
-          <motion.h1 
-            initial={{ opacity: 0, y: -10 }}
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50/40 via-transparent to-transparent"></div>
+        <div className="max-w-4xl mx-auto text-center relative">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-6"
+            transition={{ duration: 0.6 }}
           >
-            How can we help you?
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-gray-500"
-          >
-            Please select the division that matches your needs.
-          </motion.p>
+            <span className="inline-block text-xs uppercase tracking-wider font-medium text-blue-600 bg-blue-50 px-4 py-2 rounded-full mb-6">
+              Our Services
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-gray-900 mb-6 leading-tight">
+              Structured Academic{' '}
+              <span className="font-medium text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-500">
+                Guidance
+              </span>
+            </h1>
+            <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+              Professional mentorship across every stage of your academic journey from undergraduate foundation to PhD research.
+            </p>
+          </motion.div>
         </div>
+      </section>
 
-        {/* REDESIGNED: Virtual Team Outsourcing Announcement */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.3 }}
-          viewport={{ once: true }}
-          className="max-w-4xl mx-auto mb-16"
-        >
-          <div className="relative bg-gradient-to-br from-indigo-600 to-indigo-700 rounded-2xl p-8 md:p-10 shadow-xl overflow-hidden">
-            {/* Decorative elements */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500 rounded-full opacity-20 blur-3xl"></div>
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500 rounded-full opacity-20 blur-3xl"></div>
-            
-            <div className="relative z-10">
-              {/* Header with Icon */}
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 bg-white/10 backdrop-blur-sm rounded-xl">
-                  <Users className="w-7 h-7 text-white" />
+      {/* Service Tiers - Vertical Flow (No Cards) */}
+      <section className="px-4 sm:px-6 lg:px-8 pb-24">
+        <div className="max-w-5xl mx-auto">
+          {serviceTiers.map((tier, index) => (
+            <motion.div
+              key={tier.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className={`mb-16 last:mb-0 border-l-4 ${tier.borderColor} bg-gradient-to-r ${tier.gradient} rounded-r-2xl p-6 md:p-8`}
+            >
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+                {/* Left: Icon & Title */}
+                <div className="flex-shrink-0 md:w-64">
+                  <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl bg-white shadow-sm mb-4 ${tier.textColor}`}>
+                    <tier.icon className="w-7 h-7 stroke-[1.5]" />
+                  </div>
+                  <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-1">
+                    {tier.name}
+                  </h2>
+                  <p className={`text-sm font-medium uppercase tracking-wide ${tier.textColor}`}>
+                    {tier.level}
+                  </p>
                 </div>
-                <h2 className="text-2xl md:text-3xl font-bold text-white">
-                  Virtual Teams & Outsourcing
-                </h2>
+
+                {/* Right: Content */}
+                <div className="flex-1 space-y-4">
+                  <p className="text-gray-700 leading-relaxed">
+                    {tier.description}
+                  </p>
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    {tier.features.map((feature, idx) => (
+                      <div key={idx} className="flex items-start gap-2">
+                        <CheckCircle className={`w-4 h-4 ${tier.textColor} mt-0.5 flex-shrink-0`} />
+                        <span className="text-sm text-gray-600">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="pt-3">
+                    <p className="text-sm text-gray-500 italic">
+                      <span className="font-medium">Best for:</span> {tier.bestFor}
+                    </p>
+                  </div>
+                </div>
               </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
 
-              {/* Main Description */}
-              <p className="text-indigo-50 text-base md:text-lg leading-relaxed mb-6">
-                We provide specialized virtual teams on request for various domains through our outsourcing model.
-              </p>
+      {/* Additional Services Section */}
+      <section className="px-4 sm:px-6 lg:px-8 pb-24">
+        <div className="max-w-5xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-2xl md:text-3xl font-light text-gray-900 mb-3">
+              Additional <span className="font-medium text-blue-600">Guidance Services</span>
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Complementary support to complete your academic journey
+            </p>
+          </motion.div>
 
-              {/* Key Points */}
-              <div className="space-y-3 mb-6">
-                <div className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-indigo-200 flex-shrink-0 mt-0.5" />
-                  <p className="text-indigo-100 text-sm md:text-base">
-                    Services delivered through <span className="font-semibold text-white">Moryn Education Consultancy</span> and <span className="font-semibold text-white">Moryn Career Guidance</span>
-                  </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[
+              {
+                title: "University Admissions Guidance",
+                description: "Structured support for international university applications, personal statements, and documentation preparation.",
+                icon: GraduationCap
+              },
+              {
+                title: "Visa & Scholarship Guidance",
+                description: "Professional guidance on student visa requirements, scholarship applications, and financial aid opportunities.",
+                icon: Award
+              }
+            ].map((service, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="p-2 bg-blue-50 rounded-lg text-blue-600">
+                    <service.icon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-900 mb-2">{service.title}</h3>
+                    <p className="text-sm text-gray-600">{service.description}</p>
+                  </div>
                 </div>
-                <div className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-indigo-200 flex-shrink-0 mt-0.5" />
-                  <p className="text-indigo-100 text-sm md:text-base">
-                    Clear verification and professional standards for all packages
-                  </p>
-                </div>
-                <div className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-indigo-200 flex-shrink-0 mt-0.5" />
-                  <p className="text-indigo-100 text-sm md:text-base">
-                    General domain team outsourcing available upon request
-                  </p>
-                </div>
-              </div>
-
-              {/* CTA Button */}
-              <div className="mt-6 flex justify-center">
-        <a 
-          href="/contact" 
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 
-                     px-4 py-2 sm:px-6 sm:py-3  /* Adjusted Padding */
-                     bg-white text-indigo-700 rounded-lg font-semibold 
-                     hover:bg-indigo-50 transition-colors shadow-lg text-lg" 
-        >
-          Contact Us for Custom Teams
-          <ArrowRight className="w-4 h-4" />
-        </a>
-      </div>
-            </div>
+              </motion.div>
+            ))}
           </div>
-        </motion.div>
-
-        {/* The Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
-          
-          {/* Card 1: UK Education */}
-          <SelectionCard
-            theme="blue"
-            subtitle="Study Abroad"
-            title="Moryn Education Consultancy"
-            description="Expert guidance for students seeking admission to top United Kingdom universities. Visa support, applications, and university selection."
-            icon={GraduationCap}
-            href="/mec"
-          />
-
-          {/* Card 2: Career Guidance */}
-          <SelectionCard
-            theme="indigo"
-            subtitle="Professional Growth"
-            title="Moryn Career Guidance (PSW)"
-            description="Strategic career planning, personalized coaching, and skill development to help you navigate your professional journey with confidence."
-            icon={Briefcase}
-            href="/mcg"
-          />
-
         </div>
+      </section>
 
-        {/* Subtle Footer */}
-      
-      </div>
+      {/* CTA Section */}
+      <section className="px-4 sm:px-6 lg:px-8 pb-24">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-8 md:p-12 text-center shadow-xl"
+          >
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
+              Ready to Begin Your Academic Journey?
+            </h2>
+            <p className="text-blue-100 mb-8 max-w-lg mx-auto">
+              Book a consultation to discuss your goals and find the right service tier for your needs.
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-blue-700 font-semibold rounded-full hover:bg-gray-50 transition-all shadow-lg hover:shadow-xl"
+            >
+              Book Consultation
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </motion.div>
+        </div>
+      </section>
     </div>
   );
 };

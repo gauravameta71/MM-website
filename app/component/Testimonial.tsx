@@ -6,39 +6,39 @@ type TestimonialCardProps = {
   review: string;
   name: string;
   role: string;
-  company?: string;
+  university?: string;
 };
 
 const testimonials: TestimonialCardProps[] = [
   {
-    review: "We partnered with Moryn Network for outsourced UI/UX design and development. Their team delivered high-quality work on time and communicated clearly throughout the project. A reliable partner for offshore creative needs.",
-    name: "Rahul Mehta",
-    role: "Product Manager",
-    company: "TechNova"
+    review: "The dissertation mentorship I received was structured and professional. My mentor provided clear guidance on methodology and literature review, helping me submit with confidence. Highly recommended for Master's students.",
+    name: "Sarah Johnson",
+    role: "MSc International Business",
+    university: "University of Manchester"
   },
   {
-    review: "Moryn Network has been instrumental in helping us scale our back-office operations through their offshoring services. They're cost-effective, efficient, and understand how to manage complex workflows remotely.",
-    name: "Priya Kapoor",
-    role: "Operations Head",
-    company: "EduGlobal"
+    review: "As an international student, I was struggling with UK academic writing standards. Academic Assist™ gave me the structured support I needed. My assignments improved significantly within weeks.",
+    name: "Wei Chen",
+    role: "BA Economics",
+    university: "University of Birmingham"
   },
   {
-    review: "As an education-focused startup, we needed help building engaging course content and branding. Moryn's creative team brought our vision to life with stunning visuals and intuitive learning modules.",
-    name: "David Fernandes",
-    role: "Founder",
-    company: "Learnify"
+    review: "The Coursework Advance™ support helped me manage multiple deadlines across demanding modules. Clear, professional guidance that respected my academic independence while providing essential structure.",
+    name: "Aisha Patel",
+    role: "MBA Candidate",
+    university: "Warwick Business School"
   },
   {
-    review: "Working with Moryn Network for outsourced digital marketing was a game-changer. From SEO to social media strategy, they've helped boost our online presence significantly without compromising quality.",
-    name: "Ananya Desai",
-    role: "Marketing Lead",
-    company: "ZentroTech"
+    review: "Research Elite™ provided exceptional consultancy for my publication preparation. The team understood journal requirements and helped refine my manuscript without compromising my original work.",
+    name: "Dr. James O'Connor",
+    role: "PhD Researcher",
+    university: "University of Edinburgh"
   },
   {
-    review: "Moryn Network provides more than just outsourcing — they act like an extension of our team. Whether it's front-end development or customer support automation, they deliver consistent results.",
-    name: "Tom Richards",
-    role: "COO",
-    company: "CloudEdge Solutions"
+    review: "From admissions guidance to dissertation support, MORYN ANETWORK has been a trusted partner throughout my academic journey. Professional, transparent, and genuinely supportive.",
+    name: "Maria Garcia",
+    role: "LLM Graduate",
+    university: "London School of Economics"
   },
 ];
 
@@ -73,9 +73,9 @@ const Testimonial: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-xs uppercase tracking-wider font-medium text-indigo-600 bg-indigo-50 px-4 py-2 rounded-full"
+            className="text-xs uppercase tracking-wider font-medium text-blue-600 bg-blue-50 px-4 py-2 rounded-full"
           >
-            Testimonials
+            Student Success Stories
           </motion.span>
 
           <motion.div 
@@ -86,16 +86,16 @@ const Testimonial: React.FC = () => {
             className="text-center mt-8"
           >
             <h2 className="text-3xl font-light text-gray-900 sm:text-4xl">
-              Trusted by <span className="font-medium text-indigo-600">industry leaders</span>
+              Trusted by <span className="font-medium text-blue-600">students worldwide</span>
             </h2>
             <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
-              Don't just take our word for it - hear from our clients
+              Real experiences from students who found clarity and confidence in their academic journey
             </p>
           </motion.div>
 
           <div className="relative mt-12 w-full max-w-4xl">
             {/* Gradient background */}
-            <div className="absolute -inset-x-4 inset-y-8 rounded-3xl bg-gradient-to-r from-indigo-50 to-blue-50 opacity-70 blur-xl"></div>
+            <div className="absolute -inset-x-4 inset-y-8 rounded-3xl bg-gradient-to-r from-blue-50 to-blue-50 opacity-70 blur-xl"></div>
             
             {/* Navigation arrows */}
             <button 
@@ -103,7 +103,7 @@ const Testimonial: React.FC = () => {
               className="absolute left-0 top-1/2 z-10 -translate-y-1/2 -translate-x-4 md:-translate-x-8 p-2 rounded-full bg-white shadow-md hover:bg-gray-50 transition-colors"
               aria-label="Previous testimonial"
             >
-              <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
@@ -113,7 +113,7 @@ const Testimonial: React.FC = () => {
               className="absolute right-0 top-1/2 z-10 -translate-y-1/2 translate-x-4 md:translate-x-8 p-2 rounded-full bg-white shadow-md hover:bg-gray-50 transition-colors"
               aria-label="Next testimonial"
             >
-              <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </button>
@@ -141,7 +141,7 @@ const Testimonial: React.FC = () => {
                     setDirection(i > index ? "right" : "left");
                     setIndex(i);
                   }}
-                  className={`w-3 h-3 rounded-full transition-colors ${i === index ? 'bg-indigo-600' : 'bg-gray-300'}`}
+                  className={`w-3 h-3 rounded-full transition-colors ${i === index ? 'bg-blue-600' : 'bg-gray-300'}`}
                   aria-label={`Go to testimonial ${i + 1}`}
                 />
               ))}
@@ -153,7 +153,7 @@ const Testimonial: React.FC = () => {
   );
 };
 
-const TestimonialCard: React.FC<TestimonialCardProps> = ({ review, name, role, company }) => {
+const TestimonialCard: React.FC<TestimonialCardProps> = ({ review, name, role, university }) => {
   return (
     <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
       <div className="p-8 md:p-10">
@@ -179,7 +179,7 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ review, name, role, c
           <div className="ml-4">
             <p className="text-base font-semibold text-gray-900">{name}</p>
             <p className="text-sm text-gray-600">
-              {role}{company && `, ${company}`}
+              {role}{university && `, ${university}`}
             </p>
           </div>
         </div>

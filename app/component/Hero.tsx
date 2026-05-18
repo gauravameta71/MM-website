@@ -47,10 +47,10 @@ const Hero = () => {
   return (
     <div className='relative min-h-[100dvh] lg:mt-20 bg-white overflow-hidden'>
       <Head>
-        <title>Professional Outsourcing Solutions | Business Excellence</title>
-        <meta name="description" content="Expert outsourcing services for businesses seeking operational excellence. Streamlined solutions that drive efficiency and growth." />
-        <meta name="keywords" content="outsourcing, business solutions, operational excellence, professional services, business growth" />
-        <meta name="author" content="AscendMind United" />
+        <title>MORYN ANETWORK | Global Academic Consultancy</title>
+        <meta name="description" content="Premium international academic consultancy for students seeking structured guidance to global education opportunities. Trusted mentorship for university admissions and career pathways." />
+        <meta name="keywords" content="academic consultancy, international education, university admissions, study abroad guidance, dissertation mentorship, research consultancy" />
+        <meta name="author" content="MORYN ANETWORK" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
@@ -65,7 +65,7 @@ const Hero = () => {
         }}></div>
       </div>
 
-      {/* Mobile Background Elements - Creative Global Outsourcing Theme */}
+      {/* Mobile Background Elements - Global Academic Network Theme */}
       <div className="lg:hidden overflow-hidden">
         {/* Dynamic Gradient Backgrounds */}
         <div className="absolute top-0 right-0 w-4/5 h-80 bg-gradient-to-bl from-blue-100 via-purple-50 to-transparent opacity-70"></div>
@@ -111,7 +111,7 @@ const Hero = () => {
           </svg>
         </motion.div>
 
-        {/* Cloud Computing */}
+        {/* Academic Cap */}
         <motion.div
           className="absolute top-48 right-8 w-10 h-10 text-cyan-400 opacity-30"
           animate={{
@@ -126,11 +126,12 @@ const Hero = () => {
           }}
         >
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
           </svg>
         </motion.div>
 
-        {/* Team/Users Icon */}
+        {/* Mentorship/Users Icon */}
         <motion.div
           className="absolute top-72 left-4 w-9 h-9 text-emerald-500 opacity-35"
           animate={{
@@ -145,11 +146,11 @@ const Hero = () => {
           }}
         >
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
         </motion.div>
 
-        {/* 24/7 Clock */}
+        {/* Global Opportunities Compass */}
         <motion.div
           className="absolute bottom-72 right-6 w-8 h-8 text-orange-400 opacity-40"
           animate={{
@@ -163,11 +164,11 @@ const Hero = () => {
           }}
         >
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
           </svg>
         </motion.div>
 
-        {/* Money/Cost Savings */}
+        {/* Scholarship/Growth */}
         <motion.div
           className="absolute bottom-56 left-8 w-7 h-7 text-green-500 opacity-35"
           animate={{
@@ -182,11 +183,11 @@ const Hero = () => {
           }}
         >
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
           </svg>
         </motion.div>
 
-        {/* Growth Arrow */}
+        {/* Career Path Arrow */}
         <motion.div
           className="absolute bottom-40 right-12 w-9 h-9 text-blue-600 opacity-45"
           animate={{
@@ -205,7 +206,7 @@ const Hero = () => {
           </svg>
         </motion.div>
 
-        {/* Shield Security */}
+        {/* Trust/Shield */}
         <motion.div
           className="absolute bottom-28 left-12 w-6 h-6 text-indigo-500 opacity-30"
           animate={{
@@ -224,7 +225,7 @@ const Hero = () => {
           </svg>
         </motion.div>
 
-        {/* Productivity Gear */}
+        {/* Structure/Gear */}
         <motion.div
           className="absolute top-96 right-16 w-7 h-7 text-gray-500 opacity-25"
           animate={{
@@ -244,7 +245,7 @@ const Hero = () => {
           </svg>
         </motion.div>
 
-        {/* Communication/Phone */}
+        {/* Communication/Support */}
         <motion.div
           className="absolute top-80 left-16 w-6 h-6 text-pink-400 opacity-30"
           animate={{
@@ -325,27 +326,27 @@ const Hero = () => {
               className="inline-flex items-center px-3 py-1.5 md:px-4 md:py-2 border border-blue-600 rounded-full text-blue-600 text-xs md:text-sm font-medium bg-blue-50/50 backdrop-blur-sm"
               variants={fadeInUp}
             >
-              Delivering Excellence Since 2023
+              Trusted Global Academic Network
             </motion.div>
 
             <motion.h1
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-black leading-tight"
               variants={fadeInUp}
             >
-              Professional{' '}
+              Global{' '}
               <span className="text-blue-600 relative">
-                Outsourcing
+                Academic
                 {/* Mobile accent line */}
                 <div className="lg:hidden absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-blue-600 to-blue-400"></div>
               </span>{' '}
-              Solutions
+              Guidance
             </motion.h1>
 
             <motion.p
               className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed max-w-xl"
               variants={fadeInUp}
             >
-              Transform your business operations with our expert outsourcing services. We deliver measurable results that drive efficiency and sustainable growth.
+              Structured academic consultancy for students pursuing international education. From admissions to dissertation, receive professional mentorship across your entire academic journey.
             </motion.p>
 
             <motion.div
@@ -358,7 +359,7 @@ const Hero = () => {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
-                View Our Services
+                Explore Services
                 <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
@@ -370,7 +371,7 @@ const Hero = () => {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
-                Schedule Consultation
+                Book Consultation
               </motion.a>
             </motion.div>
 
@@ -384,24 +385,24 @@ const Hero = () => {
                 <div className="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-gray-100 shadow-sm">
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="text-2xl font-bold text-blue-600 mb-1">50%</div>
-                      <div className="text-sm text-gray-600">Cost Reduction</div>
+                      <div className="text-2xl font-bold text-blue-600 mb-1">4+</div>
+                      <div className="text-sm text-gray-600">Service Tiers</div>
                     </div>
                     <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
                       <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                       </svg>
                     </div>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="bg-white/80 backdrop-blur-sm rounded-xl p-3 border border-gray-100 shadow-sm text-center">
-                    <div className="text-xl font-bold text-blue-600 mb-1">24/7</div>
-                    <div className="text-xs text-gray-600">Support</div>
+                    <div className="text-xl font-bold text-blue-600 mb-1">100+</div>
+                    <div className="text-xs text-gray-600">University Pathways</div>
                   </div>
                   <div className="bg-white/80 backdrop-blur-sm rounded-xl p-3 border border-gray-100 shadow-sm text-center">
-                    <div className="text-xl font-bold text-blue-600 mb-1">99.9%</div>
-                    <div className="text-xs text-gray-600">Reliability</div>
+                    <div className="text-xl font-bold text-blue-600 mb-1">1:1</div>
+                    <div className="text-xs text-gray-600">Mentorship</div>
                   </div>
                 </div>
               </div>
@@ -409,16 +410,16 @@ const Hero = () => {
               {/* Desktop: Horizontal Layout */}
               <div className="hidden sm:grid grid-cols-3 gap-4 sm:gap-6 pt-6 md:pt-8 border-t border-gray-200">
                 <div className="text-center">
-                  <div className="text-xl sm:text-2xl font-bold text-blue-600 mb-1">50%</div>
-                  <div className="text-xs sm:text-sm text-gray-600">Cost Reduction</div>
+                  <div className="text-xl sm:text-2xl font-bold text-blue-600 mb-1">4+</div>
+                  <div className="text-xs sm:text-sm text-gray-600">Specialized Service Tiers</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-xl sm:text-2xl font-bold text-blue-600 mb-1">24/7</div>
-                  <div className="text-xs sm:text-sm text-gray-600">Support</div>
+                  <div className="text-xl sm:text-2xl font-bold text-blue-600 mb-1">100+</div>
+                  <div className="text-xs sm:text-sm text-gray-600">Global University Connections</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-xl sm:text-2xl font-bold text-blue-600 mb-1">99.9%</div>
-                  <div className="text-xs sm:text-sm text-gray-600">Reliability</div>
+                  <div className="text-xl sm:text-2xl font-bold text-blue-600 mb-1">1:1</div>
+                  <div className="text-xs sm:text-sm text-gray-600">Dedicated Academic Mentorship</div>
                 </div>
               </div>
             </motion.div>
@@ -454,17 +455,17 @@ const Hero = () => {
               <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 space-y-4">
                 <div className="bg-white p-4 rounded-lg shadow-lg border border-gray-200 w-48">
                   <div className="flex items-center justify-between">
-                    <div className="text-sm font-semibold text-gray-900">Efficiency</div>
+                    <div className="text-sm font-semibold text-gray-900">Mentorship</div>
                     <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
                   </div>
-                  <div className="text-xs text-gray-600 mt-1">Streamlined Operations</div>
+                  <div className="text-xs text-gray-600 mt-1">Structured academic guidance</div>
                 </div>
                 <div className="bg-white p-4 rounded-lg shadow-lg border border-gray-200 w-48 ml-8">
                   <div className="flex items-center justify-between">
-                    <div className="text-sm font-semibold text-gray-900">Growth</div>
+                    <div className="text-sm font-semibold text-gray-900">Global Access</div>
                     <div className="w-3 h-3 bg-black rounded-full"></div>
                   </div>
-                  <div className="text-xs text-gray-600 mt-1">Scalable Solutions</div>
+                  <div className="text-xs text-gray-600 mt-1">International university pathways</div>
                 </div>
               </div>
             </div>

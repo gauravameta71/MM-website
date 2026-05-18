@@ -13,9 +13,9 @@ const MissionAndValues = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-xs uppercase tracking-wider font-medium text-indigo-600 bg-gray-100 px-4 py-2  rounded-full inline-block mb-6"
+            className="text-xs uppercase tracking-wider font-medium text-blue-600 bg-gray-100 px-4 py-2 rounded-full inline-block mb-6"
           >
-           OUR MISSION & VALUES
+            OUR MISSION & VALUES
           </motion.span>
           
           <motion.h1 
@@ -26,7 +26,7 @@ const MissionAndValues = () => {
             className="text-3xl font-light text-gray-900 mb-2"
           >
             Shaping the future of{' '}
-            <span className="font-medium text-blue-600">Digital Business</span> {/* Only this line changed */}
+            <span className="font-medium text-blue-600">Academic Success</span>
           </motion.h1>
         </div>
 
@@ -61,17 +61,17 @@ const MissionAndValues = () => {
             {
               title: 'Our Vision',
               subtitle: 'Looking Forward',
-              content: 'To be the catalyst that revolutionizes business operations in the digital age, seamlessly blending cutting-edge technology with unparalleled human expertise.'
+              content: 'To become the most trusted academic consultancy for international students, providing structured guidance that transforms educational aspirations into achievable outcomes.'
             },
             {
               title: 'Our Mission',
               subtitle: 'Taking Action',
-              content: 'Empowering global businesses with innovative outsourcing solutions, leveraging advanced technology and diverse talent to drive unprecedented growth and efficiency.'
+              content: 'Empowering students worldwide with professional academic mentorship, clear pathways to global education, and structured support from admissions through to research completion.'
             },
             {
               title: 'Our Values',
               subtitle: 'Standing Strong',
-              content: 'We champion innovation and excellence in every endeavor. Our core values of collaboration and integrity drive our partnerships and interactions.'
+              content: 'We believe in integrity, clarity, and structured guidance. Every student receives honest advice, professional mentorship, and transparent support throughout their academic journey.'
             }
           ].map((item, index) => (
             <motion.div

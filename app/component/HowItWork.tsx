@@ -43,8 +43,8 @@ const HowItWorks: React.FC = () => {
 
   const steps = [
     { 
-      title: "Define Requirements", 
-      description: "We help craft the perfect job description",
+      title: "Initial Consultation", 
+      description: "Discuss your academic goals, current challenges, and desired outcomes",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M12 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
@@ -52,8 +52,8 @@ const HowItWorks: React.FC = () => {
       )
     },
     { 
-      title: "Talent Matching", 
-      description: "We identify and vet top candidates",
+      title: "Tier Selection", 
+      description: "We recommend the appropriate service tier based on your academic level and needs",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
@@ -64,8 +64,8 @@ const HowItWorks: React.FC = () => {
       )
     },
     { 
-      title: "Daily Updates", 
-      description: "Regular progress reports and communication",
+      title: "Mentor Assignment", 
+      description: "A dedicated academic mentor is assigned to guide you through the process",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
@@ -73,8 +73,8 @@ const HowItWorks: React.FC = () => {
       )
     },
     { 
-      title: "Full Management", 
-      description: "We handle HR and administrative tasks",
+      title: "Structured Guidance", 
+      description: "Receive ongoing mentorship, feedback integration, and submission preparation",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
@@ -101,7 +101,7 @@ const HowItWorks: React.FC = () => {
             initial={{ scale: 0.9, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-block text-xs mb-8 uppercase tracking-wider font-medium text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full"
+            className="inline-block text-xs mb-8 uppercase tracking-wider font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full"
           >
             How It Works
           </motion.span>
@@ -111,7 +111,7 @@ const HowItWorks: React.FC = () => {
             transition={{ delay: 0.3, duration: 0.6 }}
             className="text-2xl md:text-3xl font-light text-gray-900"
           >
-            <span className="font-medium text-indigo-600">4 Simple Steps</span> to Your Dedicated Team
+            <span className="font-medium text-blue-600">4 Simple Steps</span> to Academic Guidance
           </motion.h1>
         </motion.div>
 
@@ -135,7 +135,7 @@ const HowItWorks: React.FC = () => {
             >
               <Image 
                 src="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
-                alt="Team collaboration" 
+                alt="Academic mentorship consultation" 
                 layout="fill" 
                 objectFit="cover"
                 priority
@@ -148,7 +148,7 @@ const HowItWorks: React.FC = () => {
             >
               <Image 
                 src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2968&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
-                alt="Office workspace" 
+                alt="Structured academic guidance session" 
                 layout="fill" 
                 objectFit="cover"
                 priority
@@ -166,11 +166,11 @@ const HowItWorks: React.FC = () => {
                 key={index}
                 variants={itemVariants}
                 whileHover="hover"
-                className="flex items-start p-4 bg-white rounded-lg border border-gray-200 hover:border-indigo-200 transition-colors"
+                className="flex items-start p-4 bg-white rounded-lg border border-gray-200 hover:border-blue-200 transition-colors"
               >
                 <motion.div 
                   whileHover={{ rotate: 10 }}
-                  className="flex-shrink-0 flex items-center justify-center bg-indigo-50 text-indigo-600 rounded-md w-10 h-10 p-2 mr-4"
+                  className="flex-shrink-0 flex items-center justify-center bg-blue-50 text-blue-600 rounded-md w-10 h-10 p-2 mr-4"
                 >
                   {step.icon}
                 </motion.div>

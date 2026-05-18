@@ -7,7 +7,6 @@ import MissionAndValues from './component/MissiionAndValues'
 import OutsourcedServices from './component/OutsourcedServices'
 import Testimonial from './component/Testimonial'
 import HowItWorks from './component/HowItWork'
-import SubCompanies from './component/SubCompanies'
 import DirectorsSection from './component/DirectorsSection'
 import WhyChooseMoryn from './component/WhyChooseMoryn'
 
@@ -26,7 +25,7 @@ const page = () => {
       <HowItWorks/>
       <Testimonial/>
       <DirectorsSection/>
-      <SubCompanies/>
+  
       <Contact/>
      
       

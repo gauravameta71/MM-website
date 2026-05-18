@@ -83,7 +83,7 @@ const ContactForm = () => {
             initial={{ scale: 0.9, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-block text-xs uppercase tracking-wider font-medium text-indigo-600 bg-indigo-50 px-4 py-2 rounded-full mb-4"
+            className="inline-block text-xs uppercase tracking-wider font-medium text-blue-600 bg-blue-50 px-4 py-2 rounded-full mb-4"
           >
             Get In Touch
           </motion.span>
@@ -93,7 +93,10 @@ const ContactForm = () => {
             transition={{ delay: 0.3, duration: 0.6 }}
             className="text-3xl md:text-4xl font-light text-gray-900 mb-4"
           >
-            Let's <span className="font-medium text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500">Collaborate</span>
+            Start Your{' '}
+            <span className="font-medium text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-500">
+              Academic Journey
+            </span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0 }}
@@ -101,7 +104,7 @@ const ContactForm = () => {
             transition={{ delay: 0.5, duration: 0.8 }}
             className="text-lg text-gray-600 max-w-2xl mx-auto"
           >
-            Share your requirements and we'll craft the perfect outsourcing solution for your business
+            Book a consultation to discuss your academic goals and discover how our structured guidance can support your success
           </motion.p>
         </motion.div>
 
@@ -126,12 +129,12 @@ const ContactForm = () => {
                   variants={hoverVariants}
                   className="flex items-start"
                 >
-                  <div className="bg-indigo-100 p-3 rounded-lg text-indigo-600 mr-4">
+                  <div className="bg-blue-100 p-3 rounded-lg text-blue-600 mr-4">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-1">Address</h3>
-                    <p className="text-gray-600">Remote Operations, United Kingdom</p>
+                    <p className="text-gray-600">Global Academic Network, United Kingdom</p>
                   </div>
                 </motion.div>
 
@@ -140,12 +143,12 @@ const ContactForm = () => {
                   variants={hoverVariants}
                   className="flex items-start"
                 >
-                  <div className="bg-indigo-100 p-3 rounded-lg text-indigo-600 mr-4">
+                  <div className="bg-blue-100 p-3 rounded-lg text-blue-600 mr-4">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-1">Email</h3>
-                    <p className="text-gray-600">contact@morynnetwork.com</p>
+                    <p className="text-gray-600">contact@moryn.network</p>
                   </div>
                 </motion.div>
 
@@ -154,12 +157,12 @@ const ContactForm = () => {
                   variants={hoverVariants}
                   className="flex items-start"
                 >
-                  <div className="bg-indigo-100 p-3 rounded-lg text-indigo-600 mr-4">
+                  <div className="bg-blue-100 p-3 rounded-lg text-blue-600 mr-4">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-1">Phone</h3>
-                    <p className="text-gray-600">+44 843 122 8161</p>
+                
                     <p className="text-gray-600 mt-1">WhatsApp: +44 330 822 5951</p>
                   </div>
                 </motion.div>
@@ -170,12 +173,12 @@ const ContactForm = () => {
               variants={itemVariants}
               className="bg-white rounded-xl shadow-md p-6 border border-gray-100"
             >
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Why Contact Us?</h2>
+              <h2 className="text-xl font-semibold text-gray-900 mb-4">Why Book a Consultation?</h2>
               <ul className="space-y-3 text-gray-600">
                 {[
-                  "Customized outsourcing solutions",
-                  "24-48 hour response time",
-                  "Free consultation and quote"
+                  "Personalised academic guidance",
+                  "Clear service tier recommendations",
+                  "No pressure, just professional advice"
                 ].map((item, index) => (
                   <motion.li 
                     key={index}
@@ -206,7 +209,7 @@ const ContactForm = () => {
                 transition={{ delay: 0.4, duration: 0.6 }}
                 className="text-2xl font-semibold text-gray-900 mb-6"
               >
-                Send us a message
+                Request a Consultation
               </motion.h2>
               
               <form
@@ -229,7 +232,7 @@ const ContactForm = () => {
                       name="name"
                       id="name"
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       placeholder="Your name"
                       value={formData.name}
                       onChange={handleChange}
@@ -244,7 +247,7 @@ const ContactForm = () => {
                       name="email"
                       id="email"
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       placeholder="your.email@example.com"
                       value={formData.email}
                       onChange={handleChange}
@@ -260,7 +263,7 @@ const ContactForm = () => {
                     type="tel"
                     name="contact"
                     id="contact"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     placeholder="+44 ___ ___ ____"
                     value={formData.contact}
                     onChange={handleChange}
@@ -275,21 +278,18 @@ const ContactForm = () => {
                     name="needs"
                     id="needs"
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     value={formData.needs}
                     onChange={handleChange}
                   >
-                    <option value="">Select a service</option>
-                    <option value="IT Services">IT Services</option>
-                    <option value="BPO">Business Process Outsourcing</option>
-                    <option value="Creative & Design">Creative & Design</option>
-                    <option value="Digital Marketing">Digital Marketing</option>
-                    <option value="Content Creation">Content Creation</option>
-                    <option value="Engineering & CAD">Engineering & CAD</option>
-                    <option value="Legal Services">Legal Services</option>
-                    <option value="Education Services">Education Services</option>
-                    <option value="Financial Services">Financial Services</option>
-                    <option value="Other">Other</option>
+                    <option value="">Select a service tier</option>
+                    <option value="Academic Assist™">Academic Assist™ — Undergraduate Support</option>
+                    <option value="Coursework Advance™">Coursework Advance™ — Master's & Professional</option>
+                    <option value="Dissertation Mentorship™">Dissertation Mentorship™ — Thesis Guidance</option>
+                    <option value="Research Elite™">Research Elite™ — PhD & Publication</option>
+                    <option value="University Admissions">University Admissions Guidance</option>
+                    <option value="Visa & Scholarship">Visa & Scholarship Guidance</option>
+                    <option value="Other">Other Academic Support</option>
                   </select>
                 </motion.div>
 
@@ -302,8 +302,8 @@ const ContactForm = () => {
                     id="message"
                     rows={4}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                    placeholder="Tell us about your project requirements..."
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    placeholder="Tell us about your academic goals, current program, and how we can support you..."
                     value={formData.message}
                     onChange={handleChange}
                   ></textarea>
@@ -316,9 +316,9 @@ const ContactForm = () => {
                 >
                   <button
                     type="submit"
-                    className="w-full px-6 py-3 bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-medium rounded-full shadow-md hover:from-indigo-700 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all"
+                    className="w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-600 text-white font-medium rounded-full shadow-md hover:from-blue-700 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all"
                   >
-                    Send Message
+                    Book Consultation
                     <MessageSquare className="w-4 h-4 ml-2 inline" />
                   </button>
                 </motion.div>

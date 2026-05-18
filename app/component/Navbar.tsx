@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, Zap, Users, Building, FileText, Gem } from 'lucide-react';
+import { Home, Zap, Users, Building, FileText, Gem, MessageCircle } from 'lucide-react';
 
 const Navbar = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -35,11 +35,12 @@ const Navbar = () => {
 
     const navItems = [
         { href: '/', label: 'Home', icon: Home },
-        { href: '/services', label: 'Service & Pricing', icon: Zap },
-        { href: '/teams', label: 'Dedicated Teams', icon: Users },
-        { href: '/about', label: 'About Us', icon: Building },
-        { href: '/blog', label: 'Blog', icon: FileText },
-        // { href: '/pricing', label: 'Pricing', icon: Gem },
+        { href: '/services', label: 'Academic Services', icon: Zap },
+        { href: '/students-pathway', label: 'Student Pathways', icon: Users },
+        // { href: '/insights', label: 'Insights', icon: FileText },
+        { href: '/about', label: 'About', icon: Building },
+        { href: '/contact', label: 'Contact', icon: MessageCircle },
+       
     ];
 
     const menuVariants = {

@@ -23,20 +23,19 @@ type FooterSection = {
 const Footer: React.FC = () => {
   const footerSections: FooterSection[] = [
     {
-      title: "Company Information",
+      title: "About MORYN ANETWORK",
       items: [
-        { icon: "/assets/location.png", text: "Harsh Nagar, Udaipur, Rajasthan, India" },
-        { icon: "/assets/mail.png", text: "contact@morynnetwork.com", href: "mailto:contact@morynnetwork.com" },
-        { text: "Registered Indian Company", className: "font-semibold text-gray-700 text-xs mt-2" },
+        { icon: "", text: "International Student Consultancy Network" },        { icon: "/assets/mail.png", text: "contact@moryn.network", href: "mailto:contact@morynnetwork" },
+        { text: "Premium Academic Consultancy", className: "font-semibold text-gray-700 text-xs mt-2" },
       ],
     },
     {
       title: "Contact & Support",
       items: [
         { icon: "/assets/whatsapp.png", text: "UK: +44 330-828-5951", href: "https://wa.me/443308285951" },
-        { icon: "/assets/phone.png", text: "India: +91 7878070679", href: "tel:+917878070679" },
+        // { icon: "/assets/whatsapp.png", text: "India: +91 8290183083", href: "tel:+918290183083" },
         { text: "Primary Service Region: United Kingdom", className: "text-xs text-gray-600 mt-2 italic" },
-        { text: "Operating Globally", className: "text-xs text-gray-600 italic" },
+        { text: "Supporting Students Globally", className: "text-xs text-gray-600 italic" },
       ],
     },
     {
@@ -45,15 +44,14 @@ const Footer: React.FC = () => {
         { text: "Privacy Policy", href: "/privacy_and_policy" },
         { text: "Cancellation Policy", href: "/cancellation_policy" },
         { text: "Terms and Conditions", href: "/tc" },
-
       ],
     },
     {
       title: "Quick Links",
       items: [
-        { text: "Services", href: "/services" },
-        { text: "Blog", href: "/blog" },
-        { text: "Contact", href: "/contact" },
+        { text: "Academic Services", href: "/services" },
+        { text: "Success Stories", href: "/testimonials" },
+        { text: "Book Consultation", href: "/contact" },
       ],
     },
   ];
@@ -70,12 +68,12 @@ const Footer: React.FC = () => {
           className="mb-12 md:mb-16"
         >
           <Link href="/" className="inline-flex items-center mb-4">
-            <Image src="/Moryn.png" alt="Moryn Network Logo" width={45} height={45} className="mr-3" />
-            <span className="text-2xl font-bold text-gray-900">Moryn Network</span>
+            <Image src="/Moryn.png" alt="MORYN ANETWORK Logo" width={45} height={45} className="mr-3" />
+            <span className="text-2xl font-bold text-gray-900">MORYN ANETWORK</span>
           </Link>
           <p className="text-sm text-gray-600 max-w-2xl">
-            A registered Indian outsourcing company specializing in virtual teams and consultancy services. 
-            Primarily serving clients in the United Kingdom with global reach. Established 2023.
+            A elite international academic consultancy providing structured guidance for students pursuing global education opportunities. 
+            Specialising in university admissions, coursework support, dissertation mentorship, and research consultancy.
           </p>
         </MotionDiv>
 
@@ -140,7 +138,7 @@ const Footer: React.FC = () => {
           ))}
         </div>
 
-        {/* Important Notice for Payment Processors */}
+        {/* Important Notice */}
         <MotionDiv
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -148,9 +146,8 @@ const Footer: React.FC = () => {
           className="mb-10 md:mb-12 bg-slate-50 border border-slate-200 rounded-lg p-5 md:p-6"
         >
           <p className="text-xs md:text-sm text-gray-600 leading-relaxed">
-            <span className="font-semibold text-gray-800">For Verification:</span> Moryn Network is a registered Indian company 
-            (Harsh Nagar, Udaipur, Rajasthan, India) providing outsourcing services globally with primary operations 
-            in the United Kingdom. All transactions are processed in accordance with Indian and international business laws.
+            <span className="font-semibold text-gray-800">About MORYN ANETWORK:</span> We are a elite academic consultancy providing structured guidance to students pursuing international education. 
+            Our services include Academic Assist™, Coursework Advance™, Dissertation Mentorship™, and Research Elite™ designed to support students from undergraduate through PhD levels.
           </p>
         </MotionDiv>
 
@@ -169,8 +166,8 @@ const Footer: React.FC = () => {
             transition={{ duration: 0.5, delay: 0.9 }}
             className="text-center sm:text-left"
           >
-            © 2023-2024 <Link href="/" className="hover:text-blue-600 transition-colors font-semibold">Moryn Network</Link>. 
-            All Rights Reserved. | Registered in India
+            © 2023-2024 <Link href="/" className="hover:text-blue-600 transition-colors font-semibold">MORYN ANETWORK</Link>. 
+            All Rights Reserved. | The Standard for Structured Academic Mentorship
           </MotionDiv>
           
           
