@@ -188,7 +188,7 @@ const Navbar = () => {
                                 whileTap={{ scale: 0.95 }}
                             >
                                 <Link
-                                    href="https://cal.com/moryn-network"
+                                    href="https://wa.me/443308285951"
                                     className="relative inline-flex items-center px-6 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 rounded-full shadow-lg hover:shadow-2xl transition-all duration-300 group overflow-hidden"
                                 >
                                     {/* Animated background */}
@@ -216,7 +216,7 @@ const Navbar = () => {
                                         }}
                                     />
                                     
-                                    <span className="relative z-10">Book a Call</span>
+                                    <span className="relative z-10">Speak With an Advisor</span>
                                     <motion.svg 
                                         className="relative z-10 ml-2 w-4 h-4" 
                                         fill="none" 

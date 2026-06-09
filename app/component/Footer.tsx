@@ -23,7 +23,7 @@ type FooterSection = {
 const Footer: React.FC = () => {
   const footerSections: FooterSection[] = [
     {
-      title: "About MORYN ANETWORK",
+      title: "About MORYN NETWORK",
       items: [
         { icon: "", text: "International Student Consultancy Network" },        { icon: "/assets/mail.png", text: "contact@moryn.network", href: "mailto:contact@morynnetwork" },
         { text: "Premium Academic Consultancy", className: "font-semibold text-gray-700 text-xs mt-2" },
@@ -69,7 +69,7 @@ const Footer: React.FC = () => {
         >
           <Link href="/" className="inline-flex items-center mb-4">
             <Image src="/Moryn.png" alt="MORYN ANETWORK Logo" width={45} height={45} className="mr-3" />
-            <span className="text-2xl font-bold text-gray-900">MORYN ANETWORK</span>
+            <span className="text-2xl font-bold text-gray-900">MORYN NETWORK</span>
           </Link>
           <p className="text-sm text-gray-600 max-w-2xl">
             A elite international academic consultancy providing structured guidance for students pursuing global education opportunities. 
@@ -146,7 +146,7 @@ const Footer: React.FC = () => {
           className="mb-10 md:mb-12 bg-slate-50 border border-slate-200 rounded-lg p-5 md:p-6"
         >
           <p className="text-xs md:text-sm text-gray-600 leading-relaxed">
-            <span className="font-semibold text-gray-800">About MORYN ANETWORK:</span> We are a elite academic consultancy providing structured guidance to students pursuing international education. 
+            <span className="font-semibold text-gray-800">About MORYN NETWORK:</span> We are a elite academic consultancy providing structured guidance to students pursuing international education. 
             Our services include Academic Assist™, Coursework Advance™, Dissertation Mentorship™, and Research Elite™ designed to support students from undergraduate through PhD levels.
           </p>
         </MotionDiv>

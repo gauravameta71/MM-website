@@ -35,7 +35,7 @@ const CompanyServicesPage = () => {
                         Premium Academic Consultancy
                     </div>
                     <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-6">
-                        MORYN ANETWORK
+                        MORYN NETWORK
                     </h1>
                     <p className="text-xl md:text-2xl lg:text-3xl text-blue-200 font-semibold mb-4">
                         Your Global Academic Guidance Partner
@@ -315,7 +315,7 @@ const CompanyServicesPage = () => {
                                 Founding Story
                             </h3>
                             <p className="text-slate-700 leading-relaxed">
-                                MORYN ANETWORK was established by academic professionals who recognised the need for structured, transparent guidance for international students. Our mission is to provide premium academic consultancy that helps students navigate the complexities of global education with clarity and confidence.
+                                MORYN NETWORK was established by academic professionals who recognised the need for structured, transparent guidance for international students. Our mission is to provide premium academic consultancy that helps students navigate the complexities of global education with clarity and confidence.
                             </p>
                         </div>
                         

@@ -116,7 +116,7 @@ const ContactFormWithInfo = () => {
                   <div className="flex-1">
                     <h4 className="mb-1 md:mb-2 text-base md:text-lg font-semibold text-gray-900">CONTACT & SUPPORT</h4>
                     <p className="text-xs md:text-sm text-gray-600 mb-1 md:mb-2">UK: +44 330-828-5961</p>
-                    <p className="text-xs md:text-sm text-gray-600 mb-1 md:mb-2">India: +91 7878070679</p>
+                    {/* <p className="text-xs md:text-sm text-gray-600 mb-1 md:mb-2">India: +91 7878070679</p> */}
                     <div className="mt-1 md:mt-2">
                       <p className="text-xs md:text-sm font-medium text-gray-700">Primary Service Region: <span className="text-blue-600">United Kingdom</span></p>
                       <p className="text-xs md:text-sm text-gray-500 mt-0.5 md:mt-1">Operating Globally</p>
