@@ -98,7 +98,7 @@ export function EnquiryForm() {
       </div>
     );
   return (
-    <form className="enquiry-form" onSubmit={submit}>
+    <form id="delivery-brief" className="enquiry-form" onSubmit={submit}>
       <h2>Share your delivery brief</h2>
       <p>Start with the outcome, the systems in place and any important dates.</p>
       <div className="field-grid">
@@ -183,6 +183,7 @@ export function EnquiryForm() {
         Project context
         <textarea
           name="message"
+          aria-describedby="project-context-help"
           required
           minLength={20}
           maxLength={6000}
@@ -192,6 +193,7 @@ export function EnquiryForm() {
           placeholder="What are you building or improving? Include the outcome, existing tools and any important dates."
         />
       </label>
+      <p id="project-context-help" className="form-example">For example: “We export P6 updates weekly and need a client-ready progress pack.”</p>
       <details className="enquiry-optional-details">
         <summary>Indicative budget <span>Optional</span></summary>
       <label>

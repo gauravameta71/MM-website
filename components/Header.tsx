@@ -1,4 +1,5 @@
 "use client";
+import { BriefLink } from "./BriefLink";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -100,15 +101,9 @@ export function Header() {
                   </Link>
                 </div>
                 <div className="mega-items">
-                  {services.map((s, i) => {
+                  {services.map((s) => {
                     return (
                       <Link key={s.slug} href={`/services/${s.slug}/`}>
-                        <img
-                          src={`/technology/${["nextdotjs", "postgresql", "n8n"][i]}.svg`}
-                          width="22"
-                          height="22"
-                          alt=""
-                        />
                         <span>
                           <strong>{s.name}</strong>
                           <small>{s.description}</small>
@@ -121,10 +116,10 @@ export function Header() {
           </div>
           {primaryLinks.map(link => <Link key={link.href} href={link.href} className={path.startsWith(link.href) ? "active" : ""} aria-current={path.startsWith(link.href) ? "page" : undefined} onPointerEnter={event => highlightItem(event.currentTarget)} onFocus={event => highlightItem(event.currentTarget)}>{link.label}</Link>)}
         </nav>
-        <Link className="button button-small header-cta" href={site.calendarUrl || "/contact/?reason=scoping-call"}>
-          <span className="cta-label-full">{site.calendarUrl ? "Book a scoping call" : "Request a scoping call"}</span>
-          <span className="cta-label-short">{site.calendarUrl ? "Book a call" : "Request a call"}</span>
-        </Link>
+        <BriefLink className="button button-small header-cta" href="/contact/#delivery-brief">
+          <span className="cta-label-full">Send a short brief</span>
+          <span className="cta-label-short">Send a brief</span>
+        </BriefLink>
         <button
           ref={menuButton}
           className="mobile-toggle icon-button"
@@ -157,9 +152,9 @@ export function Header() {
           <Link href="/how-we-work/">How we work</Link>
           <Link href="/about/">Company</Link>
           <Link href="/examples/">Explore demonstrations</Link>
-          <Link href="/contact/" className="button">
-            Request a scoping call
-          </Link>
+          <BriefLink href="/contact/#delivery-brief" className="button">
+            Send a short brief
+          </BriefLink>
         </nav>
     </header>
   );

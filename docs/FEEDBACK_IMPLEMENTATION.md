@@ -40,3 +40,24 @@ Export `architectures` from `lib/architectures.ts` to a temporary JSON file usin
 ## External indexing
 
 Google Search Console ownership and sitemap submission are external account state. Do not claim they are complete based on source code, robots, schema or a search query. Verify them in Search Console before reporting submission.
+
+
+## Deliverable-first review — 3 December 2026
+
+- Replaced the hero company ledger and repeated Scope / Review / Handover strip with an explicitly illustrative reporting pack. Removed the intermediate company introduction so working samples follow the trust strip.
+- Reused the supplied Moryn wordmark artwork. A native SVG display filter converts its existing ink to white and its light background to alpha; the source PNG remains unchanged. Removed unrelated vendor marks from service navigation and service summaries.
+- Added fictional project-controls issue snapshots, project filtering, baseline variance and movement since the previous issue. The earlier reference issue deliberately has no invented prior movement. Dates use UTC calendar-day comparisons.
+- Preserved the project-values example and its working period/project filters. Added clear instructions and expandable data tables; mobile shows two readable key metrics.
+- Removed the nonfunctional workspace sidebars, text entrance fades and scale reveals. Deliberate anchors arrive immediately; Lenis wheel smoothing and floating-header transitions remain. Milestone movement respects reduced-motion preferences.
+- Increased scrolled-header opacity and CTA touch targets. Adjusted typography, grid bounds and sticky offsets. Kept the registered legal name in company/legal information rather than the hero.
+- Brief CTAs now say “Send a short brief” and explain brief review before a call. Added a real form anchor plus explicit repeat-click scrolling/focus when already on Contact. Service and white-label links retain contextual prefills.
+- Moved reporting sample instructions above controls, compacted the examples intro, and moved supporting technology details into the technical disclosure. Added a concrete Project context prompt.
+- Put the automation publication outcome beside Run, including “Publish blocked · Last accepted data retained”. No live form test message was sent.
+
+### Validation
+
+- Production export: 30 static routes. TypeScript and all seven data tests pass.
+- Browser checked desktop, 390px and 320px widths; no page-level horizontal overflow in reviewed homepage, contact and services views, including expanded reporting tables.
+- Confirmed current/previous issue and project filtering; Last month totals £86,000; invalid batch blocks publication while retaining accepted data.
+- Confirmed Contact footer repeat-click reaches the form, focuses the name field, and reporting links preselect Data & Reporting.
+- Confirmed sticky headings remain below the index and are fully opaque. Physical-device and cross-browser checks were not performed.

@@ -13,17 +13,10 @@ export default function Services() {
         description="Technical execution for your consultancy’s operations or your client’s project. Work with us on a defined requirement or a connected implementation."
       />
       <section className="container service-detail-list">
-        {services.map((s, i) => {
+        {services.map((s) => {
           return (
             <article key={s.slug}>
               <div className="service-list-copy">
-                <img
-                  className="service-technology-mark"
-                  src={`/technology/${["nextdotjs", "postgresql", "n8n"][i]}.svg`}
-                  width="32"
-                  height="32"
-                  alt=""
-                />
                 <h2>{s.name}</h2>
                 <p>{s.description}</p>
                 <Link

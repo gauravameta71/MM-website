@@ -7,13 +7,11 @@ import {
   Check,
   FileText,
   ShieldCheck,
-  Layers3,
   ChevronDown,
   Play,
   RotateCcw,
   CircleAlert,
   CircleCheck,
-  Folder,
   FileSpreadsheet,
   Database,
   Send,
@@ -27,6 +25,8 @@ import {
   validateBatch,
   type Period,
 } from "@/lib/demo";
+
+import { ProjectControls } from "./ProjectControls";
 
 const tabs = [
   { id: "software", label: "Software", icon: Code2 },
@@ -87,40 +87,6 @@ export function DeliveryStage({
         </div>
       )}
       <div className="workspace-frame">
-        <aside className="workspace-sidebar" aria-label="Demonstration context">
-          <div className="workspace-brand">
-            <div className="workspace-initial">P</div>
-            <span>
-              Partner workspace<small>Delivery environment</small>
-            </span>
-            <ChevronDown size={12} />
-          </div>
-          <div className="sidebar-label">WORKSPACE</div>
-          <div className="sidebar-item selected">
-            <Layers3 size={14} />
-            Overview
-          </div>
-          <div className="sidebar-item">
-            <Folder size={14} />
-            Projects<span>3</span>
-          </div>
-          <div className="sidebar-item">
-            <FileText size={14} />
-            Documents
-          </div>
-          <div className="sidebar-item">
-            <ShieldCheck size={14} />
-            Review & handover
-          </div>
-          <div className="workspace-bottom">
-            <LockKeyhole size={14} />
-            <span>
-              Your brand.
-              <br />
-              Your client relationship.
-            </span>
-          </div>
-        </aside>
         <div
           className="workspace-main"
           id={`stage-panel-${tab}`}
@@ -133,14 +99,14 @@ export function DeliveryStage({
         >
           <div className="workspace-topline">
             <span>
-              Workspace <span>/</span>{" "}
+              Illustrative sample <span>/</span>{" "}
               {tab === "data"
                 ? "Reporting"
                 : tab === "software"
                   ? "Project requests"
                   : "Data workflow"}
             </span>
-            <span className="sample-label">Sample data</span>
+            <span className="sample-label">Fictional data</span>
           </div>
           {tab === "data" ? (
             <Reporting />
@@ -161,14 +127,19 @@ export function DeliveryStage({
   );
 }
 function Reporting() {
+  const [view, setView] = useState("controls");
+  return <><div className="report-view-switch" role="group" aria-label="Reporting example"><button type="button" aria-pressed={view === "controls"} onClick={() => setView("controls")}>Project controls</button><button type="button" aria-pressed={view === "values"} onClick={() => setView("values")}>Project values</button></div>{view === "controls" ? <ProjectControls /> : <ProjectValues />}</>;
+}
+function ProjectValues() {
   const [filter, setFilter] = useState("All projects");
   const [period, setPeriod] = useState<Period>("This month");
   const s = reportSummary(filter, period);
   return (
     <div className="demo-content">
+      <p className="demo-instruction">Switch to Last month, or select a project to filter the view.</p>
       <div className="demo-heading">
         <div>
-          <h3>Project overview</h3>
+          <h3>Project values</h3>
           <p>A clear view across your projects.</p>
         </div>
         <label className="demo-select">
@@ -244,7 +215,7 @@ function Reporting() {
           })}
         </div>
       </div>
-      <div className="demo-table-wrap">
+      <details className="sample-table-details"><summary>Inspect project values</summary><div className="demo-table-wrap">
         <table className="demo-table">
           <caption className="sr-only">Selected illustrative projects</caption>
           <thead>
@@ -275,7 +246,7 @@ function Reporting() {
             ))}
           </tbody>
         </table>
-      </div>
+      </div></details>
     </div>
   );
 }
@@ -474,7 +445,6 @@ function DataPipeline() {
               ? "Run again"
               : "Run sample batch"}
         </button>
-      </div>
       <div
         className={`run-result ${result ? (result.ok ? "success" : "error") : ""}`}
         role="status"
@@ -483,7 +453,7 @@ function DataPipeline() {
         {result ? (
           <>
             {result.ok ? <CircleCheck size={17} /> : <CircleAlert size={17} />}
-            <span>{result.message}</span>
+            <span><strong>{result.ok ? "Published · Checked data accepted" : "Publish blocked · Last accepted data retained"}</strong><small>{result.message}</small></span>
           </>
         ) : (
           <>
@@ -495,6 +465,7 @@ function DataPipeline() {
             </span>
           </>
         )}
+      </div>
       </div>
       <div className="pipeline-foot">
         <span>

@@ -1,19 +1,22 @@
 import Link from "next/link";
+import { BriefLink } from "./BriefLink";
 import { Check, Plus } from "lucide-react";
-import { faqs, site } from "@/lib/site";
+import { faqs } from "@/lib/site";
 export function PageHero({
   label,
   title,
   description,
   children,
+  compact = false,
 }: {
   label: string;
   title: string;
   description: string;
   children?: React.ReactNode;
+  compact?: boolean;
 }) {
   return (
-    <section className="page-hero container">
+    <section className={`page-hero container${compact ? " page-hero-compact" : ""}`}>
       <p className="eyebrow">{label}</p>
       <h1>{title}</h1>
       <p className="page-description">{description}</p>
@@ -24,8 +27,8 @@ export function PageHero({
 export function CTA({
   title = "Get a delivery plan for the work you need to move forward",
   description = "Share the requirement, existing tools and intended outcome. We’ll clarify the scope before proposing fees and a delivery schedule.",
-  label = "Request a scoping call",
-  href = site.calendarUrl || "/contact/?reason=scoping-call",
+  label = "Send a short brief",
+  href = "/contact/#delivery-brief",
 }: {
   title?: string;
   description?: string;
@@ -38,9 +41,9 @@ export function CTA({
         <p className="eyebrow">PLAN THE IMPLEMENTATION</p>
         <h2>{title}</h2>
         <p>{description}</p>
-        <Link href={href} className="button">
+        <BriefLink href={href} className="button">
           {label}
-        </Link>
+        </BriefLink>
         <a className="quiet-link" href="mailto:hello@morynnetwork.com">
           Or email us directly
         </a>

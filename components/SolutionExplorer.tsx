@@ -121,7 +121,7 @@ export function SolutionExplorer() {
         </div>
         <Link
           className="button button-secondary"
-          href={`/contact/?service=${current.slug}`}
+          href={`/contact/?service=${current.slug}#delivery-brief`}
         >
           Discuss this outcome
         </Link>

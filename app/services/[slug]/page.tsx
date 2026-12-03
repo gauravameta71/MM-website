@@ -35,7 +35,7 @@ export default async function Service({
         title={s.title}
         description={s.description}
       >
-        <Link className="button" href={`/contact/?service=${s.slug}`}>
+        <Link className="button" href={`/contact/?service=${s.slug}#delivery-brief`}>
           {s.scopeLabel}
         </Link>
       </PageHero>
@@ -73,7 +73,7 @@ export default async function Service({
         <h2>What the project agreement needs to cover</h2>
         <p>{s.boundaries}</p>
       </section>
-      <CTA title={`Plan your ${s.short.toLowerCase()} implementation with us`} label={s.scopeLabel} href={`/contact/?service=${s.slug}`} />
+      <CTA title={`Plan your ${s.short.toLowerCase()} implementation with us`} label={s.scopeLabel} href={`/contact/?service=${s.slug}#delivery-brief`} />
     </>
   );
 }

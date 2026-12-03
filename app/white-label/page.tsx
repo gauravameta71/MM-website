@@ -75,7 +75,7 @@ export default function WhiteLabel() {
         <a className="text-link" href="/resources/partner-delivery-standard.pdf" download>Read the partner delivery standard (PDF)</a>
       </section>
       <FAQ />
-      <CTA title="Plan the implementation behind your next client engagement" label="Explore a white-label engagement" href="/contact/?engagement=white-label" />
+      <CTA title="Plan the implementation behind your next client engagement" label="Explore a white-label engagement" href="/contact/?engagement=white-label#delivery-brief" />
     </>
   );
 }

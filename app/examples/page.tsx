@@ -7,9 +7,10 @@ export default function Examples() {
   return (
     <>
       <PageHero
+        compact
         label="REFERENCE ARCHITECTURES"
-        title="Inspect the engineering behind a useful deliverable"
-        description="Explore three consultancy implementation patterns, from the working interface to data flow, failure handling and handover. These reference designs use fictional data and are not client case studies."
+        title="Explore sample deliverables"
+        description="Try the working examples, then inspect the engineering and handover. These reference designs use fictional data."
       />
       <ReferenceExplorer />
       <section className="container info-band">
