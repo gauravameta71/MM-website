@@ -66,3 +66,16 @@ Google Search Console ownership and sitemap submission are external account stat
 ## Hero hierarchy correction — 3 December 2026
 
 Removed the illustrative project-controls card from the hero. The hero now introduces the full technical delivery offering in a single editorial column, with a concise headline, capability description and brief CTA. The detailed fictional project-controls example remains within Data & Reporting. The hero exploration link goes to all capabilities, and the capability heading now reads “See what we build.” Removed the unused hero-card component and styling.
+
+
+## Animated editorial hero — 3 December 2026
+
+Implemented the approved third concept as responsive native HTML/SVG, with the existing supplied wordmark, floating navigation and Geist typography. The hero now combines a large warm-grey editorial headline with three linked visual windows. Applications shows a project workspace/review state; reporting shows checked sources resolving into a chart; automation shows a validated request travelling to review and system updates. These are explicitly illustrative interfaces, not client results.
+
+Motion follows a restrained 12-second staggered sequence. Previews include a persistent pause/play control, pause outside the viewport and when the document is hidden, and render without animation for reduced-motion preferences. First document load uses a short masked type entrance, preview entrance and header arrival. Returning home through client navigation uses the page transition instead of restarting the text reveal.
+
+Added React 19.3 ViewTransition around the keyed route content, following the installed Next 16.5 view-transitions guide. Internal Link navigation crossfades content with a small vertical offset while the shared header remains stationary. BriefLink now retains Next client navigation and its explicit same-page anchor focus behaviour. Same-page service anchors remain immediate and controls do not fade on arrival. Browsers without View Transition support retain normal navigation; browser Back/Forward deliberately keeps framework scroll/form restoration behaviour.
+
+Navigation opening now uses a short transform/opacity transition and a restrained item stagger for desktop and mobile, with immediate visibility on open, inert hidden links, Escape dismissal and focus return. Existing floating-header scroll easing remains.
+
+Validation: production export and TypeScript pass; all seven reporting/control tests pass. Browser verified the page-in transition while navigating, returning-home entrance suppression, desktop/mobile menu opening and Escape, preview pause state across all three graphics, section-anchor clearance and repeated Contact footer brief focus. Narrow-screen views reviewed at requested 390px and 320px overrides with no observed page overflow. No browser errors observed. Reduced-motion rules checked in source; physical-device and older-browser checks were not performed.

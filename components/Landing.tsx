@@ -1,5 +1,5 @@
 "use client";
-import { BriefLink } from "./BriefLink";
+import { EditorialHero } from "./EditorialHero";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -104,7 +104,7 @@ export default function Landing() {
     return () => observer.disconnect();
   }, []);
   return <MotionConfig reducedMotion="user">
-    <section className="hero hero-institutional"><div className="hero-grid" aria-hidden="true" /><div className="container hero-content"><div className="hero-editorial"><div className="hero-narrative"><div className="hero-eyebrow"><span>TECHNICAL DELIVERY FOR CONSULTANCIES</span></div><h1>The technical work.<br />Delivered under your brand.</h1><p>Business applications, reporting and automation for project-based consultancies. From the workflow your team needs to the deliverable your client expects.</p><div className="hero-actions"><BriefLink className="button button-light" href="/contact/#delivery-brief">Send a short brief</BriefLink><Link className="button button-ghost" href="#solutions">Explore the work <span aria-hidden="true">↗</span></Link></div><p className="hero-next-step">We review your brief and arrange a call.</p></div></div></div></section>
+    <EditorialHero />
     <div className="trust-strip"><div className="container">{["Private delivery, under your brand", "Confidentiality agreed early", "One accountable contact", "Fixed scope & agreed deadline"].map(text => <span key={text}><Check size={13} />{text}</span>)}</div></div>
     <section id="solutions" className="capabilities"><div className="container capability-preface"><div><span className="eyebrow">THE WORK, MADE TANGIBLE</span><h2>See what we build</h2></div><p>Try a reporting view, run a controlled workflow or inspect a project workspace. All examples use fictional data.</p></div><div className="capability-index"><nav className="container" aria-label="Capability demos">{capabilities.map((c, i) => <a className={active === c.id ? "active" : ""} href={`#${c.id}`} key={c.id} aria-current={active === c.id ? "location" : undefined}><span className="mono">0{i + 1}</span>{c.name}{active === c.id && <motion.i layoutId="capability-indicator" />}</a>)}</nav></div>{capabilities.map((c, i) => <section className={`capability-section ${i % 2 === 1 ? "capability-light" : ""}`} key={c.id} id={c.id}><div className="container"><Reveal><div className="capability-heading"><div className="section-number mono">0{i + 1}<span>/</span>03</div><div><span className="eyebrow">{c.eyebrow}</span><h2>{c.title}<br /><span>{c.emphasis}</span></h2></div><p>{c.copy}</p></div><div className="moryn-workspace" id={`solution-${c.tab}`}><DeliveryStage activeTab={c.tab} showNavigation={false} /></div></Reveal><div className="capability-bottom"><span>{c.flow}</span><Link href={`/services/${c.path}/`}>EXPLORE {services.find(s => s.slug === c.path)?.short.toUpperCase()}</Link></div></div></section>)}</section>
     <Governance />

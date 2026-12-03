@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Brand } from "./Brand";
-import { services, site } from "@/lib/site";
+import { services } from "@/lib/site";
 export function Header() {
   const [open, setOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
@@ -64,7 +64,7 @@ export function Header() {
     };
   }, [open, mobile]);
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}${mobile ? " mobile-open" : ""}`} ref={root}>
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}${mobile ? " mobile-open" : ""}`} ref={root} style={{ viewTransitionName: "site-header" }}>
       <div className="header-inner">
         <Brand />
         <nav
@@ -72,6 +72,7 @@ export function Header() {
           className="desktop-nav"
           ref={navigation}
           onPointerLeave={() => setHighlight(value => ({ ...value, visible: false }))}
+          onClick={event => { if ((event.target as HTMLElement).closest("a")) { setOpen(false); setMobile(false); } }}
           onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setHighlight(value => ({ ...value, visible: false })); }}
         >
           <span className="nav-hover-surface" aria-hidden="true" style={{ width: highlight.width, height: highlight.height, transform: `translate(${highlight.left}px, ${highlight.top}px)`, opacity: highlight.visible ? 1 : 0 }} />
@@ -103,7 +104,7 @@ export function Header() {
                 <div className="mega-items">
                   {services.map((s) => {
                     return (
-                      <Link key={s.slug} href={`/services/${s.slug}/`}>
+                      <Link key={s.slug} href={`/services/${s.slug}/`} onClick={() => setOpen(false)}>
                         <span>
                           <strong>{s.name}</strong>
                           <small>{s.description}</small>
@@ -134,6 +135,7 @@ export function Header() {
         <nav
           id="mobile-nav"
           className={`mobile-nav${mobile ? " is-open" : ""}`}
+          onClick={event => { if ((event.target as HTMLElement).closest("a")) setMobile(false); }}
           aria-label="Mobile navigation"
           inert={!mobile}
           aria-hidden={!mobile}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { PageTransition } from "@/components/PageTransition";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StructuredData } from "@/components/StructuredData";
@@ -10,6 +11,7 @@ import "./globals.css";
 import "./calvrenis.css";
 import "./moryn-adaptations.css";
 import "./feedback.css";
+import "./editorial-motion.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://morynnetwork.com"),
   title: {
@@ -52,8 +54,8 @@ export default function RootLayout({
           Skip to content
         </a>
         <Header />
-        <main id="main" className="calvrenis-design">{children}</main>
-        <div className="calvrenis-design"><Footer /></div>
+        <PageTransition><main id="main" className="calvrenis-design">{children}</main>
+        <div className="calvrenis-design"><Footer /></div></PageTransition>
         <WebsiteAnalytics />
       </body>
     </html>
