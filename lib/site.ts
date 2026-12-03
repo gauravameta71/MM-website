@@ -1,0 +1,132 @@
+export const site = {
+  name: "Moryn Network",
+  email: "hello@morynnetwork.com",
+  domain: "https://morynnetwork.com",
+  contactEndpoint:
+    process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ||
+    "https://formspree.io/f/mzzgvvke",
+  calendarUrl: process.env.NEXT_PUBLIC_CALENDAR_URL || "",
+  phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "",
+  since: "2023",
+  payments: ["Bank transfer", "Wise", "PayPal"],
+};
+
+export const services = [
+  {
+    slug: "software-development",
+    name: "Software Development",
+    short: "Software",
+    title: "Purpose-built for the way you work.",
+    description:
+      "Websites, applications and portals that turn a clear brief into a dependable digital experience.",
+    items: [
+      "Websites & digital experiences",
+      "Business web applications",
+      "Client & partner portals",
+      "Internal tools & AI-enabled applications",
+    ],
+    outcome:
+      "A working application, with ownership and handover agreed from the start.",
+    inputs: [
+      "User journeys and the decisions the application supports",
+      "Brand assets, content and existing systems",
+      "User roles, access rules and deployment requirements",
+    ],
+    outputs: [
+      "Responsive, accessible interface and agreed functionality",
+      "Source code, configuration and deployment notes",
+      "Acceptance checks and a practical handover",
+    ],
+    boundaries:
+      "Hosting, third-party subscriptions, content creation and ongoing operations are scoped separately. Access and security requirements are agreed before implementation.",
+    example:
+      "A partner portal that collects project requests, routes them for review and keeps approved updates in one place.",
+  },
+  {
+    slug: "data-reporting",
+    name: "Data & Reporting",
+    short: "Data",
+    title: "Information you can actually work with.",
+    description:
+      "Connected Excel systems and Power BI reporting, with clear definitions and a repeatable update process.",
+    items: [
+      "Power BI dashboards & reporting",
+      "Advanced Excel systems",
+      "Data preparation & modelling",
+      "Reconciliation & refresh workflows",
+    ],
+    outcome:
+      "Clear reporting, with traceable calculations and a dependable update process.",
+    inputs: [
+      "Representative, authorised source files or system access",
+      "Agreed metric definitions and control totals",
+      "A business reviewer and the reporting audience",
+    ],
+    outputs: [
+      "Reporting model, transformations and agreed views",
+      "Source mappings, calculation notes and quality exceptions",
+      "Refresh instructions, reconciliation and handover",
+    ],
+    boundaries:
+      "We do not infer missing financial facts. Your business owner confirms definitions and source corrections. Licences, automated extraction and historical reconstruction require explicit scope.",
+    example:
+      "A contract reporting workspace that brings values, changes and action owners together without duplicating totals.",
+  },
+  {
+    slug: "automation-integration",
+    name: "Automation & Integration",
+    short: "Automation",
+    title: "Make the routine work move itself.",
+    description:
+      "Connect existing tools, automate repeatable steps and add AI where it serves a defined workflow.",
+    items: [
+      "System & API integrations",
+      "Workflow & data automation",
+      "Document processing",
+      "AI-assisted search & extraction",
+    ],
+    outcome:
+      "A repeatable process with visible exceptions, clear ownership and a way to recover.",
+    inputs: [
+      "The current process, systems and authorised access",
+      "Rules for exceptions, approvals and corrections",
+      "An operating owner, cadence and deployment environment",
+    ],
+    outputs: [
+      "Workflow or pipeline with editable implementation assets",
+      "Validation, run status and agreed failure handling",
+      "Operating instructions and acceptance evidence",
+    ],
+    boundaries:
+      "AI outputs need appropriate verification for their use. Source-system extraction, operating costs, data retention and ongoing monitoring are agreed explicitly.",
+    example:
+      "An upload-to-report workflow that checks complete batches, flags exceptions and refreshes only accepted information.",
+  },
+] as const;
+
+export const faqs = [
+  {
+    q: "Can you deliver under our brand?",
+    a: "Yes. We can work as your external technical delivery team. Branding, client communication, confidentiality and handover responsibilities are agreed before the project starts.",
+  },
+  {
+    q: "Do we need a finished specification?",
+    a: "A clear problem and some context are enough for the first discussion. We then confirm the users, inputs, scope, dependencies and acceptance criteria before committing to delivery.",
+  },
+  {
+    q: "Can you work with our existing tools?",
+    a: "Yes. We assess the current setup first. Configuration or integration may be more useful than building a replacement. Access and platform constraints form part of the scope.",
+  },
+  {
+    q: "How do you price projects?",
+    a: "We agree a fixed fee for a defined scope and delivery plan. Payment milestones, client inputs, review rounds and the handling of changes are set out in the quotation.",
+  },
+  {
+    q: "Who owns the finished work?",
+    a: "Ownership, source files, third-party components and handover rights are documented in the project agreement. We make those responsibilities clear before implementation.",
+  },
+  {
+    q: "Will you publish our name or project?",
+    a: "We do not publish client names, logos, project details or materials without authorisation. Public demonstrations on this site use illustrative sample data.",
+  },
+];

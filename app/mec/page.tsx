@@ -1,16 +1,20 @@
-import Part1 from "@/educational-consultancy/Part1"
-import Part2 from "@/educational-consultancy/Part2"
-import Part3 from "@/educational-consultancy/Part3"
-import React from 'react'
-
-const page = () => {
+import Link from "next/link";
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "Page moved",
+  robots: { index: false, follow: true },
+  alternates: { canonical: "/service-update/" },
+};
+export default function Moved() {
   return (
-    <>
-      <Part1 />
-      <Part2/>
-      <Part3/>
-    </>
-  )
+    <section className="page-hero container">
+      <meta httpEquiv="refresh" content="0;url=/service-update/" />
+      <p className="eyebrow">MORYN NETWORK</p>
+      <h1>This page has moved.</h1>
+      <p className="page-description">Continue to the current Moryn website.</p>
+      <Link className="button" href="/service-update/">
+        Continue
+      </Link>
+    </section>
+  );
 }
-
-export default page

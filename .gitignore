@@ -34,3 +34,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local filesystem metadata and workflow state
+._*
+.sites-runtime/
+.openai/local/

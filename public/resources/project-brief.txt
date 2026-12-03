@@ -1,0 +1,18 @@
+MORYN NETWORK — PROJECT BRIEF
+
+Share a short summary with hello@morynnetwork.com. Please omit confidential client records and credentials.
+
+1. Company and contact
+2. What problem are you solving, and who uses the result?
+3. Current process and existing tools
+4. Required outcomes and proposed deliverables
+5. Sources and representative sample information
+6. Metric definitions, rules and exceptions
+7. User roles, authorised access and deployment
+8. Deadline, dependencies and review availability
+9. Budget and commercial decision-maker
+10. White-label or direct delivery arrangement
+11. Acceptance criteria and responsible reviewer
+12. Handover, ownership and support requirements
+
+Unknown details can be discussed. A scope and quotation are agreed before implementation.
