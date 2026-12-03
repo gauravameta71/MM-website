@@ -37,7 +37,9 @@ export function EnquiryForm() {
           ? (e.target as HTMLInputElement).checked
           : e.target.value,
     }));
-  const draft = `Name: ${values.name}\nCompany: ${values.company}\nEmail: ${values.email}\nService: ${services.find((s) => s.slug === service)?.name || "To discuss"}\nWorking arrangement: ${values.relationship}\nBudget: ${values.budget || "To discuss"}\nConfidentiality agreement requested: ${values.nda ? "Yes" : "No"}\n\n${values.message}`;
+  const serviceName = services.find((s) => s.slug === service)?.name ||
+    (service === "other-technical" ? "Other technical project" : "To discuss");
+  const draft = `Name: ${values.name}\nCompany: ${values.company}\nEmail: ${values.email}\nService: ${serviceName}\nWorking arrangement: ${values.relationship}\nBudget: ${values.budget || "To discuss"}\nConfidentiality agreement requested: ${values.nda ? "Yes" : "No"}\n\n${values.message}`;
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (state === "sending") return;
@@ -54,8 +56,7 @@ export function EnquiryForm() {
         },
         body: JSON.stringify({
           ...values,
-          service:
-            services.find((s) => s.slug === service)?.name || "To discuss",
+          service: serviceName,
           _subject: "Moryn Network — Project enquiry",
         }),
       });
@@ -130,7 +131,7 @@ export function EnquiryForm() {
           required
           value={values.company}
           onChange={update}
-          placeholder="Company or agency name"
+          placeholder="Company or consultancy name"
           maxLength={160}
         />
       </label>
@@ -150,6 +151,7 @@ export function EnquiryForm() {
                   {s.name}
                 </option>
               ))}
+              <option value="other-technical">Other technical project</option>
               <option value="not-sure">Let’s work it out together</option>
             </select>
             <ChevronDown size={15} />

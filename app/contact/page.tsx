@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Discuss a project",
   description:
-    "Talk to Moryn Network about software, reporting, automation or a white-label delivery partnership.",
+    "Discuss a business application, reporting, automation or another technical project with Moryn Network. Direct and white-label outsourcing enquiries welcome.",
 };
 export default function Contact() {
   return (
@@ -19,7 +19,8 @@ export default function Contact() {
         </h1>
         <p>
           Tell us what you need to deliver. We’ll discuss the outcome, the
-          practical requirements and how we could work together.
+          practical requirements and how we could work together. Consultancies,
+          agencies and other businesses are welcome to enquire.
         </p>
         <a className="contact-email" href={`mailto:${site.email}`}>
           <Mail size={19} />

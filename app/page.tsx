@@ -8,16 +8,16 @@ export default function Home() {
   return (
     <>
       <section className="hero container">
-        <p className="eyebrow hero-eyebrow">SOFTWARE · DATA · AUTOMATION</p>
+        <p className="eyebrow hero-eyebrow">TECHNICAL OUTSOURCING</p>
         <h1>
           Your technical
           <br />
           delivery <span className="hero-partner">partner.</span>
         </h1>
         <p className="hero-description">
-          We build software, make data useful and automate the work in between.
-          <br className="desktop-break" /> For agencies, consultancies and
-          businesses ready to move forward.
+          Technical delivery for project-based consultancies.
+          <br className="desktop-break" /> Business applications, reporting and
+          automation—for your team or your clients.
         </p>
         <div className="hero-actions">
           <Link className="button" href="/contact/">
@@ -69,14 +69,14 @@ export default function Home() {
           <div>
             <p className="eyebrow">OUR CAPABILITIES</p>
             <h2>
-              Three disciplines.
+              One delivery partner.
               <br />
-              Connected by delivery.
+              Connected capabilities.
             </h2>
           </div>
           <p>
-            Bring us a defined project or a workflow that needs to work better.
-            We connect the right expertise around the outcome.
+            Extend your delivery team around a defined project. Bring us the
+            requirement; we agree the scope, implementation and handover with you.
           </p>
         </div>
         <div className="service-grid">
@@ -233,28 +233,28 @@ export default function Home() {
       <section className="audience-section">
         <div className="container audience-grid">
           <div>
-            <p className="eyebrow">WHO WE WORK WITH</p>
+            <p className="eyebrow">FOR CONSULTANCIES</p>
             <h2>
-              Built around
+              Your expertise.
               <br />
-              your next
+              Our technical
               <br />
-              commitment.
+              execution.
             </h2>
           </div>
           <div className="audience-list">
             {[
               {
-                title: "Agencies",
-                text: "Extend your technical capability for the client projects you need to deliver.",
+                title: "Project-based consultancies",
+                text: "Bring technical execution to the projects you manage and the advice you deliver. We work across sectors, around your business requirements.",
               },
               {
-                title: "Consultancies",
-                text: "Turn your understanding of a client’s problem into working software, reporting and automation.",
+                title: "Your operations or your client’s project",
+                text: "Improve reporting and workflows inside your firm, or work with us under your brand to deliver a technical solution for a client.",
               },
               {
-                title: "Businesses",
-                text: "Improve a defined operation with a technical team that works around your existing systems.",
+                title: "Agencies and other businesses",
+                text: "Have a related technical requirement? We welcome a conversation and assess the fit around your scope, systems and delivery needs.",
               },
             ].map((a) => (
               <div key={a.title}>
