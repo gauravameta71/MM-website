@@ -21,6 +21,22 @@ npm run build
 
 The production output is static HTML and assets in `out/`. Serve that directory with a static HTTP server or a static hosting provider. `next start` is not used with a static export.
 
+## Vercel CI
+
+`turbo.json` runs the existing root `typecheck` and `test` scripts with the `ci` tag. Turborepo is pinned to 2.11.7, the documented Vercel CI minimum; npm is declared as 10.9.2. Existing scripts and application behaviour are preserved.
+
+Run the same tasks locally with:
+
+```sh
+npx turbo run typecheck test
+```
+
+The tasks are independent and need no secrets or running services. Type checking caches its incremental `tsconfig.tsbuildinfo` output; tests have no generated outputs. Default tracked inputs are retained, with no additional environment variables or remote-cache configuration.
+
+The production build is not opted into CI because this repository has no existing GitHub Actions build baseline, as required by the setup skill. `dev` and `start` are persistent servers; `install:ci` changes dependencies. These are excluded. No lint or format-check scripts exist. Production builds can still be checked with `npm run build`.
+
+Vercel CI is enabled at repository level before the setup branch is pushed. Its checks are separate from Vercel website deployments. The existing website deployment failed before this setup because its Vercel project used the discontinued Node.js 20.x setting; that project setting requires separate correction.
+
 ## Content and contacts
 
 - `lib/site.ts`: capabilities, public email, payments, optional phone and calendar.

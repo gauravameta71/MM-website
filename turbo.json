@@ -1,0 +1,13 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "typecheck": {
+      "tags": ["ci"],
+      "outputs": ["tsconfig.tsbuildinfo"]
+    },
+    "test": {
+      "tags": ["ci"],
+      "outputs": []
+    }
+  }
+}
