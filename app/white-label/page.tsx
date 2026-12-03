@@ -4,7 +4,7 @@ import { PageHero, CTA, Checklist, FAQ } from "@/components/Primitives";
 export const metadata: Metadata = {
   title: "White-label technical delivery",
   description:
-    "Extend your agency or consultancy with software, data and automation delivery under your brand. Clear confidentiality and handover responsibilities.",
+    "Technical outsourcing for your consultancy’s client projects. Business applications, reporting and automation under your brand, with clear confidentiality and handover.",
 };
 export default function WhiteLabel() {
   return (

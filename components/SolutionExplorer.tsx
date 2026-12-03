@@ -6,16 +6,16 @@ import { DeliveryStage, type DeliveryTab } from "./DeliveryStage";
 const situations = [
   {
     id: "software" as DeliveryTab,
-    problem: "A product to bring to life.",
+    problem: "A process that needs a workspace.",
     context:
-      "Your next website, portal or business application needs a delivery team.",
-    service: "Software Development",
-    before: "Ideas, requirements and disconnected touchpoints.",
-    after: "One working experience, built around your users.",
+      "Requests, documents and project updates need a clear place to come together.",
+    service: "Business Applications & Portals",
+    before: "Requests and updates spread across email, files and separate tools.",
+    after: "A shared workspace, with clear roles and visible progress.",
     slug: "software-development",
     evidence: [
-      "Responsive interfaces",
-      "Connected functionality",
+      "Role-based access",
+      "Project requests & updates",
       "Source & handover",
     ],
   },

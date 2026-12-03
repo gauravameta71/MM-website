@@ -14,22 +14,22 @@ export const site = {
 export const services = [
   {
     slug: "software-development",
-    name: "Software Development",
+    name: "Business Applications & Portals",
     short: "Software",
     title: "Purpose-built for the way you work.",
     description:
-      "Websites, applications and portals that turn a clear brief into a dependable digital experience.",
+      "Business applications, client portals and internal tools built around the way your projects run.",
     items: [
-      "Websites & digital experiences",
-      "Business web applications",
       "Client & partner portals",
-      "Internal tools & AI-enabled applications",
+      "Internal business applications",
+      "Project requests & approval systems",
+      "Application improvements & integrations",
     ],
     outcome:
       "A working application, with ownership and handover agreed from the start.",
     inputs: [
       "User journeys and the decisions the application supports",
-      "Brand assets, content and existing systems",
+      "The current workflow, representative records and existing systems",
       "User roles, access rules and deployment requirements",
     ],
     outputs: [
@@ -105,6 +105,10 @@ export const services = [
 ] as const;
 
 export const faqs = [
+  {
+    q: "Do you only work with consultancies?",
+    a: "Project-based consultancies are our primary focus. We also welcome agencies and other businesses with a defined technical requirement. Share the project with us; we assess the expertise, scope and delivery fit before making a commitment.",
+  },
   {
     q: "Can you deliver under our brand?",
     a: "Yes. We can work as your external technical delivery team. Branding, client communication, confidentiality and handover responsibilities are agreed before the project starts.",
