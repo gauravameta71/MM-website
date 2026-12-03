@@ -61,3 +61,8 @@ Google Search Console ownership and sitemap submission are external account stat
 - Confirmed current/previous issue and project filtering; Last month totals £86,000; invalid batch blocks publication while retaining accepted data.
 - Confirmed Contact footer repeat-click reaches the form, focuses the name field, and reporting links preselect Data & Reporting.
 - Confirmed sticky headings remain below the index and are fully opaque. Physical-device and cross-browser checks were not performed.
+
+
+## Hero hierarchy correction — 3 December 2026
+
+Removed the illustrative project-controls card from the hero. The hero now introduces the full technical delivery offering in a single editorial column, with a concise headline, capability description and brief CTA. The detailed fictional project-controls example remains within Data & Reporting. The hero exploration link goes to all capabilities, and the capability heading now reads “See what we build.” Removed the unused hero-card component and styling.

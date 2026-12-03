@@ -3,19 +3,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { controlRows, shortDate, movementLabel, type Issue } from "@/lib/project-controls";
 
-export function ReportingPack() {
-  const row = controlRows().find(m => m.id === "site")!;
-  return <aside className="reporting-pack" aria-label="Illustrative reporting pack">
-    <div className="pack-top"><span>Illustrative reporting pack</span><span>Issue 04</span></div>
-    <div className="pack-title"><span>PROJECT CONTROLS</span><h2>What changed.<br />What needs attention.</h2><p>Northline · Weekly update · 11 Jun 2027</p></div>
-    <div className="pack-milestone"><span>Milestone</span><strong>{row.name}</strong></div>
-    <dl className="pack-dates"><div><dt>Baseline</dt><dd>{shortDate(row.baseline)}</dd></div><div><dt>Forecast</dt><dd>{shortDate(row.forecast)}</dd></div><div><dt>Since last issue</dt><dd>+2 days</dd></div></dl>
-    <div className="pack-track" aria-hidden="true"><i /><b /></div>
-    <p className="pack-observation">5 days later than baseline.<br /><strong>2 days later than the previous forecast.</strong></p>
-    <div className="pack-bottom"><span>Fictional project · Calendar days</span><Link href="#reporting">Explore the report <span aria-hidden="true">↗</span></Link></div>
-  </aside>;
-}
-
 export function ProjectControls() {
   const [issue, setIssue] = useState<Issue>("current");
   const [project, setProject] = useState("All projects");
