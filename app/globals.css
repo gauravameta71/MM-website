@@ -191,7 +191,8 @@ select:focus-visible {
   top: 0;
   z-index: 60;
   background: #0b0a0aec;
-  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
   border-bottom: 1px solid #ffffff0c;
 }
 .header-inner {
@@ -3532,8 +3533,13 @@ body {
   color: var(--text);
 }
 .site-header {
-  background: #11100fec;
+  background: #11100ff5;
   border-bottom-color: #ede5d914;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background: #11100fb8;
+  }
 }
 .header-inner {
   height: 82px;
