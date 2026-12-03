@@ -1,18 +1,15 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, CTA, Checklist } from "@/components/Primitives";
 import { services } from "@/lib/site";
-export const metadata: Metadata = {
-  title: "Our capabilities",
-  description:
-    "Business applications, data reporting and automation. Connected technical delivery for consultancies, with direct and white-label engagements.",
-};
+export const metadata: Metadata = pageMetadata("Our capabilities", "Business applications, data reporting and automation. Connected technical delivery for consultancies, with direct and white-label engagements.", "/services/");
 export default function Services() {
   return (
     <>
       <PageHero
         label="OUR CAPABILITIES"
-        title="The right expertise. A shared outcome."
+        title="Three technical capabilities for consultancy engagements"
         description="Technical execution for your consultancy’s operations or your client’s project. Work with us on a defined requirement or a connected implementation."
       />
       <section className="container service-detail-list">
@@ -53,7 +50,7 @@ export default function Services() {
           Configuration, integration or a custom build should each earn their place.
         </p>
       </section>
-      <CTA />
+      <CTA title="Choose the capability your next engagement needs" label="Send a technical brief" />
     </>
   );
 }

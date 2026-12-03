@@ -1,5 +1,19 @@
 # Validation
 
+## Enterprise feedback implementation — 3 December 2026
+
+The production build passes with 30 static entries. Standalone TypeScript and all four existing demo tests pass. Type checking must run after the build, not concurrently while Next.js replaces generated route types.
+
+All 13 primary pages have a self-referencing canonical, `index, follow` and matching `og:url`. Organization/WebSite JSON-LD is present and the three service pages include Service JSON-LD. The static export resolves 59 local route/asset targets without missing targets. The robots file allows the primary pages and references the existing sitemap.
+
+Desktop browser checks confirm the services dropdown is opaque `rgb(17, 19, 24)` with z-index 70. The floating header's blur/scroll/menu behaviour remains. CTA headings have centered text and equal auto margins. Legal H2 spacing is 40px. Reference tabs, keyboard End navigation, technical detail disclosure and matching scope content work.
+
+No horizontal overflow was observed at 320px on the expanded reference architecture, 390px on the homepage, 768px on About and the default 1280px desktop viewport. The mobile menu opens and Escape dismisses it. The confirmed legal entity appears in the company record.
+
+An isolated local form stub returns failure then success. Failure preserves entries, retry succeeds, confirmation receives focus and review restores values. No live enquiry or test email is sent. The production same-origin relay must be checked after deployment; accepting a request is not proof of delivery to the business inbox.
+
+All 10 pages of the five PDF resources were rendered and inspected. The brief has 12 AcroForm fields. Fill/save/reopen tests validate canonical field values and widget appearance streams. Public resources contain no customer files, implied completed cases or unapproved prices, dates and legal promises.
+
 ## Calvrenis design transfer — 3 December 2026
 
 Production build passes with all 30 static entries generated. TypeScript and all four existing demo tests pass. Static export checks cover 57 local route/asset targets with no missing targets.

@@ -1,27 +1,20 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { Mail, ShieldCheck, Files, MessageSquare } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { site } from "@/lib/site";
-export const metadata: Metadata = {
-  title: "Discuss a project",
-  description:
-    "Discuss a business application, reporting, automation or another technical project with Moryn Network. Direct and white-label outsourcing enquiries welcome.",
-};
+export const metadata: Metadata = pageMetadata("Request a scoping conversation", "Scope a business application, reporting or automation project with Moryn Network Private Limited. Fees and delivery schedules depend on your requirements.", "/contact/");
 export default function Contact() {
   return (
     <section className="container contact-layout">
       <div className="contact-intro">
         <p className="eyebrow">LET’S TALK ABOUT THE WORK</p>
-        <h1>
-          Good projects
-          <br />
-          start here.
-        </h1>
+        <h1>Let’s scope the work your team needs to deliver</h1>
         <p>
           Tell us what you need to deliver. We’ll discuss the outcome, the
-          practical requirements and how we could work together. Consultancies,
-          agencies and other businesses are welcome to enquire.
+          practical requirements and how we could work together.
         </p>
+        <p className="contact-entity">{site.legalName}</p>
         <a className="contact-email" href={`mailto:${site.email}`}>
           <Mail size={19} />
           {site.email}
@@ -36,6 +29,11 @@ export default function Contact() {
             Book a conversation
           </a>
         )}
+        <div className="contact-commercial">
+          <h2>Every proposal follows the requirements</h2>
+          <p>Fees, delivery dates and payment milestones are quoted after reviewing the project. Start with a non-confidential brief; we can arrange a scoping conversation from there.</p>
+          <a className="text-link" href="/resources/delivery-brief.pdf" download>Use the fillable delivery brief (PDF)</a>
+        </div>
         <div className="contact-next">
           <h2>What happens next</h2>
           <div>

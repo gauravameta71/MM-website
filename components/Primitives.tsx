@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Check, Plus } from "lucide-react";
-import { faqs } from "@/lib/site";
+import { faqs, site } from "@/lib/site";
 export function PageHero({
   label,
   title,
@@ -22,20 +22,24 @@ export function PageHero({
   );
 }
 export function CTA({
-  title = "Your next project starts with a conversation.",
-  description = "Tell us what you need to build, improve or connect. We’ll discuss the scope and the right way forward.",
+  title = "Get a delivery plan for the work you need to move forward",
+  description = "Share the requirement, existing tools and intended outcome. We’ll clarify the scope before proposing fees and a delivery schedule.",
+  label = "Request a scoping call",
+  href = site.calendarUrl || "/contact/?reason=scoping-call",
 }: {
   title?: string;
   description?: string;
+  label?: string;
+  href?: string;
 }) {
   return (
     <section className="cta-section">
       <div className="container">
-        <p className="eyebrow">LET’S BUILD WHAT’S NEXT</p>
+        <p className="eyebrow">PLAN THE IMPLEMENTATION</p>
         <h2>{title}</h2>
         <p>{description}</p>
-        <Link href="/contact/" className="button">
-          Discuss a project
+        <Link href={href} className="button">
+          {label}
         </Link>
         <a className="quiet-link" href="mailto:hello@morynnetwork.com">
           Or email us directly
@@ -61,11 +65,7 @@ export function FAQ() {
     <section className="section container faq-section">
       <div>
         <p className="eyebrow">A FEW PRACTICAL DETAILS</p>
-        <h2>
-          Before we
-          <br />
-          get started.
-        </h2>
+        <h2>How the partnership works</h2>
         <p>Clear expectations make better projects.</p>
         <Link className="text-link" href="/contact/">
           Ask us something else

@@ -1,6 +1,7 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
-export const metadata: Metadata = { title: "Accessibility" };
+export const metadata: Metadata = pageMetadata("Accessibility", "Accessibility features, keyboard navigation and ways to report a barrier on the Moryn Network website.", "/accessibility/");
 export default function Accessibility() {
   return (
     <LegalPage

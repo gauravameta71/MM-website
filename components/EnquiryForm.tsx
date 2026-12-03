@@ -62,6 +62,7 @@ export function EnquiryForm() {
           ...values,
           service: serviceName,
           _subject: "Moryn Network — Project enquiry",
+          _gotcha: String(data.get("_gotcha") || ""),
         }),
       });
       if (!response.ok)
@@ -98,8 +99,8 @@ export function EnquiryForm() {
     );
   return (
     <form className="enquiry-form" onSubmit={submit}>
-      <h2>Tell us about your project.</h2>
-      <p>A few details will help us prepare for the conversation.</p>
+      <h2>Share your delivery brief</h2>
+      <p>Start with the outcome, the systems in place and any important dates.</p>
       <div className="field-grid">
         <label>
           Your name
@@ -191,6 +192,8 @@ export function EnquiryForm() {
           placeholder="What are you building or improving? Include the outcome, existing tools and any important dates."
         />
       </label>
+      <details className="enquiry-optional-details">
+        <summary>Indicative budget <span>Optional</span></summary>
       <label>
         Indicative budget <span className="optional">(optional)</span>
         <span className="select-wrap">
@@ -205,6 +208,7 @@ export function EnquiryForm() {
           <ChevronDown size={15} />
         </span>
       </label>
+      </details>
       <label className="checkbox-label">
         <input
           type="checkbox"
@@ -235,7 +239,7 @@ export function EnquiryForm() {
       </button>
       <p className="form-note">
         Please leave confidential client data out of this first message.
-        Enquiries are processed through Formspree. See our{" "}
+        See how we handle your information in our{" "}
         <a href="/privacy/">privacy notice</a>.
       </p>
       {state === "error" && (

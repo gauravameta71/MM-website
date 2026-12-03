@@ -1,12 +1,15 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
-export const metadata: Metadata = { title: "Privacy notice" };
+import { site } from "@/lib/site";
+export const metadata: Metadata = pageMetadata("Privacy notice", "How Moryn Network Private Limited handles project enquiries, website analytics and information shared through this site.", "/privacy/");
 export default function Privacy() {
   return (
     <LegalPage
       title="Privacy notice."
       description="How information shared through this website is handled."
     >
+      <p>{site.legalName} operates this website and uses the information described below to respond to enquiries and maintain the service.</p>
       <h2>Project enquiries</h2>
       <p>
         The enquiry form asks for your name, email address, company, project
@@ -16,7 +19,7 @@ export default function Privacy() {
       </p>
       <h2>Form processing</h2>
       <p>
-        Enquiries submitted through the form are processed by Formspree. Its
+        The enquiry form is submitted through an address on morynnetwork.com and forwarded to Formspree for processing. Its
         service may process technical information needed to operate and protect
         the form. You can instead email{" "}
         <a href="mailto:hello@morynnetwork.com">hello@morynnetwork.com</a>{" "}
@@ -25,9 +28,10 @@ export default function Privacy() {
       </p>
       <h2>Website operation</h2>
       <p>
-        This version of the site does not add advertising trackers or an
-        analytics script. Hosting infrastructure can process ordinary request
-        logs for delivery and security. Interactive demonstrations run in your
+        We use Vercel Web Analytics to understand aggregate website use. It does not use analytics cookies. Page-view data can include the page path, referring site, device and browser information, and approximate country. We remove URL query parameters and fragments before sending page views and do not send enquiry contents as analytics events. See <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel’s analytics privacy information</a>.
+      </p>
+      <p>
+        Hosting infrastructure can process ordinary request logs for delivery and security. Interactive demonstrations run in your
         browser using sample data; they do not upload client information.
       </p>
       <h2>Project information</h2>

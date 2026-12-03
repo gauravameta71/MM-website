@@ -59,6 +59,32 @@
       "source": "/mec",
       "destination": "/service-update",
       "permanent": true
+    },
+    {
+      "source": "/resources/project-brief.txt",
+      "destination": "/resources/delivery-brief.pdf",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/enquiry",
+      "destination": "https://formspree.io/f/mzzgvvke"
+    },
+    {
+      "source": "/api/enquiry/",
+      "destination": "https://formspree.io/f/mzzgvvke"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/enquiry/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ]
 }

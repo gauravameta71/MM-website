@@ -1,36 +1,30 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { PageHero, CTA } from "@/components/Primitives";
-export const metadata: Metadata = {
-  title: "About Moryn",
-  description:
-    "Moryn Network is a technical outsourcing partner for project-based consultancies, with direct and white-label delivery. Our network began in 2023.",
-};
+import { site } from "@/lib/site";
+export const metadata: Metadata = pageMetadata("About Moryn", "Moryn Network Private Limited is a technical delivery partner for project-based consultancies, with direct and white-label engagements.", "/about/");
 export default function About() {
   return (
     <>
       <PageHero
         label="MORYN NETWORK"
-        title="The team behind your next delivery."
-        description="A technical outsourcing partner for project-based consultancies, with delivery shaped around your operations and your client commitments."
+        title="Technical delivery built around your consultancy’s commitments"
+        description="Moryn Network Private Limited builds business applications, reporting and automation for project-based consultancies. We support your internal operations and the implementations you deliver for clients."
       />
       <section className="container editorial-grid">
-        <h2>
-          Built around
-          <br />
-          the work.
-        </h2>
+        <h2>Your team defines the business outcome</h2>
         <div>
           <p>
-            Moryn Network began in 2023, bringing people and delivery together
-            through outsourcing. Today, our technical offering connects business
-            applications, reporting and automation around clearly defined
-            business requirements.
+            A consultancy can define a better process without having the
+            engineering capacity to implement it. Moryn provides that technical
+            execution, connecting applications, data and workflows around an
+            agreed business requirement.
           </p>
           <p>
             Our primary focus is project-based consultancies across sectors.
             We support their own operations and the work they deliver for clients.
-            Agencies and other businesses can also bring us a defined technical
-            requirement. Each engagement starts with a review of scope and fit.
+            Each engagement starts with a review of the existing systems,
+            users, dependencies and acceptance criteria.
           </p>
           <p>
             We assess a problem in the context of the tools already in place.
@@ -39,22 +33,15 @@ export default function About() {
           </p>
         </div>
       </section>
-      <section className="container network-history">
-        <p className="eyebrow">MORYN NETWORK · 2023–2026</p>
-        <div>
-          <strong>200+</strong>
-          <h2>
-            Projects completed
-            <br />
-            across our network.
-          </h2>
-        </div>
-        <p>
-          Our project history spans Moryn Network’s delivery work since 2023.
-          Today, we bring that delivery focus to software, data and automation.
-        </p>
+      <section className="container company-record">
+        <p className="eyebrow">COMPANY INFORMATION</p>
+        <dl>
+          <div><dt>Registered company</dt><dd>{site.legalName}</dd></div>
+          <div><dt>Role</dt><dd>Technical delivery partner</dd></div>
+          <div><dt>Business enquiries</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        </dl>
       </section>
-      <CTA />
+      <CTA title="See how we would approach your implementation" label="Share your requirements" />
     </>
   );
 }

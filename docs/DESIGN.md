@@ -8,9 +8,9 @@ The homepage follows Calvrenis's editorial hero and company ledger, alternating 
 
 `app/calvrenis.css` transfers the relevant Calvrenis source styles, scoped to `.calvrenis-design` so they cannot alter the retained header. `app/moryn-adaptations.css` adapts the Moryn workspaces, forms and inner pages to those surfaces. The homepage uses the same Framer Motion/Lenis libraries as Calvrenis, respects reduced motion, and retains accessible controls. Inner pages share the same typography, backgrounds, hairline rules and footer. Existing routes and the enquiry integration are preserved.
 
-The owner requested 200+ projects completed for 2023–2026. This is published as overall Moryn Network history. AMP8 remains an open prospect relationship without a closed engagement and is never presented as a paid client success. No customer endorsement logos or invented certifications are included. Selected technology logos are genuine Simple Icons assets; see TECHNOLOGY_ASSETS.md.
+The enterprise feedback removes volume/history proof from the public pages until suitable evidence is available. The registered company name, confirmed by the owner, is Moryn Network Private Limited. AMP8 remains an open prospect relationship without a closed engagement and is never presented as a paid client success. No customer endorsement logos or invented certifications are included. Selected technology logos are genuine Simple Icons assets; see TECHNOLOGY_ASSETS.md.
 
-The founding-leadership section is removed. All public contact links use hello@morynnetwork.com. The existing Formspree endpoint is retained, but its receiving-account configuration is not independently verified.
+The founding-leadership section is removed. All public contact links use hello@morynnetwork.com. The existing Formspree processing account is retained behind a same-domain Vercel relay and disclosed in the privacy notice. Its receiving inbox still requires owner confirmation.
 
 The owner explicitly requested copying their Calvrenis design into Moryn. Its layouts and motion are reused with Moryn content; Calvrenis branding, CFO positioning, finance-specific promises, team-size assertions and pricing are not imported.
 

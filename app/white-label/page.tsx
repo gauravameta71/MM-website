@@ -1,19 +1,17 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, CTA, Checklist, FAQ } from "@/components/Primitives";
-export const metadata: Metadata = {
-  title: "White-label technical delivery",
-  description:
-    "Technical outsourcing for your consultancy’s client projects. Business applications, reporting and automation under your brand, with clear confidentiality and handover.",
-};
+export const metadata: Metadata = pageMetadata("White-label technical delivery", "Technical delivery for your consultancy’s client projects. Business applications, reporting and automation under your brand, with clear confidentiality and handover.", "/white-label/");
 export default function WhiteLabel() {
   return (
     <>
       <PageHero
         label="WHITE-LABEL DELIVERY"
-        title="Your delivery team. Behind the scenes."
+        title="Deliver technical projects through an implementation partner under your brand"
         description="Keep the relationship you’ve built. Add the technical execution your next project needs, with branding and communication defined together."
       />
+      <div className="container white-label-signature">Your expertise. Our execution. Your brand.</div>
       <section className="container partner-flow">
         <div>
           <span>YOUR COMPANY</span>
@@ -71,8 +69,13 @@ export default function WhiteLabel() {
           delivery. Every commitment has an explicit scope.
         </p>
       </section>
+      <section className="container scope-note">
+        <h2>Review the working arrangements before sharing client information</h2>
+        <p>Our partner delivery standard outlines the scope, access, branding, review and handover decisions to establish together. Engagement-specific legal terms are agreed separately.</p>
+        <a className="text-link" href="/resources/partner-delivery-standard.pdf" download>Read the partner delivery standard (PDF)</a>
+      </section>
       <FAQ />
-      <CTA title="The next project can carry your name." />
+      <CTA title="Plan the implementation behind your next client engagement" label="Explore a white-label engagement" href="/contact/?engagement=white-label" />
     </>
   );
 }

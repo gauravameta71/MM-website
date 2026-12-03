@@ -1,12 +1,15 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
-export const metadata: Metadata = { title: "Website terms" };
+import { site } from "@/lib/site";
+export const metadata: Metadata = pageMetadata("Website terms", "Website and engagement information for Moryn Network Private Limited, including scope, ownership, payments and demonstrations.", "/terms/");
 export default function Terms() {
   return (
     <LegalPage
       title="Website terms."
       description="The role of this website and the agreements behind our work."
     >
+      <p>This website is operated by {site.legalName}. Project services are governed by the agreement for the specific engagement.</p>
       <h2>Information and demonstrations</h2>
       <p>
         This site introduces Moryn Network’s technical services. Examples and

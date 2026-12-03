@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { services } from "@/lib/site";
 import { PageHero, CTA, Checklist } from "@/components/Primitives";
+import { pageMetadata } from "@/lib/metadata";
+import { site } from "@/lib/site";
+import { StructuredData } from "@/components/StructuredData";
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
@@ -13,7 +16,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const s = services.find((s) => s.slug === slug);
-  return { title: s?.name, description: s?.description };
+  if (!s) return {};
+  return pageMetadata(s.name, s.description, `/services/${s.slug}/`);
 }
 export default async function Service({
   params,
@@ -25,13 +29,14 @@ export default async function Service({
   if (!s) notFound();
   return (
     <>
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "Service", "@id": `${site.domain}/services/${s.slug}/#service`, name: s.name, description: s.description, serviceType: s.name, url: `${site.domain}/services/${s.slug}/`, provider: { "@id": `${site.domain}/#organization` }, audience: { "@type": "BusinessAudience", audienceType: "Project-based consultancies" } }} />
       <PageHero
         label={s.name.toUpperCase()}
         title={s.title}
         description={s.description}
       >
         <Link className="button" href={`/contact/?service=${s.slug}`}>
-          Discuss this capability
+          {s.scopeLabel}
         </Link>
       </PageHero>
       <section className="container service-overview">
@@ -44,12 +49,12 @@ export default async function Service({
       <section className="container requirement-grid">
         <article>
           <p className="eyebrow">BEFORE WE BUILD</p>
-          <h2>What we define together.</h2>
+          <h2>Requirements we establish before implementation</h2>
           <Checklist items={s.inputs} />
         </article>
         <article>
           <p className="eyebrow">AT HANDOVER</p>
-          <h2>What you receive.</h2>
+          <h2>Deliverables prepared for your team</h2>
           <Checklist items={s.outputs} />
         </article>
       </section>
@@ -65,10 +70,10 @@ export default async function Service({
         </Link>
       </section>
       <section className="container scope-note">
-        <h2>Clear boundaries.</h2>
+        <h2>What the project agreement needs to cover</h2>
         <p>{s.boundaries}</p>
       </section>
-      <CTA />
+      <CTA title={`Plan your ${s.short.toLowerCase()} implementation with us`} label={s.scopeLabel} href={`/contact/?service=${s.slug}`} />
     </>
   );
 }

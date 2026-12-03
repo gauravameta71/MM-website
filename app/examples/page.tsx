@@ -1,31 +1,26 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { PageHero, CTA } from "@/components/Primitives";
-import { DeliveryStage } from "@/components/DeliveryStage";
-export const metadata: Metadata = {
-  title: "Explore the work",
-  description:
-    "Interactive software, reporting and automation demonstrations using illustrative sample data.",
-};
+import { ReferenceExplorer } from "@/components/ReferenceExplorer";
+export const metadata: Metadata = pageMetadata("Reference architectures", "Consultancy reference architectures for operations portals, reporting pipelines and controlled integrations, with interactive examples and delivery scope PDFs.", "/examples/");
 export default function Examples() {
   return (
     <>
       <PageHero
-        label="EXPLORE THE WORK"
-        title="Make the possibilities tangible."
-        description="Try an illustrative reporting view, partner portal and validation workflow. Explore the interaction using fictional sample data."
+        label="REFERENCE ARCHITECTURES"
+        title="Inspect the engineering behind a useful deliverable"
+        description="Explore three consultancy implementation patterns, from the working interface to data flow, failure handling and handover. These reference designs use fictional data and are not client case studies."
       />
-      <section className="container examples-stage">
-        <DeliveryStage />
-      </section>
+      <ReferenceExplorer />
       <section className="container info-band">
-        <h2>Useful work starts with real context.</h2>
+        <h2>Your requirements determine the final architecture</h2>
         <p>
           These interfaces demonstrate possible behaviours. Your sources,
           business rules, operating environment and acceptance criteria
           determine the actual implementation.
         </p>
       </section>
-      <CTA />
+      <CTA title="Bring a workflow we can map into a delivery scope" label="Review a technical requirement" />
     </>
   );
 }

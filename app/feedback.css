@@ -1,0 +1,90 @@
+/* Readability and alignment refinements from the enterprise review. */
+.site-header .mega-menu {
+  background: #111318;
+  border: 1px solid #303641;
+  box-shadow: 0 24px 64px #0009;
+  z-index: 70;
+  isolation: isolate;
+}
+.site-header .mega-intro { background: #171a20; border-color: #303641; }
+.site-header .mega-items > a:hover { background: #20242b; }
+.site-header .mega-intro > a { color: #e9edf1; }
+.cta-label-short { display: none; }
+.calvrenis-design .page-hero > .eyebrow { max-width: none; }
+.calvrenis-design .hero-institutional h1 { color: #fff; font-size: clamp(44px,4.8vw,70px); max-width: 870px; }
+.calvrenis-design .hero-institutional h1 span { color: #fff; }
+.calvrenis-design .hero-institutional .hero-actions { gap: 12px; }
+.calvrenis-design .capability-preface h2 { max-width: 660px; }
+.calvrenis-design .section-intro h2 { max-width: 850px; }
+.calvrenis-design .questions-layout h2 { max-width: 350px; }
+.calvrenis-design .cta-section { text-align: center; }
+.calvrenis-design .cta-section h2 { max-width: 40rem; margin: 20px auto; text-align: center; }
+.calvrenis-design .cta-section p { margin-inline: auto; }
+.calvrenis-design .legal-content h2 { margin: 2.5rem 0 1rem; }
+.calvrenis-design .legal-content h2:first-child { margin-top: 0; }
+.calvrenis-design .legal-content p + p { margin-top: 1rem; }
+.calvrenis-design .company-record { border-block: 1px solid var(--border); padding-block: 35px; margin-bottom: 70px; }
+.calvrenis-design .company-record dl { margin: 22px 0 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 30px; }
+.calvrenis-design .company-record dt { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+.calvrenis-design .company-record dd { margin: 0; font-size: 16px; }
+.calvrenis-design .contact-entity { font-size: 14px; line-height: 1.7; margin: 25px 0; color: #c3cbd6; }
+.calvrenis-design .contact-commercial { margin-top: 30px; padding: 22px 0; border-block: 1px solid var(--border); }
+.calvrenis-design .contact-commercial h2 { font-size: 21px; margin-bottom: 12px; }
+.calvrenis-design .contact-commercial p { font-size: 15px; line-height: 1.8; }
+.calvrenis-design .enquiry-optional-details { margin-block: 20px; border-block: 1px solid var(--border); padding: 16px 0; }
+.calvrenis-design .enquiry-optional-details summary { cursor: pointer; font-size: 14px; color: var(--mist); }
+.calvrenis-design .enquiry-optional-details summary span { font-size: 12px; color: var(--muted); margin-left: 12px; }
+.calvrenis-design .enquiry-optional-details[open] summary { margin-bottom: 20px; }
+.calvrenis-design .enquiry-optional-details label { display: block; }
+.calvrenis-design .site-footer-base { flex-wrap: wrap; }
+.calvrenis-design .site-footer-base > span:nth-child(2) { max-width: 370px; }
+.calvrenis-design .enquiry-intro h2 { max-width: 500px; }
+.calvrenis-design .white-label-signature { font-size: 14px; color: var(--muted); padding-block: 20px; }
+.calvrenis-design .reference-explorer { padding-block: 20px 70px; }
+.calvrenis-design .reference-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-block: 1px solid var(--border); }
+.calvrenis-design .reference-tabs button { text-align: left; padding: 22px 18px; font-size: 15px; color: var(--muted); border-bottom: 2px solid transparent; }
+.calvrenis-design .reference-tabs button[aria-selected=true] { color: var(--mist); border-bottom-color: var(--lime); background: #191c22; }
+.calvrenis-design .reference-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 35px; padding-top: 45px; }
+.calvrenis-design .reference-intro h2 { font-size: clamp(29px,3.2vw,42px); margin-top: 18px; }
+.calvrenis-design .reference-intro p:last-child { font-size: 16px; margin-top: 18px; }
+.calvrenis-design .reference-intro .button { flex-shrink: 0; }
+.calvrenis-design .reference-use-case { margin-top: 26px; font-size: 16px; line-height: 1.85; max-width: 850px; }
+.calvrenis-design .reference-stack { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 26px 0 32px; font: 12px/1.7 var(--mono); color: #c3cbd6; }
+.calvrenis-design .reference-stack span { border-bottom: 1px solid #454c58; padding-bottom: 7px; }
+.calvrenis-design .reference-detail-control { display: flex; align-items: center; gap: 25px; justify-content: space-between; padding-block: 24px; border-bottom: 1px solid var(--border); }
+.calvrenis-design .reference-detail-control > span { max-width: 480px; font-size: 13px; color: var(--muted); }
+.calvrenis-design .reference-flow { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; border: 1px solid var(--border); margin: 35px 0; }
+.calvrenis-design .reference-flow article { padding: 24px; border-right: 1px solid var(--border); }
+.calvrenis-design .reference-flow article:last-child { border: 0; }
+.calvrenis-design .reference-flow .mono { color: #a1a8b2; font-size: 12px; }
+.calvrenis-design .reference-flow h3 { font-size: 23px; margin: 19px 0 15px; }
+.calvrenis-design .reference-flow p { font-size: 14px; line-height: 1.8; }
+.calvrenis-design .reference-model { border-block: 1px solid var(--border); padding-block: 25px; }
+.calvrenis-design .reference-model h3 { font-size: 17px; margin-bottom: 16px; }
+.calvrenis-design .reference-model code { font-size: 13px; display: block; overflow-wrap: anywhere; color: #c3cbd6; }
+.calvrenis-design .reference-spec-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 35px; padding-top: 35px; }
+.calvrenis-design .reference-spec-grid h3 { font-size: 21px; margin-bottom: 20px; }
+.calvrenis-design .reference-spec-grid li { font-size: 14px; line-height: 1.8; color: #a1a8b2; border-top: 1px solid var(--border); padding-block: 12px; }
+.calvrenis-design .reference-sequence { padding: 32px 0 0; margin-top: 20px; border-top: 1px solid var(--border); }
+.calvrenis-design .reference-sequence h3 { font-size: 23px; }
+.calvrenis-design .reference-sequence p { font-size: 15px; line-height: 1.85; margin-top: 18px; max-width: 850px; }
+.calvrenis-design .reference-sequence .text-link { display: inline-block; margin-top: 22px; }
+@media (max-width: 800px) {
+  .calvrenis-design .company-record dl { grid-template-columns: 1fr; gap: 25px; }
+  .calvrenis-design .reference-intro, .calvrenis-design .reference-detail-control { align-items: flex-start; flex-direction: column; }
+  .calvrenis-design .reference-flow { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .calvrenis-design .reference-flow article:nth-child(2) { border-right: 0; }
+  .calvrenis-design .reference-flow article:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+  .calvrenis-design .reference-spec-grid { grid-template-columns: 1fr; gap: 30px; }
+}
+@media (max-width: 600px) {
+  .cta-label-full { display: none; }
+  .cta-label-short { display: inline; }
+  .calvrenis-design .hero-institutional h1 { font-size: clamp(39px,10.6vw,50px); }
+  .calvrenis-design .hero-institutional .hero-actions .button { font-size: 12px; padding-inline: 13px; }
+  .calvrenis-design .capability-preface h2 { font-size: 34px; }
+  .calvrenis-design .section-intro h2, .calvrenis-design .enquiry-intro h2 { font-size: 34px; }
+  .calvrenis-design .company-record { margin-bottom: 45px; }
+  .calvrenis-design .reference-tabs button { font-size: 12px; padding: 17px 10px; }
+  .calvrenis-design .reference-flow article { padding: 19px 16px; }
+}

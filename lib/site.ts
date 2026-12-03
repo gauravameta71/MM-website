@@ -1,13 +1,11 @@
 export const site = {
   name: "Moryn Network",
+  legalName: "Moryn Network Private Limited",
   email: "hello@morynnetwork.com",
   domain: "https://morynnetwork.com",
-  contactEndpoint:
-    process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ||
-    "https://formspree.io/f/mzzgvvke",
+  contactEndpoint: "/api/enquiry",
   calendarUrl: process.env.NEXT_PUBLIC_CALENDAR_URL || "",
   phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "",
-  since: "2023",
   payments: ["Bank transfer", "Wise", "PayPal"],
 };
 
@@ -16,7 +14,8 @@ export const services = [
     slug: "software-development",
     name: "Business Applications & Portals",
     short: "Software",
-    title: "Purpose-built for the way you work.",
+    title: "Business applications that keep project work in one place",
+    scopeLabel: "Scope a portal build",
     description:
       "Business applications, client portals and internal tools built around the way your projects run.",
     items: [
@@ -46,7 +45,8 @@ export const services = [
     slug: "data-reporting",
     name: "Data & Reporting",
     short: "Data",
-    title: "Information you can actually work with.",
+    title: "Reporting your team can trace back to the source",
+    scopeLabel: "Scope a reporting build",
     description:
       "Connected Excel systems and Power BI reporting, with clear definitions and a repeatable update process.",
     items: [
@@ -68,7 +68,7 @@ export const services = [
       "Refresh instructions, reconciliation and handover",
     ],
     boundaries:
-      "We do not infer missing financial facts. Your business owner confirms definitions and source corrections. Licences, automated extraction and historical reconstruction require explicit scope.",
+      "Your business owner confirms metric definitions and source corrections. Licences, automated extraction and historical reconstruction require explicit scope.",
     example:
       "A contract reporting workspace that brings values, changes and action owners together without duplicating totals.",
   },
@@ -76,7 +76,8 @@ export const services = [
     slug: "automation-integration",
     name: "Automation & Integration",
     short: "Automation",
-    title: "Make the routine work move itself.",
+    title: "Connected workflows that reduce repetitive handling",
+    scopeLabel: "Scope an automation build",
     description:
       "Connect existing tools, automate repeatable steps and add AI where it serves a defined workflow.",
     items: [
@@ -123,7 +124,7 @@ export const faqs = [
   },
   {
     q: "How do you price projects?",
-    a: "We agree a fixed fee for a defined scope and delivery plan. Payment milestones, client inputs, review rounds and the handling of changes are set out in the quotation.",
+    a: "Fees and timelines depend on your requirements, source systems, access and acceptance criteria. After reviewing the brief, we propose a defined scope, delivery plan and quotation. Payment milestones and the handling of changes are agreed before work begins.",
   },
   {
     q: "Who owns the finished work?",

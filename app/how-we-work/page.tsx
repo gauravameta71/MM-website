@@ -1,10 +1,7 @@
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { PageHero, CTA, Checklist } from "@/components/Primitives";
-export const metadata: Metadata = {
-  title: "How we work",
-  description:
-    "A clear technical delivery process from brief and scope through implementation, acceptance and handover.",
-};
+export const metadata: Metadata = pageMetadata("How we work", "A clear technical delivery process from brief and scope through implementation, acceptance and handover.", "/how-we-work/");
 const stages = [
   {
     title: "Understand the outcome",
@@ -52,7 +49,7 @@ export default function Process() {
     <>
       <PageHero
         label="HOW WE WORK"
-        title="A clear brief. A considered build. A proper handover."
+        title="A delivery process with clear responsibilities at every stage"
         description="Our process makes responsibilities visible, so decisions happen at the right time and delivery has a shared definition of done."
       />
       <section className="container process-details">
@@ -68,7 +65,7 @@ export default function Process() {
         ))}
       </section>
       <section className="container info-band">
-        <h2>Fixed scope. Agreed deadline.</h2>
+        <h2>Fees and deadlines follow the requirements</h2>
         <p>
           We commit after reviewing the requirements and dependencies. If a
           source, decision or requirement changes, we explain its effect and
@@ -82,11 +79,11 @@ export default function Process() {
           access, review and handover. You don’t need every answer before the
           first conversation.
         </p>
-        <a className="text-link" href="/resources/project-brief.txt" download>
-          Download the project brief template
+        <a className="text-link" href="/resources/delivery-brief.pdf" download>
+          Scope a delivery brief (fillable PDF)
         </a>
       </section>
-      <CTA />
+      <CTA title="Start by describing the result your team needs" label="Request a scope review" />
     </>
   );
 }
