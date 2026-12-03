@@ -19,8 +19,12 @@ export function EnquiryForm() {
     nda: false,
   });
   useEffect(() => {
-    const value = new URLSearchParams(window.location.search).get("service");
+    const params = new URLSearchParams(window.location.search);
+    const value = params.get("service");
     if (value && services.some((s) => s.slug === value)) setService(value);
+    const engagement = params.get("engagement");
+    if (engagement === "white-label") setValues(v => ({ ...v, relationship: "White-label partnership" }));
+    if (engagement === "ongoing") setValues(v => ({ ...v, relationship: "Ongoing delivery" }));
   }, []);
   useEffect(() => {
     if (state === "success") document.getElementById("enquiry-result")?.focus();
@@ -167,6 +171,7 @@ export function EnquiryForm() {
             >
               <option>Direct project</option>
               <option>White-label partnership</option>
+              <option>Ongoing delivery</option>
               <option>Existing project support</option>
             </select>
             <ChevronDown size={15} />

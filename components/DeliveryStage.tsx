@@ -126,8 +126,9 @@ export function DeliveryStage({
           id={`stage-panel-${tab}`}
           role={showNavigation ? "tabpanel" : "region"}
           aria-labelledby={
-            showNavigation ? `stage-tab-${tab}` : `solution-${tab}`
+            showNavigation ? `stage-tab-${tab}` : undefined
           }
+          aria-label={showNavigation ? undefined : `${tabs.find(t => t.id === tab)?.label} demonstration`}
           tabIndex={0}
         >
           <div className="workspace-topline">

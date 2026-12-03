@@ -1,0 +1,185 @@
+/* Moryn content and existing workspaces within the Calvrenis visual system. */
+.calvrenis-design {
+  --obsidian: #111318;
+  --graphite: #20242b;
+  --slate: #69717d;
+  --mist: #e9edf1;
+  --paper: #fff;
+  --lime: #b7f34a;
+  --muted: #a1a8b2;
+  --border: rgba(233,237,241,.12);
+  --ease: cubic-bezier(.16,1,.3,1);
+  --bg: var(--obsidian);
+  --surface: #191c22;
+  --text: var(--mist);
+  --line: var(--border);
+  --accent: var(--lime);
+  --cream: var(--mist);
+  --taupe: var(--muted);
+  background: var(--obsidian);
+  color: var(--mist);
+  color-scheme: dark;
+}
+.calvrenis-design .hero { padding: 0; background: none; }
+.calvrenis-design .hero h1 { color: var(--mist); }
+.calvrenis-design .hero-narrative { min-width: 0; }
+.calvrenis-design .hero-eyebrow { font-family: var(--font-geist-sans),sans-serif; }
+.calvrenis-design .hero-institutional h1 { margin: 0; }
+.calvrenis-design .hero-institutional .hero-narrative > p { margin: 25px 0 0; }
+.calvrenis-design .hero-mandate .mono { color: var(--muted); }
+.calvrenis-design .firm-ledger dl > div { align-items: baseline; }
+.calvrenis-design .firm-ledger dt { flex-shrink: 0; }
+.calvrenis-design .firm-ledger dd { overflow-wrap: anywhere; }
+.calvrenis-design .button { background: transparent; color: inherit; }
+.calvrenis-design .button-light, .calvrenis-design .button:not(.button-secondary):not(.button-ghost):not(.button-outline):not(.button-dark) { background: var(--mist); color: var(--obsidian); border-color: var(--mist); }
+.calvrenis-design .button-light:hover { background: var(--paper); }
+.calvrenis-design .button-dark { background: var(--obsidian); color: var(--paper); border-color: var(--obsidian); }
+.calvrenis-design .button-secondary { border-color: #4a515c; }
+.calvrenis-design .light-section { color-scheme: light; }
+.calvrenis-design .light-section p { color: var(--slate); }
+.calvrenis-design .light-section .eyebrow, .calvrenis-design .light-section h2 > span { color: var(--slate); }
+.calvrenis-design .light-section .text-link:hover { color: var(--obsidian); }
+.calvrenis-design .firm-section-top { border-color: #d5dae1; }
+.calvrenis-design .firm-operating-line { border-color: #d5dae1; font-size: 12px; }
+.calvrenis-design .capability-index { top: 98px; z-index: 25; }
+.calvrenis-design .capability-index nav { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.calvrenis-design .capability-section.capability-light { background: var(--paper); color: var(--obsidian); padding-top: 66px; padding-bottom: 35px; }
+.calvrenis-design .capability-light .capability-heading h2 > span, .calvrenis-design .capability-light .capability-heading .eyebrow, .calvrenis-design .capability-light .capability-heading p, .calvrenis-design .capability-light .section-number, .calvrenis-design .capability-light .section-number span, .calvrenis-design .capability-light .capability-bottom { color: var(--slate); }
+.calvrenis-design .capability-bottom a { text-decoration: underline; text-underline-offset: 4px; }
+.calvrenis-design .model-kicker { font: 10px/1.6 var(--mono); color: var(--slate); letter-spacing: .035em; text-align: right; max-width: 190px; }
+.calvrenis-design .engagement-price { font-size: clamp(16px,1.6vw,21px); letter-spacing: -.04em; }
+.calvrenis-design .engagement-label { align-items: start; gap: 15px; }
+.calvrenis-design .enquiry-contact-link { display: block; margin-top: 18px; width: fit-content; }
+.calvrenis-design .enquiry-form { padding: 28px; border: 1px solid var(--border); border-radius: 8px; background: #191c22; }
+.calvrenis-design .enquiry-form h2 { font-size: 26px; }
+.calvrenis-design .enquiry-form > p { font-size: 14px; }
+.calvrenis-design .enquiry-form label { font-size: 14px; color: #cbd1da; }
+.calvrenis-design .enquiry-form input:not([type=checkbox]), .calvrenis-design .enquiry-form textarea, .calvrenis-design .enquiry-form select { background: #111318; border: 1px solid #454c58; color: var(--mist); border-radius: 4px; font-size: 16px; }
+.calvrenis-design .enquiry-form .select-wrap { display: flex; width: 100%; }
+.calvrenis-design .enquiry-form select { width: 100%; }
+.calvrenis-design .enquiry-form input::placeholder, .calvrenis-design .enquiry-form textarea::placeholder { color: #87919e; }
+.calvrenis-design .enquiry-form .optional { color: var(--muted); }
+.calvrenis-design .enquiry-form .form-note, .calvrenis-design .email-alternative { font-size: 12px; color: var(--muted); }
+.calvrenis-design .enquiry-success { background: var(--graphite); border-color: #69717d; }
+.calvrenis-design .form-error { background: #412a2b; border: 1px solid #98696c; color: #f4d6d8; }
+.calvrenis-design .form-error p { color: inherit; }
+.calvrenis-design .site-footer-profile .brand { display: inline-block; }
+.calvrenis-design .site-footer-profile .wordmark-name { font-size: 30px; }
+.calvrenis-design .site-footer-profile .brand-sub { color: var(--mist); font-size: 27px; }
+
+/* Keep Moryn's real, interactive demonstration behaviour in Calvrenis surfaces. */
+.calvrenis-design .delivery-stage { background: #15181e; border: 1px solid #383d45; border-radius: 10px; color: var(--mist); box-shadow: 0 20px 80px #0000001f; }
+.calvrenis-design .workspace-frame { background: #15181e; }
+.calvrenis-design .workspace-main { background: #15181e; }
+.calvrenis-design .workspace-sidebar, .calvrenis-design .workspace-topline, .calvrenis-design .stage-caption, .calvrenis-design .stage-tab-bar { background: #191c22; border-color: var(--border); }
+.calvrenis-design .workspace-sidebar { border-right-color: var(--border); }
+.calvrenis-design .workspace-initial, .calvrenis-design .project-square, .calvrenis-design .request-icon { background: #30353e; color: #d2d9e3; border-color: #454b55; }
+.calvrenis-design .workspace-brand, .calvrenis-design .workspace-topline, .calvrenis-design .stage-caption { color: #a1a8b2; }
+.calvrenis-design .sidebar-item { color: #a1a8b2; }
+.calvrenis-design .sidebar-item.selected { background: #292e37; color: var(--mist); }
+.calvrenis-design .sidebar-label, .calvrenis-design .workspace-bottom { color: #a1a8b2; }
+.calvrenis-design .sample-label, .calvrenis-design .demo-badge { color: #bdc4cd; border-color: #3c424a; background: transparent; }
+.calvrenis-design .stage-tab-bar button { color: #a1a8b2; }
+.calvrenis-design .stage-tab-bar button[aria-selected=true] { color: var(--mist); background: #30353e; }
+.calvrenis-design .metric-row, .calvrenis-design .metric-row > div, .calvrenis-design .demo-chart, .calvrenis-design .demo-table td, .calvrenis-design .demo-table th, .calvrenis-design .workspace-bottom { border-color: var(--border); }
+.calvrenis-design .metric-row strong { color: var(--mist); }
+.calvrenis-design .metric-row > div > span, .calvrenis-design .metric-row small, .calvrenis-design .metric-row em, .calvrenis-design .demo-table th { color: #a1a8b2; }
+.calvrenis-design .demo-select select { color: var(--mist); background: #20242b; border-color: #454c58; }
+.calvrenis-design .chart-bar { background: #c8cfd7; }
+.calvrenis-design .chart-bar.bar-1 { background: #929da9; }
+.calvrenis-design .chart-bar.bar-2 { background: #69717d; }
+.calvrenis-design .bar-value, .calvrenis-design .bar-label { color: #c3cbd6; }
+.calvrenis-design .demo-heading h3, .calvrenis-design .request-detail h4 { color: var(--mist); }
+.calvrenis-design .demo-heading p, .calvrenis-design .request-detail p { color: #a1a8b2; }
+.calvrenis-design .demo-action { background: #e9edf1; border-color: #e9edf1; color: #111318; }
+.calvrenis-design .demo-action:hover { background: #fff; }
+.calvrenis-design .status-tag { background: #2d3340; border-color: #485363; color: #cbd5e3; }
+.calvrenis-design .status-tag.complete { color: #c7d8bf; background: #283028; border-color: #4f6150; }
+.calvrenis-design .request-list, .calvrenis-design .request-detail { background: #171a20; border-color: #3b424c; }
+.calvrenis-design .request-item { border-color: var(--border); color: var(--mist); }
+.calvrenis-design .request-item.selected { background: #292e37; border-color: #69717d; }
+.calvrenis-design .request-item small, .calvrenis-design .request-item span > span { color: #a1a8b2; }
+.calvrenis-design .detail-progress > div { background: #30353e; }
+.calvrenis-design .detail-progress i { background: #a1a8b2; }
+.calvrenis-design .detail-file, .calvrenis-design .portal-note { border-color: var(--border); color: #c3cbd6; }
+.calvrenis-design .pipeline-node .pipeline-icon { background: #20242b; color: #a1a8b2; border-color: #454c58; }
+.calvrenis-design .pipeline-node.passed .pipeline-icon { border-color: #909ba9; color: #e9edf1; background: #30353e; }
+.calvrenis-design .pipeline-node.failed .pipeline-icon { border-color: #bd7878; background: #402b30; color: #f3cccc; }
+.calvrenis-design .pipeline-node strong { color: var(--mist); }
+.calvrenis-design .pipeline-node small, .calvrenis-design .pipeline-controls label, .calvrenis-design .pipeline-foot span { color: #a1a8b2; }
+.calvrenis-design .pipeline::before { background: #454c58; }
+.calvrenis-design .pipeline-controls, .calvrenis-design .pipeline-foot { border-color: var(--border); }
+.calvrenis-design .pipeline-foot strong { color: #d5dce5; }
+.calvrenis-design .run-result { background: #1c2027; border-color: #454c58; color: #c3cbd6; }
+.calvrenis-design .run-result.success { background: #202a22; border-color: #5b7057; color: #d0e3c8; }
+.calvrenis-design .run-result.error { background: #332429; border-color: #98696c; color: #f4d6d8; }
+.calvrenis-design .automation-mode button { color: #a1a8b2; }
+.calvrenis-design .automation-mode button[aria-pressed=true] { color: var(--mist); border-color: #69717d; background: #30353e; }
+.calvrenis-design .sample-document { background: #e9edf1; color: #111318; }
+.calvrenis-design .document-source-line, .calvrenis-design .document-source-line > span, .calvrenis-design .document-context, .calvrenis-design .document-paper-note { color: #505965; border-color: #b4bdc9; }
+.calvrenis-design .document-source-line > strong { color: #111318; }
+.calvrenis-design .document-source-line.highlighted { background: #d2d9e3; border-color: #69717d; }
+.calvrenis-design .extracted-fields button { border-color: #454c58; }
+.calvrenis-design .extracted-fields button[aria-pressed=true] { background: #292e37; border-color: #909ba9; }
+.calvrenis-design .extracted-fields button > strong { color: var(--mist); }
+.calvrenis-design .extracted-fields button > span, .calvrenis-design .document-review-state, .calvrenis-design .source-hint, .calvrenis-design .extraction-empty > span { color: #a1a8b2; }
+
+/* Carry the same corporate typography, surfaces and rules through every page. */
+.calvrenis-design .page-hero { padding-block: 65px 73px; border-bottom: 1px solid var(--border); }
+.calvrenis-design .page-hero > .eyebrow { padding-bottom: 24px; margin-bottom: 40px; border-bottom: 1px solid var(--border); }
+.calvrenis-design .page-hero h1 { color: var(--mist); font-size: clamp(44px,5.1vw,74px); line-height: 1.08; letter-spacing: -.05em; }
+.calvrenis-design .page-description { font-size: 16px; line-height: 1.85; margin-top: 25px; }
+.calvrenis-design .page-hero .button { margin-top: 28px; }
+.calvrenis-design .section-heading h2 { font-size: clamp(34px,4vw,50px); }
+.calvrenis-design .service-detail-list > article, .calvrenis-design .process-details > article, .calvrenis-design .service-overview, .calvrenis-design .scope-note, .calvrenis-design .editorial-grid, .calvrenis-design .network-history, .calvrenis-design .legal-content, .calvrenis-design .faq-list details { border-color: var(--border); }
+.calvrenis-design .requirement-grid article, .calvrenis-design .partner-flow > div:not(.partner-connector) { background: #191c22; border-color: #454c58; }
+.calvrenis-design .check-list li, .calvrenis-design .legal-content p, .calvrenis-design .legal-content li { color: #c3cbd6; }
+.calvrenis-design .check-list svg, .calvrenis-design .contact-next svg, .calvrenis-design .partner-flow span { color: #a1a8b2; }
+.calvrenis-design .partner-connector { border-color: #69717d; }
+.calvrenis-design .partner-connector i, .calvrenis-design .process-line-mark { background: #a1a8b2; }
+.calvrenis-design .example-callout { border-color: #69717d; }
+.calvrenis-design .info-band { background: #e9edf1; color: #111318; border-color: #cbd2dc; padding: 40px; border-radius: 0; }
+.calvrenis-design .info-band p { color: #505965; }
+.calvrenis-design .cta-section { background: #171a20; border-color: var(--border); }
+.calvrenis-design .contact-email, .calvrenis-design .legal-content a, .calvrenis-design .network-history strong { color: var(--mist); }
+.calvrenis-design .contact-layout { padding-top: 65px; }
+.calvrenis-design .contact-intro h1 { font-size: clamp(44px,5.1vw,74px); }
+.calvrenis-design .contact-intro h1 br { display: initial; }
+.calvrenis-design .contact-intro > .eyebrow { margin-bottom: 24px; }
+.calvrenis-design .network-history h2 { font-size: 34px; }
+.calvrenis-design .requirement-grid h2, .calvrenis-design .scope-note h2, .calvrenis-design .contact-next h2 { font-size: 26px; line-height: 1.25; }
+.calvrenis-design .faq-section h2 { font-size: 43px; }
+.calvrenis-design .service-list-copy h2 { font-size: 36px; }
+.calvrenis-design .solution-choice { background: #171a20; border-color: #454c58; }
+.calvrenis-design .solution-choice.selected { background: #20242b; border-color: #909ba9; }
+.calvrenis-design .solution-choice > i { background: #a1a8b2; }
+@media (max-width: 980px) {
+  .calvrenis-design .capability-index { top: 84px; }
+}
+@media (max-width: 600px) {
+  .calvrenis-design .capability-section.capability-light { padding-top: 44px; padding-bottom: 18px; }
+  .calvrenis-design .hero-institutional .hero-eyebrow { font-size: 10px; }
+  .calvrenis-design .hero-institutional .hero-narrative > p { font-size: 16px; }
+  .calvrenis-design .hero-institutional .hero-actions .button { font-size: 12px; }
+  .calvrenis-design .firm-ledger dl > div { font-size: 11px; }
+  .calvrenis-design .ledger-label { font-size: 10px; }
+  .calvrenis-design .ledger-mandate > span { font-size: 10px; }
+  .calvrenis-design .firm-operating-line { font-size: 12px; }
+  .calvrenis-design .capability-index a { font-size: 11px; white-space: normal; padding: 12px 6px; }
+  .calvrenis-design .capability-index a .mono { font-size: 10px; }
+  .calvrenis-design .capability-heading .eyebrow { font-size: 10px; }
+  .calvrenis-design .capability-heading p { font-size: 14px; }
+  .calvrenis-design .capability-bottom { font-size: 10px; }
+  .calvrenis-design .capability-bottom > span { max-width: 65%; }
+  .calvrenis-design .model-kicker { font-size: 10px; max-width: 200px; }
+  .calvrenis-design .enquiry-form { padding: 23px 18px; }
+  .calvrenis-design .page-hero { padding-block: 38px 45px; }
+  .calvrenis-design .page-hero > .eyebrow { padding-bottom: 20px; margin-bottom: 30px; }
+  .calvrenis-design .info-band { padding: 27px 24px; }
+  .calvrenis-design .contact-layout { padding-top: 38px; }
+  .calvrenis-design .enquiry-intro h2 { font-size: 39px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .calvrenis-design *, .calvrenis-design *::before, .calvrenis-design *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .calvrenis-design .button:hover { transform: none; }
+}

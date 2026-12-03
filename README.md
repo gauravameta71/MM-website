@@ -43,6 +43,8 @@ Vercel CI is enabled at repository level before the setup branch is pushed. Its 
 - `components/DeliveryStage.tsx` and `lib/demo.ts`: browser-local demonstrations using synthetic sample data.
 - `components/EnquiryForm.tsx`: existing Formspree contact endpoint with success, failure and direct-email fallback.
 - `app/globals.css`: design tokens, shared layouts and responsive styles.
+- `app/calvrenis.css`: transferred Calvrenis layouts and visual styles, scoped to the page content and footer.
+- `app/moryn-adaptations.css`: Moryn workspace, enquiry and inner-page adaptations. The existing navigation stays on its original styles.
 - `public/resources/project-brief.txt`: downloadable scoping template.
 
 `NEXT_PUBLIC_CONTACT_ENDPOINT` can override the existing Formspree endpoint at build time. Optional `NEXT_PUBLIC_CALENDAR_URL` and `NEXT_PUBLIC_BUSINESS_PHONE` enable verified contact channels. Never put secrets in NEXT_PUBLIC variables. No credentials are required to build.

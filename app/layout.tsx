@@ -4,6 +4,8 @@ import { GeistMono } from "geist/font/mono";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
+import "./calvrenis.css";
+import "./moryn-adaptations.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://morynnetwork.com"),
   title: {
@@ -36,8 +38,8 @@ export default function RootLayout({
           Skip to content
         </a>
         <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <main id="main" className="calvrenis-design">{children}</main>
+        <div className="calvrenis-design"><Footer /></div>
       </body>
     </html>
   );
