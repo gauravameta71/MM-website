@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Moryn Network
 
-## Getting Started
+Technical delivery website for software development, data and reporting, and automation and integration. Built with Next.js, React, TypeScript and self-hosted Geist fonts.
 
-First, run the development server:
+## Development
 
-```bash
+Use Node.js 22 or later.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Checks and production build
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run typecheck
+npm test
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+The production output is static HTML and assets in `out/`. Serve that directory with a static HTTP server or a static hosting provider. `next start` is not used with a static export.
 
-## Learn More
+## Content and contacts
 
-To learn more about Next.js, take a look at the following resources:
+- `lib/site.ts`: capabilities, public email, payments, optional phone and calendar.
+- `components/DeliveryStage.tsx` and `lib/demo.ts`: browser-local demonstrations using synthetic sample data.
+- `components/EnquiryForm.tsx`: existing Formspree contact endpoint with success, failure and direct-email fallback.
+- `app/globals.css`: design tokens, shared layouts and responsive styles.
+- `public/resources/project-brief.txt`: downloadable scoping template.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`NEXT_PUBLIC_CONTACT_ENDPOINT` can override the existing Formspree endpoint at build time. Optional `NEXT_PUBLIC_CALENDAR_URL` and `NEXT_PUBLIC_BUSINESS_PHONE` enable verified contact channels. Never put secrets in NEXT_PUBLIC variables. No credentials are required to build.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+The form confirms submission only after the endpoint accepts it. Provider delivery to the business inbox must be verified by the owner. QA uses a local mock; no live test enquiry is sent.
 
-## Deploy on Vercel
+## Migration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Academic pages are retired. `vercel.json` defines permanent redirects for the original paths on Vercel. Static transition pages provide a meta-refresh plus an explicit link on other hosts. Academic URLs go to `/service-update/` rather than pretending they were equivalent technical services.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The primary domain in metadata remains https://morynnetwork.com. A separate owner-private review site is configured in `.openai/hosting.json`. Publishing that preview does not change DNS or replace the current business domain.
+
+## Content boundaries
+
+No client logos, invented reviews, performance claims or completed AMP8 case study are included. Demonstrations are labelled as illustrative. The since-2023 reference describes network history. The founding-leadership section is removed. The owner-supplied 200+ project figure is labelled as network-wide history for 2023–2026, not as 200+ technical engagements.
+
+The owner has confirmed bank transfer, Wise and PayPal. Conflicting legacy phone numbers are intentionally not displayed. Confirm a business number, scheduling URL, exact legal entity/registration details and applicable privacy/project terms before replacing the public business site.
