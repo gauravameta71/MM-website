@@ -7,16 +7,16 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://morynnetwork.com"),
   title: {
-    default: "Moryn Network — Technical delivery, under your brand",
+    default: "Moryn Network — Technical outsourcing for consultancies",
     template: "%s | Moryn Network",
   },
   description:
-    "Software development, data reporting and automation for agencies, consultancies and businesses. A technical delivery partner, with white-label delivery available.",
+    "Technical outsourcing for project-based consultancies. Business applications, reporting and automation for your operations or your clients, with direct and white-label delivery.",
   icons: { icon: "/brand-icon.png" },
   openGraph: {
     title: "Moryn Network — Your technical delivery partner",
     description:
-      "Software. Data. Automation. Delivered with clarity, ownership and care.",
+      "Business applications, reporting and automation for project-based consultancies. Direct and white-label technical delivery.",
     type: "website",
     images: ["/social-card.png"],
   },

@@ -1,6 +1,6 @@
 # Moryn Network
 
-Technical delivery website for software development, data and reporting, and automation and integration. Built with Next.js, React, TypeScript and self-hosted Geist fonts.
+Technical outsourcing website for project-based consultancies across sectors. Core capabilities cover business applications and portals, data and reporting, and automation and integration. Agencies and other businesses can also enquire about a defined technical requirement. Built with Next.js, React, TypeScript and self-hosted Geist fonts.
 
 ## Development
 

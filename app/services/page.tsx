@@ -1,25 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Code2, ChartNoAxesCombined, Workflow } from "lucide-react";
 import { PageHero, CTA, Checklist } from "@/components/Primitives";
 import { services } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Our capabilities",
   description:
-    "Software development, data and reporting, and automation and integration. Three connected capabilities for your next technical project.",
+    "Business applications, data reporting and automation. Connected technical delivery for consultancies, with direct and white-label engagements.",
 };
-const icons = [Code2, ChartNoAxesCombined, Workflow];
 export default function Services() {
   return (
     <>
       <PageHero
         label="OUR CAPABILITIES"
         title="The right expertise. A shared outcome."
-        description="Three connected disciplines, shaped around the project you need to deliver. Work with us on one defined requirement or a connected implementation."
+        description="Technical execution for your consultancy’s operations or your client’s project. Work with us on a defined requirement or a connected implementation."
       />
       <section className="container service-detail-list">
         {services.map((s, i) => {
-          const Icon = icons[i];
           return (
             <article key={s.slug}>
               <div className="service-list-copy">
@@ -49,11 +46,11 @@ export default function Services() {
         })}
       </section>
       <section className="container info-band">
-        <h2>Start with the problem.</h2>
+        <h2>A related technical requirement?</h2>
         <p>
-          We assess the existing tools and workflow before choosing the
-          implementation. Configuration, integration or a custom build should
-          each earn their place.
+          Share the outcome and the tools already in place. We assess the
+          expertise and delivery requirements before agreeing a scope.
+          Configuration, integration or a custom build should each earn their place.
         </p>
       </section>
       <CTA />
