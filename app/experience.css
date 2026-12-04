@@ -138,3 +138,48 @@
   .calvrenis-design .delivery-roadmap *, .calvrenis-design .enquiry-visual * { animation: none !important; transition: none !important; }
   .calvrenis-design .enquiry-visual-path path { stroke-dashoffset: 0; }
 }
+
+
+/* General questions have their own lightweight form, separate from project scoping. */
+.quick-enquiry { position: fixed; inset: 0; width: min(560px,calc(100% - 32px)); max-height: calc(100dvh - 40px); margin: auto; padding: 40px; border: 1px solid #484a4c; border-radius: 14px; background: #181b20; color: #eeeae3; box-shadow: 0 30px 100px #0008; font-family: var(--font-geist-sans),sans-serif; text-align: left; overscroll-behavior: contain; }
+.quick-enquiry[open] { animation: quick-enquiry-enter 380ms cubic-bezier(.16,1,.3,1) both; }
+.quick-enquiry::backdrop { background: #080a0dcc; backdrop-filter: blur(8px); }
+.quick-enquiry[open]::backdrop { animation: quick-enquiry-backdrop 260ms ease both; }
+.quick-enquiry-close { position: absolute; right: 16px; top: 16px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid #444850; border-radius: 50%; background: transparent; color: #d6d7d6; cursor: pointer; }
+.quick-enquiry-close:hover { background: #2a2d33; }
+.quick-enquiry-eyebrow { margin: 0 45px 20px 0; font: 10px/1.6 var(--mono); letter-spacing: .12em; color: #b5a18d; }
+.quick-enquiry h2 { margin: 0; max-width: 370px; font-size: clamp(29px,4vw,37px); letter-spacing: -.045em; font-weight: 500; line-height: 1.12; }
+.quick-enquiry-description { margin: 18px 0 28px; font-size: 14px; line-height: 1.75; color: #b2bac5; }
+.quick-enquiry-form label { display: block; min-width: 0; font-size: 13px; color: #cdd2d9; }
+.quick-enquiry-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin-bottom: 20px; }
+.quick-enquiry-form input, .quick-enquiry-form textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; margin-top: 8px; border: 1px solid #49505b; border-radius: 5px; padding: 12px; background: #111318; color: #f0eee9; font: 14px/1.6 var(--font-geist-sans),sans-serif; }
+.quick-enquiry-form textarea { resize: vertical; min-height: 120px; }
+.quick-enquiry-form input::placeholder, .quick-enquiry-form textarea::placeholder { color: #919aa6; opacity: 1; }
+.quick-enquiry-submit { display: block; width: 100%; min-height: 48px; padding: 12px 18px; margin-top: 24px; border: 1px solid #ede5d9; border-radius: 5px; background: #ede5d9; color: #111318; cursor: pointer; font: 500 14px/1.4 var(--font-geist-sans),sans-serif; }
+.quick-enquiry-submit:hover { background: #fff7ec; }
+.quick-enquiry-submit:disabled { opacity: .65; cursor: wait; }
+.quick-enquiry-note { margin: 15px 0 0; font-size: 12px; line-height: 1.8; color: #a4aebb; }
+.quick-enquiry-note a, .quick-enquiry-error a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.quick-enquiry-error { font-size: 13px; line-height: 1.7; border-left: 2px solid #c6987c; padding-left: 12px; margin-top: 18px; color: #e7c9b7; }
+.quick-enquiry-success { margin-top: 30px; border-top: 1px solid #3d444f; padding-top: 25px; }
+.quick-enquiry-success > svg { color: #c7ab91; margin-bottom: 16px; }
+.quick-enquiry-success h3 { margin: 0 0 14px; font-size: 23px; font-weight: 500; line-height: 1.25; letter-spacing: -.035em; }
+.quick-enquiry-success p { font-size: 14px; line-height: 1.8; color: #b2bac5; }
+.quick-enquiry :focus-visible { outline: 2px solid #c9aa93; outline-offset: 4px; }
+@keyframes quick-enquiry-enter { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes quick-enquiry-backdrop { from { opacity: 0; } to { opacity: 1; } }
+
+/* One arrival as each section enters the viewport; anchors and keyboard focus skip it. */
+.scroll-entrance[data-scroll-state=pending] { opacity: 0; transform: translateY(24px); }
+.scroll-entrance[data-scroll-state=revealed] { opacity: 1; transform: none; transition: opacity 650ms cubic-bezier(.16,1,.3,1),transform 650ms cubic-bezier(.16,1,.3,1); }
+.scroll-entrance[data-scroll-state=instant] { opacity: 1; transform: none; transition: none; }
+@media (max-width:520px) {
+  .quick-enquiry { padding: 36px 24px 26px; max-height: calc(100dvh - 24px); }
+  .quick-enquiry-fields { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .quick-enquiry-close { right: 12px; top: 12px; }
+  .quick-enquiry-eyebrow { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quick-enquiry[open], .quick-enquiry[open]::backdrop { animation: none; }
+  .scroll-entrance[data-scroll-state] { opacity: 1; transform: none; transition: none; }
+}

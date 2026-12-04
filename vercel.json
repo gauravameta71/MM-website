@@ -66,16 +66,6 @@
       "permanent": true
     }
   ],
-  "rewrites": [
-    {
-      "source": "/api/enquiry",
-      "destination": "https://formspree.io/f/mzzgvvke"
-    },
-    {
-      "source": "/api/enquiry/",
-      "destination": "https://formspree.io/f/mzzgvvke"
-    }
-  ],
   "headers": [
     {
       "source": "/api/enquiry/:path*",
@@ -85,6 +75,16 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/api/quick-enquiry/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
-  ]
+  ],
+  "framework": "nextjs"
 }

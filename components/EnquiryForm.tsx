@@ -66,7 +66,7 @@ export function EnquiryForm() {
         }),
       });
       if (!response.ok)
-        throw new Error("The form service could not accept your enquiry.");
+        throw new Error("Your enquiry could not be sent.");
       setState("success");
       document.getElementById("enquiry-result")?.focus();
     } catch {
@@ -85,7 +85,7 @@ export function EnquiryForm() {
         <p className="eyebrow">ENQUIRY SUBMITTED</p>
         <h2>Thank you for the brief.</h2>
         <p>
-          The form service has accepted your enquiry. We’ll use the email you
+          Your enquiry has been submitted. We’ll use the email you
           provided to continue the conversation.
         </p>
         <button

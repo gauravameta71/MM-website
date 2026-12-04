@@ -10,6 +10,7 @@ import { DeliveryStage, type DeliveryTab } from "./DeliveryStage";
 import { DeliveryRoadmap } from "./DeliveryRoadmap";
 import { EnquiryVisual } from "./EnquiryVisual";
 import { EnquiryForm } from "./EnquiryForm";
+import { QuickEnquiry } from "./QuickEnquiry";
 import { Reveal, Tabs } from "./ui";
 import { faqs, services, site } from "@/lib/site";
 
@@ -72,7 +73,7 @@ function Models() {
 
 function PartnerQuestions() {
   const [expanded, setExpanded] = useState<number | null>(null);
-  return <section className="light-section partner-questions" aria-labelledby="partner-questions-heading"><div className="container questions-layout"><div><span className="eyebrow">BEFORE WE WORK TOGETHER</span><h2 id="partner-questions-heading">Practical answers before we begin</h2><p>A delivery relationship should be clear before it becomes a commitment.</p><Link className="text-link" href="/contact/">Ask us something else</Link></div><div>{faqs.map((item, i) => <div className="partner-question" key={item.q}><h3><button type="button" aria-expanded={expanded === i} aria-controls={`question-${i}`} onClick={() => setExpanded(expanded === i ? null : i)}>{item.q}{expanded === i ? <Minus size={16} /> : <Plus size={16} />}</button></h3><div hidden={expanded !== i} id={`question-${i}`}><p>{item.a}</p></div></div>)}</div></div></section>;
+  return <section className="light-section partner-questions" aria-labelledby="partner-questions-heading"><div className="container questions-layout"><div><span className="eyebrow">BEFORE WE WORK TOGETHER</span><h2 id="partner-questions-heading">Practical answers before we begin</h2><p>A delivery relationship should be clear before it becomes a commitment.</p><QuickEnquiry className="text-link" label="Ask us something else" /></div><div>{faqs.map((item, i) => <div className="partner-question" key={item.q}><h3><button type="button" aria-expanded={expanded === i} aria-controls={`question-${i}`} onClick={() => setExpanded(expanded === i ? null : i)}>{item.q}{expanded === i ? <Minus size={16} /> : <Plus size={16} />}</button></h3><div hidden={expanded !== i} id={`question-${i}`}><p>{item.a}</p></div></div>)}</div></div></section>;
 }
 
 export default function Landing() {

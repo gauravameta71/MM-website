@@ -100,3 +100,13 @@ Validation: production export and TypeScript pass; all seven reporting/control t
 - The approved headline, hero previews and minimal core PDFs are retained.
 
 Validation: production export, TypeScript and all seven reporting/control tests; desktop and narrow-screen browser review of roadmap selection/keyboard behaviour, enquiry navigation, menu and contact spacing. Browser confirmed the route entrance animation and no console errors in reviewed flows. No live enquiry message submitted. Physical-device and Safari verification were not performed.
+
+
+## Separate quick enquiries, direct mail and scroll entrances — 4 December 2026 (in progress)
+
+- Added an accessible native dialog for general questions from the navbar and FAQ question action. It asks only for name, email and question, preserving the separate project-brief route. Includes native validation, honeypot, pending/error/success states, request timeout, retained entries on failure, direct-email fallback and keyboard focus handling. Owner-confirmed recipient: gaurav@morynnetwork.com.
+- The owner chose direct delivery instead of Formspree. Both /api/quick-enquiry/ and /api/enquiry/ are now server-side Node.js Next Route Handlers using Google Workspace SMTP. Removed the Formspree rewrites and updated privacy text. Pages remain prerendered; static-only export is removed to support request-time POST handlers.
+- Mail recipient and subjects are server-controlled; visitor email is Reply-To. Added streamed request limits, input validation, same-origin checks, a honeypot and bounded per-instance throttling. Secrets remain server-only. Missing credentials or delivery rejection produces an error rather than a success confirmation. See docs/DIRECT_MAIL_SETUP.md.
+- Added one-time viewport entrances for below-fold content. Initial visible content, direct hash destinations, keyboard focus and reduced-motion preferences bypass the effect. The sticky capability index stays outside animated elements. Content remains readable without JavaScript.
+
+Current validation: production Next build and thirteen data/mail/control tests passed. Desktop and mobile browser checks passed for dialog fields, failure/retry/success, focus restoration, Escape and viewport-triggered entrances. Local HTTP mocks intercepted submissions; no mail was sent. Google mail authorization remains pending, and this work has not been deployed.

@@ -17,14 +17,11 @@ export default function Privacy() {
         to your enquiry. Please do not include confidential client records,
         credentials or sensitive personal information in the first message.
       </p>
+      <h2>Quick enquiries</h2>
+      <p>The separate quick-enquiry form asks for your name, email address and question. We use those details to answer your question; a project specification or budget is not required.</p>
       <h2>Form processing</h2>
       <p>
-        The enquiry form is submitted through an address on morynnetwork.com and forwarded to Formspree for processing. Its
-        service may process technical information needed to operate and protect
-        the form. You can instead email{" "}
-        <a href="mailto:hello@morynnetwork.com">hello@morynnetwork.com</a>{" "}
-        directly. Email and hosting providers also process information needed to
-        deliver their services.
+        Enquiry forms are submitted to this website’s server, which sends the details to our business inbox through Google Workspace. Google and our hosting provider process the information needed to deliver and protect this service. You can instead email <a href="mailto:hello@morynnetwork.com">hello@morynnetwork.com</a> directly. Form submissions are not stored in a separate form-provider dashboard.
       </p>
       <h2>Website operation</h2>
       <p>

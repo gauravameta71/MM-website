@@ -19,7 +19,7 @@ npm test
 npm run build
 ```
 
-The production output is static HTML and assets in `out/`. Serve that directory with a static HTTP server or a static hosting provider. `next start` is not used with a static export.
+The site uses Next.js production hosting: pages are prerendered where possible, while the two mail endpoints run server-side. Use `npm start` for a production preview on 127.0.0.1:3100. A static-only host cannot execute the email endpoints.
 
 ## Vercel CI
 
@@ -41,7 +41,10 @@ Vercel CI is enabled at repository level before the setup branch is pushed. Its 
 
 - `lib/site.ts`: capabilities, public email, payments, optional phone and calendar.
 - `components/DeliveryStage.tsx` and `lib/demo.ts`: browser-local demonstrations using synthetic sample data.
-- `components/EnquiryForm.tsx`: same-domain enquiry submission with success, failure and direct-email fallback; Vercel relays it to the existing processing provider.
+- `components/QuickEnquiry.tsx`: a separate name/email/question dialog in the navbar and FAQs.
+- `components/ScrollEntrances.tsx`: one-time viewport entrances, with immediate hash destinations and keyboard focus.
+- `lib/mail/`: validation, bounded request handling and server-only Google Workspace SMTP.
+- `components/EnquiryForm.tsx`: project-brief submission with success, failure and direct-email fallback.
 - `app/globals.css`: design tokens, shared layouts and responsive styles.
 - `app/calvrenis.css`: transferred Calvrenis layouts and visual styles, scoped to the page content and footer.
 - `app/moryn-adaptations.css`: Moryn workspace, enquiry and inner-page adaptations. The existing navigation stays on its original styles.
@@ -50,9 +53,9 @@ Vercel CI is enabled at repository level before the setup branch is pushed. Its 
 - `app/feedback.css`: review-driven readability, layout and dropdown refinements.
 - `components/WebsiteAnalytics.tsx`: production-only cookieless analytics with URL parameters removed.
 
-The form uses `/api/enquiry`; `vercel.json` relays it to the existing Formspree form without caching. Formspree is disclosed in the privacy notice. Static-only local servers need an isolated form stub for QA and do not implement the Vercel relay. Optional `NEXT_PUBLIC_CALENDAR_URL` and `NEXT_PUBLIC_BUSINESS_PHONE` enable verified contact channels. Never put secrets in NEXT_PUBLIC variables. No credentials are required to build.
+The project form uses `/api/enquiry/`; the separate general-question dialog uses `/api/quick-enquiry/`. Both are Node.js Route Handlers that send through Google Workspace SMTP to gaurav@morynnetwork.com. Formspree rewrites are removed. See [direct mail setup](docs/DIRECT_MAIL_SETUP.md). Optional `NEXT_PUBLIC_CALENDAR_URL` and `NEXT_PUBLIC_BUSINESS_PHONE` enable verified contact channels. Never put secrets in NEXT_PUBLIC variables. No credentials are required to build.
 
-The form confirms submission only after the endpoint accepts it. Provider delivery to the business inbox must be verified by the owner. QA uses a local mock; no live test enquiry is sent.
+The forms confirm submission only after the mail server accepts the message. This is not a guarantee of inbox placement. QA uses an isolated local mock; no live enquiry is sent. Missing server credentials or SMTP failure returns an error and preserves the visitor’s entries.
 
 ## Migration
 

@@ -1,5 +1,5 @@
-import Link from "./TransitionLink";
 import { BriefLink } from "./BriefLink";
+import { QuickEnquiry } from "./QuickEnquiry";
 import { Check, Plus } from "lucide-react";
 import { faqs } from "@/lib/site";
 export function PageHero({
@@ -70,9 +70,7 @@ export function FAQ() {
         <p className="eyebrow">A FEW PRACTICAL DETAILS</p>
         <h2>How the partnership works</h2>
         <p>Clear expectations make better projects.</p>
-        <Link className="text-link" href="/contact/">
-          Ask us something else
-        </Link>
+        <QuickEnquiry className="text-link" label="Ask us something else" />
       </div>
       <div className="faq-list">
         {faqs.map((f) => (

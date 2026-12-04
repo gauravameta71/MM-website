@@ -1,5 +1,5 @@
 "use client";
-import { BriefLink } from "./BriefLink";
+import { QuickEnquiry } from "./QuickEnquiry";
 import Link from "./TransitionLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -117,10 +117,7 @@ export function Header() {
           </div>
           {primaryLinks.map(link => <Link key={link.href} href={link.href} className={path.startsWith(link.href) ? "active" : ""} aria-current={path.startsWith(link.href) ? "page" : undefined} onPointerEnter={event => highlightItem(event.currentTarget)} onFocus={event => highlightItem(event.currentTarget)}>{link.label}</Link>)}
         </nav>
-        <BriefLink className="button button-small header-cta" href="/contact/#delivery-brief">
-          <span className="cta-label-full">Enquire</span>
-          <span className="cta-label-short">Enquire</span>
-        </BriefLink>
+        <QuickEnquiry onOpen={() => { setOpen(false); setMobile(false); }} />
         <button
           ref={menuButton}
           className="mobile-toggle icon-button"

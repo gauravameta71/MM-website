@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { ScrollEntrances } from "./ScrollEntrances";
 
 export const InitialEntranceContext = createContext(true);
 export const NavigationMotionContext = createContext<null | ((href: string, scroll?: boolean, replace?: boolean) => void)>(null);
@@ -36,6 +37,6 @@ export function PageTransition({ children, header }: { children: React.ReactNode
     {phase === "leaving" && <span className="sr-only" role="status">Loading page</span>}
     <div key={pathname} className="page-transition-content" data-phase={phase} data-initial={!hasNavigated} onAnimationEnd={event => {
       if (event.target === event.currentTarget && event.animationName === "moryn-page-enter") setPhase("idle");
-    }}>{children}</div>
+    }}>{children}<ScrollEntrances /></div>
   </InitialEntranceContext.Provider></NavigationMotionContext.Provider>;
 }
