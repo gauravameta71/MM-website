@@ -1,0 +1,18 @@
+export const deliveryStages = [
+  { name: "Discovery", title: "Understand the outcome", output: "Outcome brief", file: "01 / PROJECT CONTEXT",
+    description: "Define the people, the current workflow and the result the project needs to deliver.",
+    items: ["Business problem and intended users", "Existing tools and representative information", "Decision-maker, constraints and important dates"],
+    preview: ["Business objective", "Current workflow", "Users & decision owners"] },
+  { name: "Scope", title: "Establish the commitment", output: "Delivery scope", file: "02 / AGREED BASELINE",
+    description: "Agree the deliverables, acceptance criteria, responsibilities, fee and delivery plan before implementation.",
+    items: ["Deliverables, exclusions and acceptance criteria", "Client inputs, access and dependencies", "Milestones, review rounds and payment points"],
+    preview: ["Deliverables & exclusions", "Acceptance criteria", "Fee & delivery milestones"] },
+  { name: "Implementation", title: "Build with review points", output: "Review record", file: "03 / WORKING DELIVERY",
+    description: "Review working progress at meaningful milestones. Record decisions and assess changes before extending the scope.",
+    items: ["A named delivery contact", "Consolidated feedback and recorded decisions", "Changes assessed for scope, timing and price"],
+    preview: ["Working build", "Review decisions", "Validation & exceptions"] },
+  { name: "Handover", title: "Verify and transfer", output: "Handover pack", file: "04 / ACCEPTANCE & TRANSFER",
+    description: "Review the agreed behaviour and transfer the files, instructions and operating responsibilities needed for the next step.",
+    items: ["Relevant tests and reconciliation", "Recorded acceptance and known limitations", "Source files, operating notes and agreed support"],
+    preview: ["Acceptance evidence", "Source & editable files", "Operating notes & ownership"] },
+] as const;

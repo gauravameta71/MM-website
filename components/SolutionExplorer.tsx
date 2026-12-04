@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "./TransitionLink";
 import { DeliveryStage, type DeliveryTab } from "./DeliveryStage";
 
 const situations = [

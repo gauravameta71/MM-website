@@ -1,9 +1,9 @@
 import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/TransitionLink";
 import { PageHero, CTA, Checklist } from "@/components/Primitives";
 import { services } from "@/lib/site";
-export const metadata: Metadata = pageMetadata("Our capabilities", "Business applications, data reporting and automation. Connected technical delivery for consultancies, with direct and white-label engagements.", "/services/");
+export const metadata: Metadata = pageMetadata("Capabilities", "Business applications, data reporting and automation. Connected technical delivery for consultancies, with direct and white-label engagements.", "/services/");
 export default function Services() {
   return (
     <>

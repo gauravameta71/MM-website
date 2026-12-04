@@ -1,11 +1,9 @@
-import { BriefLink } from "./BriefLink";
-import Link from "next/link";
+import Link from "./TransitionLink";
 import { Brand } from "./Brand";
 import { services, site } from "@/lib/site";
 
 export function Footer() {
   return <footer className="site-footer"><div className="container">
-    <div className="site-footer-invitation"><div><span className="site-footer-eyebrow">A CLEAR NEXT STEP</span><h2>Put your next implementation in motion</h2><p>Send a short brief about the outcome you need. We’ll review the requirement and arrange a call.</p></div><div className="site-footer-invitation-actions"><BriefLink className="button button-light" href="/contact/#delivery-brief">Send a short brief</BriefLink><a className="site-footer-direct-email" href={`mailto:${site.email}`}>{site.email}</a></div></div>
     <div className="site-footer-directory">
       <div className="site-footer-profile"><Brand footer /><p>Technical delivery for consultancies. Business applications, reporting and automation, direct or under your brand.</p><dl><div><dt>Primary focus</dt><dd>Project-based consultancies</dd></div><div><dt>Delivery model</dt><dd>Direct & white-label</dd></div></dl><span className="site-footer-heritage">{site.legalName}</span></div>
       <nav aria-label="Footer capabilities"><h3>Capabilities</h3>{services.map(s => <Link key={s.slug} href={`/services/${s.slug}/`}>{s.name}</Link>)}<Link href="/examples/">Reference architectures</Link></nav>

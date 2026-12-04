@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { PageHero, CTA } from "@/components/Primitives";
 import { site } from "@/lib/site";
-export const metadata: Metadata = pageMetadata("About Moryn", "Moryn Network Private Limited is a technical delivery partner for project-based consultancies, with direct and white-label engagements.", "/about/");
+export const metadata: Metadata = pageMetadata("Company", "Moryn Network Private Limited is a technical delivery partner for project-based consultancies, with direct and white-label engagements.", "/about/");
 export default function About() {
   return (
     <>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/TransitionLink";
 import { notFound } from "next/navigation";
 import { services } from "@/lib/site";
 import { PageHero, CTA, Checklist } from "@/components/Primitives";

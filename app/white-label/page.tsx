@@ -1,8 +1,8 @@
 import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/TransitionLink";
 import { PageHero, CTA, Checklist, FAQ } from "@/components/Primitives";
-export const metadata: Metadata = pageMetadata("White-label technical delivery", "Technical delivery for your consultancy’s client projects. Business applications, reporting and automation under your brand, with clear confidentiality and handover.", "/white-label/");
+export const metadata: Metadata = pageMetadata("Partnerships", "Technical delivery for your consultancy’s client projects. Business applications, reporting and automation under your brand, with clear confidentiality and handover.", "/white-label/");
 export default function WhiteLabel() {
   return (
     <>
@@ -14,7 +14,7 @@ export default function WhiteLabel() {
       <div className="container white-label-signature">Your expertise. Our execution. Your brand.</div>
       <section className="container partner-flow">
         <div>
-          <span>YOUR COMPANY</span>
+          <span>YOUR BRAND</span>
           <h2>
             Client relationship.
             <br />

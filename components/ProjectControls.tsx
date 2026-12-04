@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "./TransitionLink";
 import { useState } from "react";
 import { controlRows, shortDate, movementLabel, type Issue } from "@/lib/project-controls";
 

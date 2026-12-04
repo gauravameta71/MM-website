@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "./TransitionLink";
 import type { AnchorHTMLAttributes } from "react";
 
 // Native anchors also re-scroll when the visitor is already on the same hash.

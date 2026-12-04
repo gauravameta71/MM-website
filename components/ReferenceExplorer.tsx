@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./TransitionLink";
 import { useRef, useState } from "react";
 import { DeliveryStage, type DeliveryTab } from "./DeliveryStage";
 import { architectures } from "@/lib/architectures";

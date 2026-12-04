@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./TransitionLink";
 import { useContext, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Pause, Play } from "lucide-react";
 import { BriefLink } from "./BriefLink";
@@ -75,7 +75,7 @@ export function EditorialHero() {
       <svg className="hero-letterform" viewBox="0 0 700 520" aria-hidden="true"><path d="M35 500V20H134L350 330 566 20H665V500H566V192L350 495 134 192V500Z" /></svg>
       <div className="editorial-hero-top">
         <div className="editorial-title"><p className="editorial-eyebrow">TECHNICAL DELIVERY FOR CONSULTANCIES</p><h1 id="hero-title" aria-label="The technical work. Delivered under your brand."><span className="hero-line"><span>The technical work.</span></span><span className="hero-line hero-line-warm"><span>Delivered under</span></span><span className="hero-line hero-line-warm"><span>your brand.</span></span></h1></div>
-        <div className="editorial-hero-aside"><p>Business applications, reporting and automation for project-based consultancies.</p><div className="editorial-hero-actions"><BriefLink className="button button-light">Send a short brief</BriefLink><Link className="editorial-explore" href="#solutions">Explore the work <ArrowUpRight size={17} /></Link></div><p className="editorial-next-step">We review your brief and arrange a call.</p></div>
+        <div className="editorial-hero-aside"><p>Business applications, reporting and automation for project-based consultancies.</p><div className="editorial-hero-actions"><BriefLink className="button button-light">Discuss a project</BriefLink><Link className="editorial-explore" href="#solutions">Explore the work <ArrowUpRight size={17} /></Link></div><p className="editorial-next-step">We review your brief and arrange a call.</p></div>
       </div>
       <div className="hero-services" aria-label="Explore our technical capabilities">
         <Link className="hero-service" href="#portals" aria-label="Explore applications and portals"><div className="hero-service-label"><span>Applications & portals</span><ArrowUpRight size={15} /></div><ApplicationVisual /></Link>

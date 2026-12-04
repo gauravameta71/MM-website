@@ -1,12 +1,14 @@
 "use client";
 import { EditorialHero } from "./EditorialHero";
 
-import Link from "next/link";
+import Link from "./TransitionLink";
 import { useEffect, useState } from "react";
 import { motion, MotionConfig, useReducedMotion } from "framer-motion";
 import Lenis from "lenis";
 import { Check, Minus, Plus, ShieldCheck } from "lucide-react";
 import { DeliveryStage, type DeliveryTab } from "./DeliveryStage";
+import { DeliveryRoadmap } from "./DeliveryRoadmap";
+import { EnquiryVisual } from "./EnquiryVisual";
 import { EnquiryForm } from "./EnquiryForm";
 import { Reveal, Tabs } from "./ui";
 import { faqs, services, site } from "@/lib/site";
@@ -48,26 +50,10 @@ function Governance() {
       <div className="section-intro"><span className="eyebrow">THE WHITE-LABEL STANDARD</span><h2>Keep your client relationship while we deliver the technical work</h2><p>Your relationships stay yours. Branding, access, communication and ownership are defined together from the start.</p><Link className="text-link standard-page-link" href="/white-label/">Explore white-label delivery</Link></div>
       <Reveal className="governance-layout">
         <div className="governance-accordion">{items.map(([title, copy], i) => <div className="accordion-item" key={title}><h3><button type="button" onClick={() => setExpanded(expanded === i ? null : i)} aria-expanded={expanded === i} aria-controls={`standard-${i}`}><span className="mono">0{i + 1}</span>{title}{expanded === i ? <Minus size={16} /> : <Plus size={16} />}</button></h3><div id={`standard-${i}`} hidden={expanded !== i}><p>{copy}</p></div></div>)}</div>
-        <div className="governance-preview"><Tabs options={["What your client sees", "Behind the scenes"]} value={side} onChange={setSide} label="White-label delivery perspective" /><div className="governance-diagram"><span className="diagram-top mono">{side === "What your client sees" ? "THE CLIENT RELATIONSHIP" : "THE DELIVERY RELATIONSHIP"}</span><div className="diagram-firm">{side === "What your client sees" ? "YOUR FIRM" : "MORYN NETWORK"}<small>{side === "What your client sees" ? "Your expertise. Your point of contact." : "Your private technical delivery partner."}</small></div><div className="diagram-line"><span>{side === "What your client sees" ? "Your brand. Every touchpoint." : "Agreed scope · Confidential delivery"}</span></div><div className="diagram-client">{side === "What your client sees" ? "Your client" : "Your accountable delivery lead"}</div><div className="diagram-caption"><ShieldCheck size={15} />{side === "What your client sees" ? "A consistent client experience, under your brand." : "Scope, build, validate. You own the client relationship."}</div></div></div>
+        <div className="governance-preview"><Tabs options={["What your client sees", "Behind the scenes"]} value={side} onChange={setSide} label="White-label delivery perspective" /><div className="governance-diagram"><span className="diagram-top mono">{side === "What your client sees" ? "THE CLIENT RELATIONSHIP" : "THE DELIVERY RELATIONSHIP"}</span><div className="diagram-firm">{side === "What your client sees" ? "YOUR BRAND" : "MORYN NETWORK"}<small>{side === "What your client sees" ? "Your expertise. Your point of contact." : "Your private technical delivery partner."}</small></div><div className="diagram-line"><span>{side === "What your client sees" ? "Your brand. Every touchpoint." : "Agreed scope · Confidential delivery"}</span></div><div className="diagram-client">{side === "What your client sees" ? "Your client" : "Your accountable delivery lead"}</div><div className="diagram-caption"><ShieldCheck size={15} />{side === "What your client sees" ? "A consistent client experience, under your brand." : "Scope, build, validate. You own the client relationship."}</div></div></div>
       </Reveal>
     </div>
   </section>;
-}
-
-const steps = [
-  ["Understand the outcome", "Start with the work that needs to change.", "Bring a real workflow, a client requirement or a project brief. We discuss who uses it, what happens today and what a useful outcome looks like.", "CONTEXT · USERS · OUTCOME"],
-  ["Agree the commitment", "A clear scope. A shared definition of done.", "We agree deliverables, inputs, access, a fixed fee and a deadline. Acceptance criteria and responsibilities become the baseline for the project.", "SCOPE · FEE · DELIVERY PLAN"],
-  ["Build with visibility", "Review working progress at meaningful points.", "Your delivery contact brings forward working milestones, gathers consolidated feedback and records decisions. Changes are assessed before they extend the commitment.", "IMPLEMENTATION · REVIEW · DECISIONS"],
-  ["Verify and transfer", "A proper handover, ready for the next step.", "Check the agreed behaviour, review the result and receive the source files, operating instructions and ownership set out in the agreement. Continued support can be scoped around the need.", "ACCEPTANCE · FILES · OPERATING NOTES"],
-];
-
-function Onboarding() {
-  const [step, setStep] = useState(0);
-  return <section className="dark-section onboarding" id="onboarding"><div className="container">
-    <div className="section-intro"><span className="eyebrow">A MEASURED WAY TO BEGIN</span><h2>Know what happens from scope to handover</h2><p>A practical path from first conversation to a working deliverable, with decisions and responsibilities visible throughout.</p></div>
-    <div className="onboarding-rail" role="group" aria-label="Delivery process steps">{steps.map(([title], i) => <button type="button" key={title} onClick={() => setStep(i)} aria-pressed={step === i}><span className="step-number mono">0{i + 1}{step === i && <motion.i layoutId="onboarding-dot" />}</span><span>{title}</span></button>)}</div>
-    <div className="onboarding-detail" aria-live="polite"><span className="mono">0{step + 1} / 04</span><div><h3>{steps[step][1]}</h3><p>{steps[step][2]}</p><small className="mono">{steps[step][3]}</small></div><Link className="text-link" href="/how-we-work/">Our delivery process</Link></div>
-  </div></section>;
 }
 
 function Models() {
@@ -78,7 +64,8 @@ function Models() {
   ];
   return <section className="light-section models" id="models"><div className="container">
     <div className="section-intro"><span className="eyebrow">ENGAGEMENTS, WITH CLARITY</span><h2>Choose how your team works with Moryn</h2><p>Work with us directly or behind your brand. Scope, fees and responsibilities are agreed before implementation begins.</p></div>
-    <div className="model-comparison">{models.map((model, i) => <article className="engagement" key={model.title}><div className="engagement-label"><span className="mono">0{i + 1}</span><span className="model-kicker">{model.label}</span></div><h3>{model.title}</h3><div className="engagement-price">{model.price}<small>{model.unit}</small></div><p>{model.copy}</p><ul>{model.features.map(f => <li key={f}><Check size={14} />{f}</li>)}</ul><Link className={`button ${i === 0 ? "button-dark" : "button-outline"}`} href={model.href}>{model.cta}</Link></article>)}</div>
+    <div className="model-comparison">{models.map((model, i) => <article className="engagement" key={model.title}><div className="engagement-label"><span className="mono">0{i + 1}</span><span className="model-kicker">{model.label}</span></div><h3>{model.title}</h3><div className="engagement-price">{model.price}<small>{model.unit}</small></div><p>{model.copy}</p><ul>{model.features.map(f => <li key={f}><Check size={14} />{f}</li>)}</ul></article>)}</div>
+    <div className="engagement-enquiry"><Link className="text-link" href="/contact/#delivery-brief">Discuss an engagement ↗</Link></div>
     <p className="pricing-note">Final scope, fees, payment milestones and ongoing support are confirmed in the project agreement. <Link href="/how-we-work/">How we scope and deliver</Link></p>
   </div></section>;
 }
@@ -108,9 +95,9 @@ export default function Landing() {
     <div className="trust-strip"><div className="container">{["Private delivery, under your brand", "Confidentiality agreed early", "One accountable contact", "Fixed scope & agreed deadline"].map(text => <span key={text}><Check size={13} />{text}</span>)}</div></div>
     <section id="solutions" className="capabilities"><div className="container capability-preface"><div><span className="eyebrow">THE WORK, MADE TANGIBLE</span><h2>See what we build</h2></div><p>Try a reporting view, run a controlled workflow or inspect a project workspace. All examples use fictional data.</p></div><div className="capability-index"><nav className="container" aria-label="Capability demos">{capabilities.map((c, i) => <a className={active === c.id ? "active" : ""} href={`#${c.id}`} key={c.id} aria-current={active === c.id ? "location" : undefined}><span className="mono">0{i + 1}</span>{c.name}{active === c.id && <motion.i layoutId="capability-indicator" />}</a>)}</nav></div>{capabilities.map((c, i) => <section className={`capability-section ${i % 2 === 1 ? "capability-light" : ""}`} key={c.id} id={c.id}><div className="container"><Reveal><div className="capability-heading"><div className="section-number mono">0{i + 1}<span>/</span>03</div><div><span className="eyebrow">{c.eyebrow}</span><h2>{c.title}<br /><span>{c.emphasis}</span></h2></div><p>{c.copy}</p></div><div className="moryn-workspace" id={`solution-${c.tab}`}><DeliveryStage activeTab={c.tab} showNavigation={false} /></div></Reveal><div className="capability-bottom"><span>{c.flow}</span><Link href={`/services/${c.path}/`}>EXPLORE {services.find(s => s.slug === c.path)?.short.toUpperCase()}</Link></div></div></section>)}</section>
     <Governance />
-    <Onboarding />
+    <DeliveryRoadmap />
     <Models />
     <PartnerQuestions />
-    <section className="dark-section enquiry" id="partner-enquiry"><div className="container enquiry-layout"><div className="enquiry-intro"><span className="eyebrow">LET’S START WITH A CONVERSATION</span><h2>Tell us what your team needs to deliver</h2><p>Share the outcome, the current workflow and the point where technical implementation is needed. We will review the requirements before proposing a scope.</p><a href={`mailto:${site.email}`} className="email-link">{site.email}</a><Link className="text-link enquiry-contact-link" href="/contact/">All contact options</Link><div className="enquiry-promise"><ShieldCheck size={17} /><span>Start with a non-confidential brief.<br />Confidentiality can be agreed before sharing files.</span></div></div><div className="enquiry-form-wrap"><EnquiryForm /></div></div></section>
+    <section className="dark-section enquiry" id="partner-enquiry"><div className="container enquiry-layout"><div className="enquiry-intro"><span className="eyebrow">LET’S START WITH A CONVERSATION</span><h2>Tell us what your team needs to deliver</h2><p>Share the outcome, the current workflow and the point where technical implementation is needed. We will review the requirements before proposing a scope.</p><a href={`mailto:${site.email}`} className="email-link">{site.email}</a><Link className="text-link enquiry-contact-link" href="/contact/">All contact options</Link><div className="enquiry-promise"><ShieldCheck size={17} /><span>Start with a non-confidential brief.<br />Confidentiality can be agreed before sharing files.</span></div><EnquiryVisual /></div><div className="enquiry-form-wrap"><EnquiryForm /></div></div></section>
   </MotionConfig>;
 }

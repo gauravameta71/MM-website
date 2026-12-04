@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { PageHero, CTA } from "@/components/Primitives";
 import { ReferenceExplorer } from "@/components/ReferenceExplorer";
-export const metadata: Metadata = pageMetadata("Reference architectures", "Consultancy reference architectures for operations portals, reporting pipelines and controlled integrations, with interactive examples and delivery scope PDFs.", "/examples/");
+export const metadata: Metadata = pageMetadata("Examples", "Consultancy reference architectures for operations portals, reporting pipelines and controlled integrations, with interactive examples and delivery scope PDFs.", "/examples/");
 export default function Examples() {
   return (
     <>

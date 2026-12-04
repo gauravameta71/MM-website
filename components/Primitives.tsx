@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./TransitionLink";
 import { BriefLink } from "./BriefLink";
 import { Check, Plus } from "lucide-react";
 import { faqs } from "@/lib/site";
@@ -27,7 +27,7 @@ export function PageHero({
 export function CTA({
   title = "Get a delivery plan for the work you need to move forward",
   description = "Share the requirement, existing tools and intended outcome. We’ll clarify the scope before proposing fees and a delivery schedule.",
-  label = "Send a short brief",
+  label = "Discuss a project",
   href = "/contact/#delivery-brief",
 }: {
   title?: string;

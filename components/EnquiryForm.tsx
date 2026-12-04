@@ -99,7 +99,7 @@ export function EnquiryForm() {
     );
   return (
     <form id="delivery-brief" className="enquiry-form" onSubmit={submit}>
-      <h2>Share your delivery brief</h2>
+      <h2>Project enquiry</h2>
       <p>Start with the outcome, the systems in place and any important dates.</p>
       <div className="field-grid">
         <label>

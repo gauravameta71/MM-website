@@ -140,17 +140,6 @@
 .site-header .mobile-nav.is-open > a:nth-child(n+3) { transition-delay: 90ms,90ms,0s; }
 .site-header .mobile-nav.is-open > a:nth-child(n+6) { transition-delay: 130ms,130ms,0s; }
 
-/* React 19.3 ViewTransition; persistent header never slides with the page. */
-::view-transition-group(*) { animation-duration: 400ms; animation-timing-function: cubic-bezier(.22,1,.36,1); }
-::view-transition-old(.page-crossfade) { animation: page-out 160ms ease both; }
-::view-transition-new(.page-crossfade) { animation: page-in 360ms 80ms cubic-bezier(.22,1,.36,1) both; }
-::view-transition-group(page-content) { overflow: clip; }
-::view-transition-group(site-header) { animation: none; z-index: 100; }
-::view-transition-old(site-header) { display: none; }
-::view-transition-new(site-header) { animation: none; }
-::view-transition { pointer-events: none; }
-@keyframes page-out { to { opacity: 0; transform: translateY(-8px); } }
-@keyframes page-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 /* The page crossfade handles arrivals from another route; avoid a second text entrance. */
 .calvrenis-design [data-entrance=route] .hero-line > span,
 .calvrenis-design [data-entrance=route] .editorial-hero-aside,

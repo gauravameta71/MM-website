@@ -88,3 +88,15 @@ Validation: production export and TypeScript pass; all seven reporting/control t
 - Both documents remain two pages. Delivery Brief retains all 12 interactive fields, including the confidentiality checkbox; no completed example data is published. Regeneration is available through scripts/generate-resources.py --core-only, preserving the three separate architecture PDFs.
 - Reviewed all four rendered pages and a separately filled QA copy. Verified canonical form values, widget appearance streams, field count, page sizes and page-level contact details. Added the PDF binary attribute so Git does not treat PDF object spacing as source-code whitespace.
 - Headline options were proposed for selection; the approved hero artwork, previews, animations and service content remain unchanged.
+
+
+## Enquiry, roadmap and navigation refinement — 4 December 2026
+
+- Consolidated repeated contact calls to action: a concise Enquire action in the shared header, Discuss a project in the hero, and one engagement enquiry link after the three engagement descriptions. Removed the repeated footer invitation and mobile-menu contact button.
+- Replaced YOUR FIRM / YOUR COMPANY with YOUR BRAND in the white-label illustrations. Homepage browser and social titles now use Moryn Network; inner page titles use short page names. Added SVG, PNG and Safari mask favicons drawn from the wordmark’s open M geometry.
+- Replaced the previous process rail with a responsive, keyboard-operable four-stage roadmap on the homepage and Delivery page. Each stage shows responsibilities and an explicitly illustrative document output. The rail traces once on arrival and the selected stage changes on interaction.
+- Added a restrained context-to-scope illustration beside the homepage enquiry, with a one-time document/path entrance. Improved heading/body spacing in What happens next and removed the duplicated divider above it. Responsive enquiry grid tracks and native controls now shrink within the available width.
+- Superseded the native React ViewTransition dependency with explicit CSS exit/entrance phases driven by internal Next Link navigation. The header remains stationary, destination content enters after pathname changes, and initial document arrival is animated. External links, downloads and same-page anchors retain their native handling. Reduced-motion users receive immediate visible content. Pending navigation retains legible content and has a recovery timeout.
+- The approved headline, hero previews and minimal core PDFs are retained.
+
+Validation: production export, TypeScript and all seven reporting/control tests; desktop and narrow-screen browser review of roadmap selection/keyboard behaviour, enquiry navigation, menu and contact spacing. Browser confirmed the route entrance animation and no console errors in reviewed flows. No live enquiry message submitted. Physical-device and Safari verification were not performed.

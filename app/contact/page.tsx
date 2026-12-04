@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Mail, ShieldCheck, Files, MessageSquare } from "lucide-react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { site } from "@/lib/site";
-export const metadata: Metadata = pageMetadata("Request a scoping conversation", "Scope a business application, reporting or automation project with Moryn Network Private Limited. Fees and delivery schedules depend on your requirements.", "/contact/");
+export const metadata: Metadata = pageMetadata("Contact", "Scope a business application, reporting or automation project with Moryn Network Private Limited. Fees and delivery schedules depend on your requirements.", "/contact/");
 export default function Contact() {
   return (
     <section className="container contact-layout">

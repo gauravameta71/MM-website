@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./TransitionLink";
 export function Brand({ footer = false }: { footer?: boolean }) {
   return (
     <Link

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/TransitionLink";
 import { PageHero } from "@/components/Primitives";
 export const metadata: Metadata = {
   title: "Our services have evolved",
