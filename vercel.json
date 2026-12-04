@@ -86,5 +86,22 @@
       ]
     }
   ],
-  "framework": "nextjs"
+  "rewrites": [
+    {
+      "source": "/api/enquiry",
+      "destination": "https://formspree.io/f/mzzgvvke"
+    },
+    {
+      "source": "/api/enquiry/",
+      "destination": "https://formspree.io/f/mzzgvvke"
+    },
+    {
+      "source": "/api/quick-enquiry",
+      "destination": "https://formspree.io/f/myejgdyo"
+    },
+    {
+      "source": "/api/quick-enquiry/",
+      "destination": "https://formspree.io/f/myejgdyo"
+    }
+  ]
 }
