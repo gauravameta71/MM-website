@@ -79,3 +79,12 @@ Added React 19.3 ViewTransition around the keyed route content, following the in
 Navigation opening now uses a short transform/opacity transition and a restrained item stagger for desktop and mobile, with immediate visibility on open, inert hidden links, Escape dismissal and focus return. Existing floating-header scroll easing remains.
 
 Validation: production export and TypeScript pass; all seven reporting/control tests pass. Browser verified the page-in transition while navigating, returning-home entrance suppression, desktop/mobile menu opening and Escape, preview pause state across all three graphics, section-anchor clearance and repeated Contact footer brief focus. Narrow-screen views reviewed at requested 390px and 320px overrides with no observed page overflow. No browser errors observed. Reduced-motion rules checked in source; physical-device and older-browser checks were not performed.
+
+
+## Navigation and client document refinement - 4 December 2026
+
+- Primary desktop/mobile labels now read Capabilities, Partnerships, Delivery and Company. Existing URLs, keyboard handling, menus and motion remain in place.
+- Redesigned the two core footer resources, Delivery Brief and Partner Delivery Standard, as minimal A4 documents using the approved Moryn wordmark, Geist typography, white space, thin rules and a restrained terracotta section marker. Removed the heavy dark banner and replaced conversational headings with concise operating language.
+- Both documents remain two pages. Delivery Brief retains all 12 interactive fields, including the confidentiality checkbox; no completed example data is published. Regeneration is available through scripts/generate-resources.py --core-only, preserving the three separate architecture PDFs.
+- Reviewed all four rendered pages and a separately filled QA copy. Verified canonical form values, widget appearance streams, field count, page sizes and page-level contact details. Added the PDF binary attribute so Git does not treat PDF object spacing as source-code whitespace.
+- Headline options were proposed for selection; the approved hero artwork, previews, animations and service content remain unchanged.

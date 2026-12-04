@@ -17,8 +17,8 @@ export function Header() {
   const menuButton = useRef<HTMLButtonElement>(null);
   const path = usePathname();
   const primaryLinks = [
-    { href: "/white-label/", label: "White-label" },
-    { href: "/how-we-work/", label: "How we work" },
+    { href: "/white-label/", label: "Partnerships" },
+    { href: "/how-we-work/", label: "Delivery" },
     { href: "/about/", label: "Company" },
   ];
   function highlightItem(item: HTMLElement) {
@@ -86,7 +86,7 @@ export function Header() {
               onPointerEnter={event => highlightItem(event.currentTarget)}
               onFocus={event => highlightItem(event.currentTarget)}
             >
-              Services{" "}
+              Capabilities{" "}
               <ChevronDown size={13} className={open ? "rotate" : ""} />
             </button>
               <div id="services-menu" className={`mega-menu${open ? " is-open" : ""}`} inert={!open} aria-hidden={!open}>
@@ -98,7 +98,7 @@ export function Header() {
                     Connected expertise.
                   </p>
                   <Link href="/services/" onClick={() => setOpen(false)}>
-                    Explore all services
+                    Explore all capabilities
                   </Link>
                 </div>
                 <div className="mega-items">
@@ -140,7 +140,7 @@ export function Header() {
           inert={!mobile}
           aria-hidden={!mobile}
         >
-          <Link href="/services/">All services</Link>
+          <Link href="/services/">All capabilities</Link>
           {services.map((s) => (
             <Link
               className="mobile-sub"
@@ -150,8 +150,8 @@ export function Header() {
               {s.name}
             </Link>
           ))}
-          <Link href="/white-label/">White-label delivery</Link>
-          <Link href="/how-we-work/">How we work</Link>
+          <Link href="/white-label/">Partnerships</Link>
+          <Link href="/how-we-work/">Delivery</Link>
           <Link href="/about/">Company</Link>
           <Link href="/examples/">Explore demonstrations</Link>
           <BriefLink href="/contact/#delivery-brief" className="button">

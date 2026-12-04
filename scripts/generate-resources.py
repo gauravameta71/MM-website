@@ -1,13 +1,13 @@
 """Build Moryn's public PDF resources using the installed Geist fonts.
 
-Use the bundled Python runtime with reportlab and pypdf. Pass a JSON export of
-lib/architectures.ts as --architectures. Generated files are public reference
+Use the bundled Python runtime with reportlab and pypdf. Use --core-only for the
+two core documents; pass --architectures with a JSON export of lib/architectures.ts
+to regenerate those documents and the reference scopes. Generated files are public reference
 materials, not customer work or pre-agreed legal/commercial terms.
 """
 from pathlib import Path
 import argparse
 import json
-from textwrap import wrap
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor, white
 from reportlab.pdfbase import pdfmetrics
@@ -76,44 +76,107 @@ def new_pdf(path, title):
     c = canvas.Canvas(str(path), pagesize=(W,H))
     c.setTitle(title)
     c.setAuthor("Moryn Network Private Limited")
+    c.setCreator("Moryn Network")
     c.setSubject("Technical delivery for project-based consultancies")
     return c
 
 
-def field(c, name, label, y, height=32, x=M, width=W-2*M, multiline=False, maxlen=1500):
-    text(c, label, x, y, width, size=10, font="GeistMedium")
-    c.acroForm.textfield(name=name, tooltip=label, x=x, y=y-height-12,
-        width=width, height=height, borderWidth=0.7, borderStyle="solid",
-        borderColor=RULE, fillColor=SOFT, textColor=INK, forceBorder=True,
-        fontName="Helvetica", fontSize=10, maxlen=maxlen,
+# The two core client documents use a quiet editorial layout. Reference scopes
+# retain their own generator so a core-document refresh cannot overwrite them.
+DOC_M = 54
+DOC_WIDTH = W - 2 * DOC_M
+DOC_MUTED = HexColor("#666963")
+DOC_RULE = HexColor("#d7d7d1")
+DOC_ACCENT = HexColor("#9a654e")
+pdfmetrics.registerFont(TTFont("GeistMono", str(ROOT / "node_modules/geist/dist/fonts/geist-mono/GeistMono-Regular.ttf")))
+
+
+def doc_text(c, value, x, y, width=DOC_WIDTH, size=10.5, leading=16, font="Geist", color=INK):
+    return text(c, value, x, y, width, size, leading, font, color)
+
+
+def doc_rule(c, y, x=DOC_M, width=DOC_WIDTH):
+    c.setStrokeColor(DOC_RULE)
+    c.setLineWidth(0.55)
+    c.line(x, y, x + width, y)
+
+
+def doc_header(c, label):
+    # Original, approved artwork; no substitute wordmark or generated logo.
+    c.drawImage(str(ROOT / "public/moryn-wordmark.png"), DOC_M - 6, H - 94,
+                width=151, height=52, mask="auto", preserveAspectRatio=True)
+    c.setFillColor(DOC_MUTED)
+    c.setFont("GeistMono", 8)
+    c.drawRightString(W - DOC_M, H - 66, label.upper())
+    doc_rule(c, H - 112)
+
+
+def doc_footer(c, page, total):
+    doc_rule(c, 63)
+    doc_text(c, "Moryn Network Private Limited", DOC_M, 44, size=8, color=DOC_MUTED)
+    doc_text(c, "hello@morynnetwork.com", DOC_M, 31, size=8, color=DOC_MUTED)
+    c.linkURL("mailto:hello@morynnetwork.com", (DOC_M, 27, DOC_M + 144, 40), relative=0)
+    c.setFont("GeistMono", 8)
+    c.drawRightString(W - DOC_M, 38, f"{page:02d} / {total:02d}")
+
+
+def doc_title(c, lines, subtitle, y=694):
+    for line in lines:
+        doc_text(c, line, DOC_M, y, size=34, leading=38, font="GeistMedium")
+        y -= 38
+    return doc_text(c, subtitle, DOC_M, y - 8, size=11, leading=17, color=DOC_MUTED)
+
+
+def doc_kicker(c, number, title, y):
+    doc_text(c, number, DOC_M, y, size=9, font="GeistMono", color=DOC_ACCENT)
+    doc_text(c, title.upper(), DOC_M + 28, y, size=9, font="GeistMono", color=DOC_MUTED)
+
+
+def doc_field(c, name, label, y, height=32, x=DOC_M, width=DOC_WIDTH, multiline=False, maxlen=1500):
+    label_bottom = doc_text(c, label, x, y, width=width, size=10, leading=14, font="GeistMedium")
+    # Single underline, near-white fill, generous writing space. Keep AcroForms live.
+    top = label_bottom + 3
+    bottom = top - height
+    assert bottom > 80, (name, bottom)
+    c.acroForm.textfield(name=name, tooltip=label, x=x, y=bottom,
+        width=width, height=height, borderWidth=0.6, borderStyle="underlined",
+        borderColor=DOC_RULE, fillColor=HexColor("#fafaf8"), textColor=INK,
+        forceBorder=True, fontName="Helvetica", fontSize=10, maxlen=maxlen,
         fieldFlags="multiline" if multiline else "")
-    return y-height-43
+    return bottom
 
 
 def make_brief():
     path = OUT / "delivery-brief.pdf"
-    c = new_pdf(path, "Scope a Delivery Brief")
-    header(c, "Scope a delivery brief", "Fillable project worksheet")
-    text(c, "Use this form to outline the requirement before a scoping conversation. Leave out confidential client records, credentials and personal data.", M, 650)
-    col = (W-2*M-18)/2
-    field(c, "name", "Your name", 592, x=M, width=col, maxlen=120)
-    field(c, "email", "Work email", 592, x=M+col+18, width=col, maxlen=254)
-    field(c, "company", "Company and your role", 514, maxlen=220)
-    field(c, "problem", "What is happening today, and where does the process break down?", 437, 75, multiline=True)
-    field(c, "outcome", "What would a useful result look like?", 310, 75, multiline=True)
-    field(c, "users", "Who will use or approve the result?", 184, 48, multiline=True, maxlen=600)
-    footer(c, 1, 2)
+    c = new_pdf(path, "Delivery Brief | Moryn Network")
+    doc_header(c, "Project intake")
+    doc_title(c, ["Delivery brief"], "Define the work. Align the outcome.")
+    doc_text(c, "Outline the requirement, the people involved and the result you need. Use non-confidential examples; detailed access and confidentiality can be agreed separately.", DOC_M, 628, size=10, leading=15, color=DOC_MUTED)
+    doc_kicker(c, "01", "Engagement", 576)
+    col = (DOC_WIDTH - 24) / 2
+    doc_field(c, "name", "Your name", 551, height=29, width=col, maxlen=120)
+    doc_field(c, "email", "Work email", 551, height=29, x=DOC_M + col + 24, width=col, maxlen=254)
+    doc_field(c, "company", "Company and your role", 486, height=29, maxlen=220)
+    doc_rule(c, 425)
+    doc_kicker(c, "02", "Requirement", 403)
+    doc_field(c, "problem", "Current process and the problem to resolve", 377, height=63, multiline=True)
+    doc_field(c, "outcome", "Required outcome and how you will assess it", 278, height=63, multiline=True)
+    doc_field(c, "users", "Users, reviewers and decision-makers", 179, height=45, multiline=True, maxlen=600)
+    doc_footer(c, 1, 2)
     c.showPage()
-    header(c, "Implementation context", "Delivery brief / continued")
-    field(c, "systems", "Which tools, files or systems are involved?", 640, 60, multiline=True)
-    field(c, "sources", "What representative sources or sample records are available?", 535, 60, multiline=True)
-    field(c, "access", "What access, confidentiality or security requirements apply?", 430, 60, multiline=True)
-    field(c, "dates", "Are there target dates, dependencies or review constraints?", 325, 55, multiline=True)
-    field(c, "budget", "Indicative budget or commercial constraints (optional)", 225, 30, maxlen=300)
-    c.acroForm.checkbox(name="nda_requested", tooltip="Discuss confidentiality before sharing client information", x=M, y=140, size=13, checked=False, buttonStyle="check", borderColor=RULE, fillColor=white, textColor=INK, forceBorder=True)
-    text(c, "Discuss confidentiality before sharing client information.", M+23, 142, size=10)
-    text(c, "Save a copy and email it to hello@morynnetwork.com. This worksheet is not a quotation or agreement. Scope, fees, dates and ownership are confirmed for the engagement.", M, 111, size=9.5, leading=14, color=MUTED)
-    footer(c, 2, 2)
+    doc_header(c, "Project intake / continued")
+    doc_title(c, ["Implementation context"], "Identify the systems, access and constraints that shape delivery.")
+    doc_kicker(c, "03", "Implementation", 610)
+    doc_field(c, "systems", "Existing tools, files and systems", 581, height=54, multiline=True)
+    doc_field(c, "sources", "Available source data or representative samples", 487, height=54, multiline=True)
+    doc_field(c, "access", "Access, security and confidentiality requirements", 393, height=54, multiline=True)
+    doc_field(c, "dates", "Target dates, dependencies and review constraints", 299, height=49, multiline=True)
+    doc_field(c, "budget", "Indicative budget or commercial constraints (optional)", 210, height=29, maxlen=300)
+    c.acroForm.checkbox(name="nda_requested", tooltip="Discuss confidentiality before sharing client information", x=DOC_M, y=137, size=11, checked=False, buttonStyle="check", borderWidth=0.6, borderColor=DOC_RULE, fillColor=white, textColor=INK, forceBorder=True)
+    doc_text(c, "Discuss confidentiality before sharing client information.", DOC_M + 20, 140, size=9.5)
+    doc_text(c, "Save a copy and email it to hello@morynnetwork.com.", DOC_M, 111, size=10, font="GeistMedium")
+    doc_text(c, "The brief informs scoping. Scope, fees, dates and ownership are confirmed in the engagement agreement.", DOC_M, 91, size=8.5, leading=12, color=DOC_MUTED)
+    doc_footer(c, 2, 2)
     c.save()
     fields = PdfReader(path).get_fields() or {}
     expected = {"name","email","company","problem","outcome","users","systems","sources","access","dates","budget","nda_requested"}
@@ -121,31 +184,52 @@ def make_brief():
     return path
 
 
+def standard_row(c, number, title, body, y):
+    doc_text(c, f"{number:02d}", DOC_M, y, size=9, font="GeistMono", color=DOC_ACCENT)
+    doc_text(c, title, DOC_M + 32, y, width=DOC_WIDTH - 32, size=14, leading=18, font="GeistMedium")
+    bottom = doc_text(c, body, DOC_M + 32, y - 26, width=DOC_WIDTH - 32, size=10.5, leading=16)
+    assert bottom >= y - 96, (title, bottom, y)
+    return bottom
+
+
 def make_standard():
     path = OUT / "partner-delivery-standard.pdf"
-    c = new_pdf(path, "Partner Delivery Standard")
-    header(c, "Partner delivery standard", "Working arrangements to establish together")
-    y = text(c, "A practical framework for consultancy engagements. This describes the decisions to agree before implementation; it is not a signed NDA, legal opinion or service-level agreement.", M, 650) - 25
-    for title, body in [
-        ("Define the delivery boundary", "Record the business outcome, intended users, deliverables, exclusions, required client inputs and acceptance criteria. Fees, dates, milestones and review rounds follow that agreed scope."),
-        ("Protect information and relationships", "Agree confidentiality, authorised access and any subcontracting requirements before sensitive files are shared. Establish client-facing communication and any non-solicitation requirements in the engagement documents."),
-        ("Make branding explicit", "Agree the name, domain, presentation and repository conventions for the engagement. Confirm how technical team members are introduced and whether they join end-client meetings."),
-        ("Keep decisions visible", "Identify the delivery contact, business reviewer and escalation contacts. Agree review points, response expectations and how decisions are recorded. Assess changes before extending scope, timing or fees."),
-    ]:
-        y = section(c, title, body, y)
-    assert y > 70, y
-    footer(c, 1, 2); c.showPage()
-    header(c, "Acceptance and handover", "Partner delivery standard / continued")
-    y = 650
-    for title, body in [
-        ("Review the result against the scope", "Use the acceptance criteria agreed for the project. Where data is involved, establish definitions, source mappings, reconciliation and exception handling. AI-derived results need review appropriate to their use."),
-        ("Transfer usable implementation assets", "Agree source repositories, editable files, deployment configuration, schema or transformations, operating notes and acceptance evidence. Record IP assignment, third-party licences and any retained components in the contract."),
-        ("Name the operating owner", "Confirm who owns hosting, accounts, credentials, refreshes, monitoring and source corrections after handover. Define support, warranty and change arrangements for the engagement rather than assuming ongoing cover."),
-        ("Agree publication permission separately", "Client names, logos, materials and results require authorisation before public use. Reference designs on the website use fictional data and are not evidence of a completed client engagement."),
-    ]:
-        y = section(c, title, body, y)
-    text(c, "To begin: send a non-confidential brief to hello@morynnetwork.com.", M, y, size=10.5, font="GeistMedium")
-    footer(c, 2, 2); c.save()
+    c = new_pdf(path, "Partner Delivery Standard | Moryn Network")
+    doc_header(c, "Delivery framework")
+    doc_title(c, ["Partner delivery", "standard"], "A consistent framework for direct and white-label technical delivery.")
+    doc_text(c, "Delivery begins with a shared understanding of the work, the responsibilities and the standard for acceptance. These are the operating decisions established for each engagement.", DOC_M, 582, size=10.5, leading=16, color=DOC_MUTED)
+    doc_rule(c, 529)
+    rows = [
+        (1, "Scope and accountability", "Define the business outcome, intended users, deliverables, exclusions and acceptance criteria. Confirm the delivery contact, client inputs, milestones, fees and dates against that scope."),
+        (2, "Confidentiality and access", "Agree confidentiality and authorised access before sensitive material is shared. Record security requirements, subcontracting permissions and any restrictions on client-facing communication."),
+        (3, "Branding and client communication", "For white-label work, establish branding, domain and repository conventions. Agree how delivery team members are introduced, who attends client meetings and who owns the client relationship."),
+        (4, "Reviews and change control", "Set review points, decision owners and escalation contacts. Record decisions and assess the effect of requested changes on scope, timing and fees before extending the commitment."),
+    ]
+    for index, row in enumerate(rows):
+        y = 501 - index * 106
+        standard_row(c, *row, y)
+        if index < 3: doc_rule(c, y - 82)
+    doc_footer(c, 1, 2)
+    c.showPage()
+    doc_header(c, "Delivery framework / continued")
+    doc_title(c, ["Acceptance &", "handover"], "A reviewed deliverable, with the assets and responsibilities to operate it.")
+    doc_rule(c, 567)
+    rows = [
+        (5, "Validation and acceptance", "Review the deliverable against the agreed criteria. For reporting, establish definitions, source mappings, reconciliation and exception handling. AI-assisted outputs receive review appropriate to their use."),
+        (6, "Implementation assets and ownership", "Identify the source files, repositories, deployment configuration, operating notes and acceptance evidence to transfer. Confirm IP assignment, third-party licences and retained components in the agreement."),
+        (7, "Operating responsibilities", "Name the owners of hosting, accounts, credentials, refreshes, monitoring and source corrections. Define the scope and duration of support, warranty and further changes for the engagement."),
+        (8, "Publication and references", "Client names, logos, materials and results remain private unless publication is authorised. Illustrative website examples use fictional data and are separate from approved client references."),
+    ]
+    for index, row in enumerate(rows):
+        y = 539 - index * 106
+        standard_row(c, *row, y)
+        if index < 3: doc_rule(c, y - 82)
+    doc_text(c, "Discuss a requirement", DOC_M, 110, size=10, font="GeistMedium")
+    doc_text(c, "hello@morynnetwork.com", DOC_M + 144, 110, size=10, color=DOC_MUTED)
+    c.linkURL("mailto:hello@morynnetwork.com", (DOC_M + 144, 106, W - DOC_M, 120), relative=0)
+    doc_text(c, "This framework supports scoping. Project-specific terms are confirmed in the engagement agreement.", DOC_M, 89, size=8.5, leading=12, color=DOC_MUTED)
+    doc_footer(c, 2, 2)
+    c.save()
     return path
 
 
@@ -183,10 +267,14 @@ def make_reference(a):
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("--architectures",type=Path,required=True)
+    parser.add_argument("--architectures",type=Path)
+    parser.add_argument("--core-only", action="store_true", help="Regenerate only the delivery brief and partner standard")
     args=parser.parse_args()
+    if not args.core_only and args.architectures is None:
+        parser.error("--architectures is required unless --core-only is set")
     paths=[make_brief(),make_standard()]
-    paths.extend(make_reference(a) for a in json.loads(args.architectures.read_text()))
+    if not args.core_only:
+        paths.extend(make_reference(a) for a in json.loads(args.architectures.read_text()))
     for path in paths:
         r=PdfReader(path)
         print(path.name, len(r.pages), "pages", len(r.get_fields() or {}), "fields")
