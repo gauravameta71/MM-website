@@ -40,6 +40,7 @@ Vercel CI is enabled at repository level before the setup branch is pushed. Its 
 ## Content and contacts
 
 - `lib/site.ts`: capabilities, public email, payments, optional phone and calendar.
+- `components/HeroProcessingPreviews.tsx` and `lib/hero-processing.ts`: a deterministic, browser-local 24-second fictional delivery workflow with reconciled data, simulated review and integration receipts. Pause/replay controls, viewport/document suspension and a completed reduced-motion state are included.
 - `components/DeliveryStage.tsx` and `lib/demo.ts`: browser-local demonstrations using synthetic sample data.
 - `components/QuickEnquiry.tsx`: a separate name/email/question dialog in the navbar and FAQs.
 - `components/ScrollEntrances.tsx`: one-time viewport entrances, with immediate hash destinations and keyboard focus.

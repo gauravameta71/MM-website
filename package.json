@@ -8,7 +8,7 @@
     "build": "next build --webpack",
     "typecheck": "tsc --noEmit",
     "start": "node scripts/serve.mjs",
-    "test": "node --experimental-strip-types --test lib/demo.test.ts lib/project-controls.test.ts",
+    "test": "node --experimental-strip-types --test lib/demo.test.ts lib/project-controls.test.ts lib/hero-processing.test.ts",
     "install:ci": "npm install --no-audit --no-fund"
   },
   "dependencies": {

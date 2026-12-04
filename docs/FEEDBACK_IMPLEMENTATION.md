@@ -121,3 +121,14 @@ Validation: desktop and mobile browser checks covered dialog fields, local failu
 - Kept mobile menu animation, smooth header behaviour and the configured Formspree endpoint.
 
 Validation: production export, TypeScript and seven existing tests passed. Browser reviewed 390px and 320px mobile overrides plus the 1000px desktop breakpoint: no page overflow, mobile enquiry remains visible, form opens after menu closes, entries persist, Escape/close restore focus and body scrolling, and desktop dropdown/enquiry remain functional. No browser console errors in these flows; no live form submission or physical-device check.
+
+
+## Advanced hero processing sequence — 4 December 2026
+
+- Replaced the three independent decorative loops with one state-driven 24-second sample job: request capture, linked source records, validation/deduplication, reconciliation, model construction, simulated human review, publication receipts and audit completion. Each loop gets a new sample request/run identifier.
+- A deterministic fictional dataset contains 100 source rows, 96 unique records and four duplicates. Accepted counts, duplicate counts, total hours and weekly chart columns are computed from the rows processed so far. Chart totals reconcile to the displayed metric; no client files or external systems are accessed.
+- Added typed request capture, active workspace tabs, delivery-state changes, file-read progress, checked counters, chart scan/draw, travelling workflow signals, gated approval, response receipts and concise changing event lines. Preserved the supplied identity, headline, service destinations and restrained palette. The visible label states that this is an illustrative workflow using fictional data.
+- Pause freezes the shared processing clock and continuous micro-animation; entrance fades and new label appearances can finish. Replay restarts and resumes the sample. Processing suspends when the preview area leaves the viewport or the document is hidden. Reduced-motion users receive a completed static view. No live status announcements overwhelm assistive technology.
+- Reframed the small workspace so its handover and event log stay visible. Tablet layouts stack the three examples with labels beside the interfaces; phone layouts stack each label above its interface. Removed obsolete CSS-only processing styles.
+
+Validation: 30-route production export, TypeScript and all eleven tests passed. Four new tests check dataset reconciliation, every intermediate count/chart total, approval-before-publication ordering and deterministic reset/completion. Browser observed processing, review, successful simulated receipts, stable pause state, replay, offscreen pause and responsive layouts. No simulation requests or messages are sent to external systems. Physical-device, Safari and performance benchmark checks were not performed.
