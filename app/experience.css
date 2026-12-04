@@ -183,3 +183,22 @@
   .quick-enquiry[open], .quick-enquiry[open]::backdrop { animation: none; }
   .scroll-entrance[data-scroll-state] { opacity: 1; transform: none; transition: none; }
 }
+
+
+/* Navigation symbols stay secondary to the labels. Mobile enquiries live in the menu. */
+.site-header .desktop-nav > a { display: inline-flex; align-items: center; gap: 8px; }
+.site-header .nav-symbol { flex-shrink: 0; color: #aab2bf; stroke-width: 1.5; }
+.site-header .nav-link { gap: 8px; }
+.site-header .mega-items > a { gap: 16px; }
+.site-header .mega-items .nav-symbol { margin-top: 2px; color: #b6a391; }
+@media (max-width:980px) {
+  .site-header .desktop-enquiry { display: none; }
+  .site-header .mobile-toggle { margin-left: auto; }
+  .site-header .mobile-nav > a { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+  .site-header .mobile-nav > a.mobile-sub { min-height: 42px; }
+  .site-header .mobile-enquiry-actions { position: sticky; bottom: -18px; background: #15171cf5; border-top: 1px solid #373d46; padding: 16px 0 5px; margin-top: 12px; opacity: 0; translate: 0 5px; transition: opacity 220ms ease,translate 350ms var(--nav-ease); }
+  .site-header .mobile-nav.is-open .mobile-enquiry-actions { opacity: 1; translate: 0 0; transition-delay: 130ms; }
+  .site-header .mobile-enquiry-cta { display: flex; width: 100%; min-height: 48px; background: #ede5d9; border-color: #ede5d9; color: #111318; font-size: 14px; }
+  .site-header .mobile-enquiry-actions p { margin: 12px 0 0; font-size: 12px; line-height: 1.7; color: #aab2bf; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .site-header .mobile-enquiry-actions { transition: none; } }

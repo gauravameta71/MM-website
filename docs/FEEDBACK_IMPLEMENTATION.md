@@ -111,3 +111,13 @@ Validation: production export, TypeScript and all seven reporting/control tests;
 - Updated privacy text to cover both forms and Formspree processing.
 
 Validation: desktop and mobile browser checks covered dialog fields, local failure/retry/success, focus restoration, Escape and viewport-triggered entrances. Local HTTP mocks intercepted submissions; no live test enquiry or email was sent. Production static export (30 routes), TypeScript, all seven reporting/control tests, and the distinct trailing-slash relay mappings passed. Inbox delivery was not verified by a live submission.
+
+
+## Mobile enquiry placement and navigation symbols — 4 December 2026
+
+- Moved the mobile Enquire action into the expanded navigation with a concise general-question note. The compact mobile header now contains the wordmark and menu toggle; desktop retains its Quick enquiry action.
+- Added consistent, decorative line icons to primary navigation, capability links and the mobile examples link. Labels remain the accessible names and primary visual cues; no vendor logos or implied endorsements were introduced.
+- Rendered enquiry dialogs in the document body so closing the mobile menu cannot hide or make the open question form inert. Dismissal restores focus to the mobile toggle; desktop restores its own trigger. Existing question values survive closing and reopening.
+- Kept mobile menu animation, smooth header behaviour and the configured Formspree endpoint.
+
+Validation: production export, TypeScript and seven existing tests passed. Browser reviewed 390px and 320px mobile overrides plus the 1000px desktop breakpoint: no page overflow, mobile enquiry remains visible, form opens after menu closes, entries persist, Escape/close restore focus and body scrolling, and desktop dropdown/enquiry remain functional. No browser console errors in these flows; no live form submission or physical-device check.

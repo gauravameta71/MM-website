@@ -1,19 +1,25 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Check, X } from "lucide-react";
 import { site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-export function QuickEnquiry({ onOpen, label, className = "button button-small header-cta" }: { onOpen?: () => void; label?: string; className?: string }) {
+export function QuickEnquiry({ onOpen, onClose, label, className = "button button-small header-cta" }: { onOpen?: () => void; onClose?: () => void; label?: string; className?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const result = useRef<HTMLDivElement>(null);
   const id = useId();
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [values, setValues] = useState({ name: "", email: "", message: "" });
 
+  useEffect(() => { setMounted(true); }, []);
+  useLayoutEffect(() => {
+    if (mounted && open && dialog.current && !dialog.current.open) dialog.current.showModal();
+  }, [open, mounted]);
   useEffect(() => {
     if (!open) return;
     const previous = document.body.style.overflow;
@@ -28,7 +34,6 @@ export function QuickEnquiry({ onOpen, label, className = "button button-small h
 
   function show() {
     onOpen?.();
-    dialog.current?.showModal();
     setOpen(true);
   }
   function update(event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
@@ -59,7 +64,7 @@ export function QuickEnquiry({ onOpen, label, className = "button button-small h
     <button type="button" className={className} onClick={show} aria-haspopup="dialog" aria-expanded={open} aria-controls={id}>
       {label || <><span className="cta-label-full">Quick enquiry</span><span className="cta-label-short">Enquire</span></>}
     </button>
-    <dialog data-lenis-prevent className="quick-enquiry" id={id} ref={dialog} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`} onClose={() => setOpen(false)} onClick={event => { if (event.target === event.currentTarget) { const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.current?.close(); } }}>
+    {mounted && createPortal(<dialog data-lenis-prevent className="quick-enquiry" id={id} ref={dialog} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`} onClose={() => { setOpen(false); onClose?.(); }} onClick={event => { if (event.target === event.currentTarget) { const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.current?.close(); } }}>
       <button type="button" className="quick-enquiry-close" aria-label="Close quick enquiry" onClick={() => dialog.current?.close()}><X size={20} /></button>
       <p className="quick-enquiry-eyebrow">GENERAL ENQUIRIES</p>
       <h2 id={`${id}-title`}>A question before we begin?</h2>
@@ -72,6 +77,6 @@ export function QuickEnquiry({ onOpen, label, className = "button button-small h
         <button className="quick-enquiry-submit" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send question"}</button>
         <p className="quick-enquiry-note">Please leave out confidential information. <a href="/privacy/" target="_blank" rel="noopener">Privacy notice</a></p>
       </form>}
-    </dialog>
+    </dialog>, document.body)}
   </>;
 }

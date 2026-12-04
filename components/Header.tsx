@@ -3,9 +3,15 @@ import { QuickEnquiry } from "./QuickEnquiry";
 import Link from "./TransitionLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { AppWindow, Building2, ChartNoAxesCombined, ChevronDown, Handshake, LayoutGrid, PanelsTopLeft, Route, Workflow } from "lucide-react";
 import { Brand } from "./Brand";
 import { services } from "@/lib/site";
+const capabilityIcons = {
+  "software-development": AppWindow,
+  "data-reporting": ChartNoAxesCombined,
+  "automation-integration": Workflow,
+};
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
@@ -17,9 +23,9 @@ export function Header() {
   const menuButton = useRef<HTMLButtonElement>(null);
   const path = usePathname();
   const primaryLinks = [
-    { href: "/white-label/", label: "Partnerships" },
-    { href: "/how-we-work/", label: "Delivery" },
-    { href: "/about/", label: "Company" },
+    { href: "/white-label/", label: "Partnerships", icon: Handshake },
+    { href: "/how-we-work/", label: "Delivery", icon: Route },
+    { href: "/about/", label: "Company", icon: Building2 },
   ];
   function highlightItem(item: HTMLElement) {
     const parent = navigation.current?.getBoundingClientRect();
@@ -86,6 +92,7 @@ export function Header() {
               onPointerEnter={event => highlightItem(event.currentTarget)}
               onFocus={event => highlightItem(event.currentTarget)}
             >
+              <LayoutGrid size={16} className="nav-symbol" aria-hidden="true" />
               Capabilities{" "}
               <ChevronDown size={13} className={open ? "rotate" : ""} />
             </button>
@@ -103,8 +110,10 @@ export function Header() {
                 </div>
                 <div className="mega-items">
                   {services.map((s) => {
+                    const Icon = capabilityIcons[s.slug];
                     return (
                       <Link key={s.slug} href={`/services/${s.slug}/`} onClick={() => setOpen(false)}>
+                        <Icon size={20} className="nav-symbol" aria-hidden="true" />
                         <span>
                           <strong>{s.name}</strong>
                           <small>{s.description}</small>
@@ -115,9 +124,9 @@ export function Header() {
                 </div>
               </div>
           </div>
-          {primaryLinks.map(link => <Link key={link.href} href={link.href} className={path.startsWith(link.href) ? "active" : ""} aria-current={path.startsWith(link.href) ? "page" : undefined} onPointerEnter={event => highlightItem(event.currentTarget)} onFocus={event => highlightItem(event.currentTarget)}>{link.label}</Link>)}
+          {primaryLinks.map(({ href, label, icon: Icon }) => <Link key={href} href={href} className={path.startsWith(href) ? "active" : ""} aria-current={path.startsWith(href) ? "page" : undefined} onPointerEnter={event => highlightItem(event.currentTarget)} onFocus={event => highlightItem(event.currentTarget)}><Icon size={16} className="nav-symbol" aria-hidden="true" />{label}</Link>)}
         </nav>
-        <QuickEnquiry onOpen={() => { setOpen(false); setMobile(false); }} />
+        <QuickEnquiry className="button button-small header-cta desktop-enquiry" onOpen={() => { setOpen(false); setMobile(false); }} />
         <button
           ref={menuButton}
           className="mobile-toggle icon-button"
@@ -131,26 +140,27 @@ export function Header() {
       </div>
         <nav
           id="mobile-nav"
+          data-lenis-prevent
           className={`mobile-nav${mobile ? " is-open" : ""}`}
           onClick={event => { if ((event.target as HTMLElement).closest("a")) setMobile(false); }}
           aria-label="Mobile navigation"
           inert={!mobile}
           aria-hidden={!mobile}
         >
-          <Link href="/services/">All capabilities</Link>
-          {services.map((s) => (
-            <Link
-              className="mobile-sub"
-              key={s.slug}
-              href={`/services/${s.slug}/`}
-            >
-              {s.name}
-            </Link>
-          ))}
-          <Link href="/white-label/">Partnerships</Link>
-          <Link href="/how-we-work/">Delivery</Link>
-          <Link href="/about/">Company</Link>
-          <Link href="/examples/">Explore demonstrations</Link>
+          <Link href="/services/"><LayoutGrid size={18} className="nav-symbol" aria-hidden="true" />All capabilities</Link>
+          {services.map(s => {
+            const Icon = capabilityIcons[s.slug];
+            return <Link className="mobile-sub" key={s.slug} href={`/services/${s.slug}/`}><Icon size={18} className="nav-symbol" aria-hidden="true" />{s.name}</Link>;
+          })}
+          {primaryLinks.map(({ href, label, icon: Icon }) => <Link key={href} href={href} aria-current={path.startsWith(href) ? "page" : undefined}><Icon size={18} className="nav-symbol" aria-hidden="true" />{label}</Link>)}
+          <Link href="/examples/"><PanelsTopLeft size={18} className="nav-symbol" aria-hidden="true" />Explore demonstrations</Link>
+          <div className="mobile-enquiry-actions">
+            <QuickEnquiry label="Enquire" className="button mobile-enquiry-cta" onOpen={() => setMobile(false)} onClose={() => {
+              const target = window.matchMedia("(max-width: 980px)").matches ? menuButton.current : root.current?.querySelector<HTMLButtonElement>(".desktop-enquiry");
+              target?.focus();
+            }} />
+            <p>Ask a question. No project brief needed.</p>
+          </div>
         </nav>
     </header>
   );
