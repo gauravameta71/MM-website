@@ -1,0 +1,88 @@
+/* The brand film replaces the three hero previews without adding another long section. */
+.calvrenis-design .editorial-film-layout { grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); align-items: center; gap: 54px; padding: 25px 0 66px; }
+.calvrenis-design .editorial-film-layout h1 { font-size: clamp(42px,4.2vw,64px); line-height: 1.055; letter-spacing: -.06em; }
+.calvrenis-design .editorial-film-copy { min-width: 0; }
+.calvrenis-design .editorial-film-copy .editorial-hero-aside { padding-left: 0; border-left: 0; margin-top: 25px; }
+.calvrenis-design .editorial-film-copy .editorial-hero-aside > p:first-child { max-width: 480px; font-size: 16px; line-height: 1.75; }
+.calvrenis-design .editorial-film-copy .editorial-hero-actions { flex-direction: row; flex-wrap: wrap; gap: 20px; margin: 25px 0 17px; }
+.calvrenis-design .editorial-film-copy .editorial-next-step { max-width: none; font-size: 12px; }
+.calvrenis-design .explainer-film { width: 100%; margin: 0; min-width: 0; }
+.calvrenis-design .explainer-film-frame { position: relative; width: 100%; aspect-ratio: 16/9; border: 1px solid #50545b; border-radius: 10px; overflow: clip; background: #111518; box-shadow: 0 24px 70px #0003; }
+.calvrenis-design .explainer-film video { display: block; width: 100%; height: 100%; object-fit: contain; background: #111518; }
+.calvrenis-design .explainer-play { position: absolute; top: 50%; left: 78%; transform: translate(-50%,-50%); display: flex; flex-direction: column; align-items: center; gap: 11px; padding: 6px; color: #eee7dc; font-size: 12px; white-space: nowrap; border-radius: 8px; }
+.calvrenis-design .explainer-play > svg { box-sizing: border-box; width: 62px; height: 62px; padding: 20px; color: #202126; background: #eee7dc; border-radius: 50%; box-shadow: 0 5px 24px #0003; transition: transform 250ms cubic-bezier(.22,1,.36,1),background-color 250ms; }
+.calvrenis-design .explainer-play:hover > svg { transform: scale(1.05); background: #fff8ec; }
+.calvrenis-design .explainer-film figcaption { display: flex; justify-content: space-between; gap: 20px; padding-top: 14px; color: #a8afb9; font-size: 12px; line-height: 1.7; }
+.calvrenis-design .explainer-film figcaption > span:last-child { flex-shrink: 0; color: #c5b6a4; font-family: var(--mono); }
+.calvrenis-design .explainer-film-error { position: absolute; inset: auto 15px 15px; padding: 12px; background: #171a20ed; font-size: 13px; line-height: 1.7; color: #e3d6c4; }
+.calvrenis-design .explainer-film-error a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* One persistent, keyboard-operable workspace instead of three vertical demonstrations. */
+.calvrenis-design .capability-explorer { padding: 65px 0 80px; }
+.calvrenis-design .capability-explorer > .container { position: relative; }
+.calvrenis-design .capability-deep-link { position: absolute; top: 0; left: 0; width: 1px; height: 1px; scroll-margin-top: 110px; pointer-events: none; }
+.calvrenis-design .capability-explorer-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 45px; margin-bottom: 28px; }
+.calvrenis-design .capability-explorer-intro .eyebrow { margin-bottom: 15px; font-size: 11px; }
+.calvrenis-design .capability-explorer-intro h2 { font-size: clamp(30px,3.2vw,42px); line-height: 1.15; max-width: 650px; }
+.calvrenis-design .capability-explorer-intro > p { max-width: 290px; font-size: 14px; line-height: 1.8; color: #a2adbc; }
+.calvrenis-design .capability-explorer-shell { border: 1px solid #414854; border-radius: 10px; overflow: clip; background: #161a21; }
+.calvrenis-design .capability-explorer-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); position: relative; border-bottom: 1px solid #3b424e; background: #11151b; }
+.calvrenis-design .capability-explorer-tabs > button { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; min-height: 74px; padding: 17px 14px; color: #aab4c2; font-size: 14px; line-height: 1.5; transition: color 220ms; }
+.calvrenis-design .capability-explorer-tabs > button > svg { color: #9cabbc; flex-shrink: 0; }
+.calvrenis-design .capability-explorer-tabs > button[aria-selected=true] { color: #f1e9dd; }
+.calvrenis-design .capability-explorer-tabs > button[aria-selected=true] > svg { color: #c4a88d; }
+.calvrenis-design .capability-explorer-tabs > button:hover { color: #f1e9dd; }
+.calvrenis-design .capability-explorer-tabs > button:focus-visible { outline: 2px solid #c4a88d; outline-offset: -5px; border-radius: 6px; }
+.calvrenis-design .capability-tab-short { display: none; }
+.calvrenis-design .capability-tab-marker { position: absolute; bottom: -1px; left: 0; width: 33.333333%; height: 2px; background: #be9475; pointer-events: none; transition: transform 420ms cubic-bezier(.22,1,.36,1); }
+.calvrenis-design .capability-explorer-panel { overflow-anchor: none; }
+.calvrenis-design .capability-explorer-panel[hidden] { display: none !important; }
+.calvrenis-design .capability-explorer-context { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 27px 30px; border-bottom: 1px solid #353d49; }
+.calvrenis-design .capability-explorer-context h3 { font-size: 25px; line-height: 1.25; letter-spacing: -.04em; }
+.calvrenis-design .capability-explorer-context p { font-size: 14px; line-height: 1.8; color: #a7b3c3; max-width: 660px; margin-top: 12px; }
+.calvrenis-design .capability-explorer-context > a { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; flex-shrink: 0; color: #d7d8d3; font-size: 13px; }
+.calvrenis-design .capability-explorer .delivery-stage { border: 0; border-radius: 0; box-shadow: none; background: #171b23; }
+.calvrenis-design .capability-explorer .workspace-frame { min-height: 0; border: 0; border-radius: 0; }
+.calvrenis-design .capability-explorer .demo-content { padding: 24px 28px; }
+.calvrenis-design .capability-explorer .workspace-topline { padding: 16px 28px; }
+.calvrenis-design .capability-explorer .milestone-row { padding-block: 16px; }
+.calvrenis-design .capability-explorer .stage-caption { border-top: 1px solid #353d49; padding: 16px 28px; }
+@media (max-width:1100px) {
+  .calvrenis-design .editorial-film-layout { gap: 32px; padding-top: 10px; }
+  .calvrenis-design .editorial-film-layout h1 { font-size: 47px; }
+  .calvrenis-design .editorial-film-copy .editorial-hero-aside > p:first-child { font-size: 15px; }
+  .calvrenis-design .editorial-film-copy .editorial-hero-actions { gap: 16px; }
+  .calvrenis-design .editorial-film-copy .editorial-hero-actions .button, .calvrenis-design .editorial-film-copy .editorial-explore { font-size: 13px; }
+}
+@media (max-width:900px) {
+  .calvrenis-design .editorial-film-layout { grid-template-columns: minmax(0,1fr); gap: 35px; padding-bottom: 45px; }
+  .calvrenis-design .editorial-film-layout h1 { font-size: clamp(43px,7vw,61px); }
+  .calvrenis-design .explainer-film { max-width: 720px; }
+  .calvrenis-design .capability-explorer-intro { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .calvrenis-design .capability-explorer-intro > p { max-width: 550px; }
+  .calvrenis-design .capability-explorer-context { flex-direction: column; align-items: flex-start; gap: 18px; }
+}
+@media (max-width:600px) {
+  .calvrenis-design .editorial-film-layout { gap: 28px; padding-top: 0; padding-bottom: 35px; }
+  .calvrenis-design .editorial-film-layout h1 { font-size: clamp(36px,9.5vw,48px); }
+  .calvrenis-design .editorial-film-copy .editorial-hero-aside { margin-top: 22px; }
+  .calvrenis-design .editorial-film-copy .editorial-hero-aside > p:first-child { font-size: 16px; }
+  .calvrenis-design .explainer-film-frame { border-radius: 7px; }
+  .calvrenis-design .explainer-play { left: 80%; font-size: 11px; gap: 7px; }
+  .calvrenis-design .explainer-play > svg { width: 48px; height: 48px; padding: 15px; }
+  .calvrenis-design .explainer-film figcaption { font-size: 11px; gap: 12px; padding-top: 11px; }
+  .calvrenis-design .capability-explorer { padding: 43px 0 55px; }
+  .calvrenis-design .capability-explorer-intro h2 { font-size: 31px; }
+  .calvrenis-design .capability-explorer-tabs > button { flex-direction: column; gap: 7px; padding: 14px 8px; min-height: 78px; font-size: 12px; }
+  .calvrenis-design .capability-explorer-tabs > button > svg { width: 17px; height: 17px; }
+  .calvrenis-design .capability-tab-full { display: none; }
+  .calvrenis-design .capability-tab-short { display: inline; }
+  .calvrenis-design .capability-explorer-context { padding: 23px 18px; gap: 16px; }
+  .calvrenis-design .capability-explorer-context h3 { font-size: 24px; }
+  .calvrenis-design .capability-explorer-context p { font-size: 14px; }
+  .calvrenis-design .capability-explorer .demo-content, .calvrenis-design .capability-explorer .workspace-topline { padding: 18px; }
+  .calvrenis-design .capability-explorer .stage-caption { padding: 15px 18px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .calvrenis-design .capability-tab-marker, .calvrenis-design .explainer-play > svg { transition: none; }
+}

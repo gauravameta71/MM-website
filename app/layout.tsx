@@ -13,7 +13,7 @@ import "./moryn-adaptations.css";
 import "./feedback.css";
 import "./editorial-motion.css";
 import "./experience.css";
-import "./processing-previews.css";
+import "./film-and-capabilities.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://morynnetwork.com"),
   title: {

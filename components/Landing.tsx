@@ -3,40 +3,16 @@ import { EditorialHero } from "./EditorialHero";
 
 import Link from "./TransitionLink";
 import { useEffect, useState } from "react";
-import { motion, MotionConfig, useReducedMotion } from "framer-motion";
+import { MotionConfig, useReducedMotion } from "framer-motion";
 import Lenis from "lenis";
 import { Check, Minus, Plus, ShieldCheck } from "lucide-react";
-import { DeliveryStage, type DeliveryTab } from "./DeliveryStage";
+import { CapabilityExplorer } from "./CapabilityExplorer";
 import { DeliveryRoadmap } from "./DeliveryRoadmap";
 import { EnquiryVisual } from "./EnquiryVisual";
 import { EnquiryForm } from "./EnquiryForm";
 import { QuickEnquiry } from "./QuickEnquiry";
 import { Reveal, Tabs } from "./ui";
-import { faqs, services, site } from "@/lib/site";
-
-const capabilities: {
-  id: string; name: string; eyebrow: string; title: string; emphasis: string;
-  copy: string; tab: DeliveryTab; path: string; flow: string;
-}[] = [
-  {
-    id: "reporting", name: "Data & reporting", eyebrow: "EXCEL SYSTEMS & POWER BI REPORTING",
-    title: "Turn project data into", emphasis: "a dependable reporting view.",
-    copy: "Bring project data into one dependable view. Connected sources, traceable calculations and a repeatable update process, built around the decisions your team needs to make.",
-    tab: "data", path: "data-reporting", flow: "SOURCE FILES → CHECKED DATA → DECISION-READY REPORTING",
-  },
-  {
-    id: "automation", name: "Automation & integration", eyebrow: "CONNECTED SYSTEMS & PRACTICAL AI WORKFLOWS",
-    title: "Move routine work through", emphasis: "a controlled workflow.",
-    copy: "Connect the tools already in place. Automate repeatable steps, keep exceptions visible and use AI where it has a defined role, with review before important decisions.",
-    tab: "automation", path: "automation-integration", flow: "SOURCE EVENT → VALIDATION → REVIEWED OUTPUT",
-  },
-  {
-    id: "portals", name: "Applications & portals", eyebrow: "BUSINESS APPLICATIONS, CLIENT PORTALS & INTERNAL TOOLS",
-    title: "Give project requests and approvals", emphasis: "a shared workspace.",
-    copy: "Give requests, approvals and project updates a shared home. Purpose-built applications that fit the people, access rules and systems behind your operation.",
-    tab: "software", path: "software-development", flow: "YOUR WORKFLOW → WORKING APPLICATION → PRACTICAL HANDOVER",
-  },
-];
+import { faqs, site } from "@/lib/site";
 
 function Governance() {
   const [side, setSide] = useState("What your client sees");
@@ -78,23 +54,15 @@ function PartnerQuestions() {
 
 export default function Landing() {
   const reduce = useReducedMotion();
-  const [active, setActive] = useState("reporting");
   useEffect(() => {
     if (reduce) return;
     const lenis = new Lenis({ duration: 1.05, anchors: { immediate: true }, autoRaf: true });
     return () => lenis.destroy();
   }, [reduce]);
-  useEffect(() => {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
-    }, { rootMargin: "-20% 0px -55% 0px" });
-    capabilities.forEach(c => { const el = document.getElementById(c.id); if (el) observer.observe(el); });
-    return () => observer.disconnect();
-  }, []);
   return <MotionConfig reducedMotion="user">
     <EditorialHero />
     <div className="trust-strip"><div className="container">{["Private delivery, under your brand", "Confidentiality agreed early", "One accountable contact", "Fixed scope & agreed deadline"].map(text => <span key={text}><Check size={13} />{text}</span>)}</div></div>
-    <section id="solutions" className="capabilities"><div className="container capability-preface"><div><span className="eyebrow">THE WORK, MADE TANGIBLE</span><h2>See what we build</h2></div><p>Try a reporting view, run a controlled workflow or inspect a project workspace. All examples use fictional data.</p></div><div className="capability-index"><nav className="container" aria-label="Capability demos">{capabilities.map((c, i) => <a className={active === c.id ? "active" : ""} href={`#${c.id}`} key={c.id} aria-current={active === c.id ? "location" : undefined}><span className="mono">0{i + 1}</span>{c.name}{active === c.id && <motion.i layoutId="capability-indicator" />}</a>)}</nav></div>{capabilities.map((c, i) => <section className={`capability-section ${i % 2 === 1 ? "capability-light" : ""}`} key={c.id} id={c.id}><div className="container"><Reveal><div className="capability-heading"><div className="section-number mono">0{i + 1}<span>/</span>03</div><div><span className="eyebrow">{c.eyebrow}</span><h2>{c.title}<br /><span>{c.emphasis}</span></h2></div><p>{c.copy}</p></div><div className="moryn-workspace" id={`solution-${c.tab}`}><DeliveryStage activeTab={c.tab} showNavigation={false} /></div></Reveal><div className="capability-bottom"><span>{c.flow}</span><Link href={`/services/${c.path}/`}>EXPLORE {services.find(s => s.slug === c.path)?.short.toUpperCase()}</Link></div></div></section>)}</section>
+    <CapabilityExplorer />
     <Governance />
     <DeliveryRoadmap />
     <Models />

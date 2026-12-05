@@ -132,3 +132,12 @@ Validation: production export, TypeScript and seven existing tests passed. Brows
 - Reframed the small workspace so its handover and event log stay visible. Tablet layouts stack the three examples with labels beside the interfaces; phone layouts stack each label above its interface. Removed obsolete CSS-only processing styles.
 
 Validation: 30-route production export, TypeScript and all eleven tests passed. Four new tests check dataset reconciliation, every intermediate count/chart total, approval-before-publication ordering and deterministic reset/completion. Browser observed processing, review, successful simulated receipts, stable pause state, replay, offscreen pause and responsive layouts. No simulation requests or messages are sent to external systems. Physical-device, Safari and performance benchmark checks were not performed.
+
+
+## 5 December 2026 — Film and compact service exploration
+
+- Replaced the three simulated hero previews with the owner-supplied explainer film. The approved headline and enquiry flow remain.
+- Used native HTML video controls, a film-derived poster, 16:9 proportions and click-to-load playback. No Vimeo branding, iframe or player script is loaded.
+- Encoded the complete film to 1080p60 H.264/AAC, approximately 3.6 MB from the 54.7 MB 4K master.
+- Consolidated the three stacked service demonstrations into one tabbed workspace. Existing interactive samples and deep links remain available.
+- Retired the unused hero simulation component, state machine, stylesheet and associated simulation-only tests.

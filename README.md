@@ -40,7 +40,6 @@ Vercel CI is enabled at repository level before the setup branch is pushed. Its 
 ## Content and contacts
 
 - `lib/site.ts`: capabilities, public email, payments, optional phone and calendar.
-- `components/HeroProcessingPreviews.tsx` and `lib/hero-processing.ts`: a deterministic, browser-local 24-second fictional delivery workflow with reconciled data, simulated review and integration receipts. Pause/replay controls, viewport/document suspension and a completed reduced-motion state are included.
 - `components/DeliveryStage.tsx` and `lib/demo.ts`: browser-local demonstrations using synthetic sample data.
 - `components/QuickEnquiry.tsx`: a separate name/email/question dialog in the navbar and FAQs.
 - `components/ScrollEntrances.tsx`: one-time viewport entrances, with immediate hash destinations and keyboard focus.
@@ -68,3 +67,11 @@ The primary domain in metadata remains https://morynnetwork.com. A separate owne
 No client logos, invented reviews, performance claims or completed AMP8 case study are included. Demonstrations are labelled as illustrative. Unverified volume/history proof is removed from public copy. The founding-leadership section remains removed. Reference architectures are proposed patterns, not case studies.
 
 The owner has confirmed bank transfer, Wise and PayPal. Conflicting legacy phone numbers are intentionally not displayed. The owner confirmed Moryn Network Private Limited as the registered name. No unconfirmed registration number, address, named delivery lead, scheduling link or legal guarantee is published. Prices and dates follow the project requirements. See docs/FEEDBACK_IMPLEMENTATION.md.
+
+## Homepage film and capability explorer
+
+The hero uses the supplied Moryn Network film through a native HTML video player, without Vimeo embeds, branding or scripts. The full 48-second film is encoded at 1920×1080 / 60 fps with AAC audio and fast-start metadata; the production MP4 is about 3.6 MB. It loads on play (`preload="none"`) and never autoplays. The poster comes from the supplied film. Native controls provide pause, seeking, volume and fullscreen according to the browser. The original 4K master remains outside the repository.
+
+`components/CapabilityExplorer.tsx` presents reporting, automation and applications in a single accessible tabbed workspace. Arrow keys, Home and End operate the tabs. All panels remain mounted so their current filters and results survive capability changes. Existing `#reporting`, `#automation` and `#portals` links still select the corresponding demo. Only the selected panel is visible; the indicator moves without fading the controls or text.
+
+The local static preview server supports MP4 byte ranges for seeking. Production media is served directly by Vercel. No external video-player account or client-side secret is required.
